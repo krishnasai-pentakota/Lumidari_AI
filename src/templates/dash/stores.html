@@ -1,0 +1,32 @@
+{% set wf = [("Opening",102000,"base","1,02,000"),("New credit",38400,"up","+38,400"),("Collected",-28000,"down","-28,000"),("Closing",112400,"base","1,12,400")] %}
+{% set mx = 145000 %}
+<div class="dash ds" data-r>
+  <div class="dwin"><span></span><span></span><span></span><b>Stock and credit · Lakshmi Super Market</b><em>Sample data</em></div>
+  <div class="dbody">
+    <div class="sk">
+      <div class="kpi"><span>Sales today</span><b>Rs 64,800</b><small>+8% vs last week</small></div>
+      <div class="kpi"><span>WhatsApp orders</span><b>27</b><small>22 delivered, 5 packing</small></div>
+      <div class="kpi"><span>Credit to collect</span><b>Rs 1,12,400</b><small>58 customers</small></div>
+      <div class="kpi"><span>Reorder today</span><b>9 items</b><small>list ready to send</small></div>
+    </div>
+    <div class="dgrid">
+      <div class="dcard">
+        <h4>Credit (khata) this month</h4>
+        <div class="wfall">{% set ns = namespace(run=0) %}{% for l, v, k, lab in wf %}
+          {% if k == 'base' %}{% set lo = 0 %}{% set hi = v %}{% set ns.run = v %}{% elif k == 'up' %}{% set lo = ns.run %}{% set hi = ns.run + v %}{% set ns.run = hi %}{% else %}{% set hi = ns.run %}{% set lo = ns.run + v %}{% set ns.run = lo %}{% endif %}
+          <div class="wc"><div class="wt"><i class="{{ k }}" style="bottom:{{ (lo/mx*100)|round(1) }}%;height:{{ ((hi-lo)/mx*100)|round(1) }}%;--i:{{ loop.index0 }}"><em>{{ lab }}</em></i></div><span>{{ l }}</span></div>{% endfor %}</div>
+        <p class="legend"><span><i class="wu"></i>Given on credit</span><span><i class="wd"></i>Collected</span></p>
+      </div>
+      <div class="dcard">
+        <h4>Stock left (line = reorder level)</h4>
+        <div class="meters">{% for n, left, cap, lvl in [("Sunflower oil 1 L",14,120,30),("Sona masoori 25 kg",6,40,10),("Toor dal 1 kg",48,100,25),("Toothpaste 150 g",11,60,15),("Sugar 1 kg",72,150,30),("Milk 500 ml",8,80,20)] %}
+          <div class="mt"><span>{{ n }}</span><div class="mbar"><i class="{% if left < lvl %}low{% elif left < lvl*2 %}mid{% endif %}" style="--w:{{ (left/cap*100)|round }}%"></i><u style="left:{{ (lvl/cap*100)|round }}%"></u></div><b>{{ left }}</b></div>{% endfor %}</div>
+      </div>
+    </div>
+    <div class="dcard">
+      <h4>What sells: share of this week's sales</h4>
+      <div class="share">{% for n, v, c in [("Rice and staples",38,"#BE123C"),("Dairy",20,"#EAB308"),("Snacks",16,"#F97316"),("Oil and ghee",14,"#7C2D12"),("Personal care",12,"#FDA4AF")] %}<i style="--w:{{ v }}%;background:{{ c }}" title="{{ n }} {{ v }}%"><span>{{ v }}%</span></i>{% endfor %}</div>
+      <p class="legend">{% for n, v, c in [("Rice and staples",38,"#BE123C"),("Dairy",20,"#EAB308"),("Snacks",16,"#F97316"),("Oil and ghee",14,"#7C2D12"),("Personal care",12,"#FDA4AF")] %}<span><i style="background:{{ c }}"></i>{{ n }}</span>{% endfor %}</p>
+    </div>
+  </div>
+</div>

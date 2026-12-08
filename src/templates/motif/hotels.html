@@ -1,0 +1,11 @@
+<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7E7CF"/><stop offset="1" stop-color="#EEF3EC"/></linearGradient></defs>
+  <rect width="800" height="500" fill="url(#hsky)"/>
+  <circle cx="560" cy="170" r="70" fill="#F3C27B" opacity=".75" class="sun"/>
+  <path d="M0 330 Q120 230 240 300 T480 270 T800 250 V500 H0Z" fill="#A9C6B4"/>
+  <rect y="290" width="800" height="40" fill="#fff" opacity=".45" class="mist"/>
+  <path d="M0 380 Q160 300 320 360 T640 330 T800 340 V500 H0Z" fill="#6E9C84"/>
+  <rect y="350" width="800" height="30" fill="#fff" opacity=".35" class="mist m2"/>
+  <path d="M0 430 Q200 380 400 420 T800 400 V500 H0Z" fill="#2E5E4E"/>
+  <g fill="#183A30">{% for x in [60,90,700,735,760] %}<path d="M{{ x }} 440 l14 -46 l14 46z"/>{% endfor %}</g>
+</svg>

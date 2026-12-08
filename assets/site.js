@@ -358,6 +358,22 @@
     reset();
   }
 
+  /* ---------- per-business dashboards ---------- */
+  onView($$('.dash'), d => {
+    if (!A || RM) return;
+    $$('[data-draw]', d).forEach(el => {
+      if (el.tagName === 'path' && !el.getAttribute('stroke-dasharray')) {
+        const L = el.getTotalLength(); el.style.strokeDasharray = L; el.style.strokeDashoffset = L;
+        A.animate(el, { strokeDashoffset: [L, 0], duration: 1600, ease: 'inOutQuad' });
+      } else A.animate(el, { opacity: [0, 1], duration: 900, ease: 'outCubic' });
+    });
+    A.animate($$('.occ i, .tmap span', d), { scale: [0, 1], delay: A.stagger(12), duration: 400, ease: 'outBack(2)' });
+    A.animate($$('.hb i, .lt i, .mbar i, .share i, .gb', d), { scaleX: [0, 1], delay: A.stagger(60), duration: 900, ease: 'outExpo' });
+    A.animate($$('.steps5 i, .wt i', d), { scaleY: [0, 1], delay: A.stagger(120), duration: 900, ease: 'outExpo' });
+    A.animate($$('.fs', d), { opacity: [0, 1], translateY: [-10, 0], delay: A.stagger(110), duration: 600, ease: 'outCubic' });
+    A.animate($$('.tkt, .pin2', d), { opacity: [0, 1], translateY: [10, 0], delay: A.stagger(80), duration: 500, ease: 'outCubic' });
+  });
+
   /* ---------- dashboard bars ---------- */
   onView($$('.bars'), b => anim($$('i', b), { scaleY: [0, 1], delay: A ? A.stagger(70) : 0, duration: 900, ease: 'outExpo' }));
   onView($$('.kpi b'), el => anim(el, { opacity: [0, 1], translateY: [10, 0], duration: 600, ease: 'outCubic' }));

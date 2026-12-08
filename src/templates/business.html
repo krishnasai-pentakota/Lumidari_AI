@@ -2,7 +2,8 @@
 {% from "_macros.html" import icon, phone_chat, arch, problems, ba, steps, cta, dashboard with context %}
 {% block main %}
 <section class="bhero band">
-  <div class="wrap bhgrid">
+  <div class="motif{% if b.slug in ['restaurants','dental'] %} left{% endif %}" aria-hidden="true">{% include "motif/" ~ b.slug ~ ".html" %}</div>
+  <div class="wrap bhgrid{% if b.slug in ['restaurants','dental'] %} flip{% endif %}">
     <div class="bhcopy">
       <p class="kick"><i></i>{{ b.kick }}</p>
       <h1 class="split">{{ b.h1 }}</h1>
@@ -49,11 +50,11 @@
 <section class="band" id="dashboard">
   <div class="wrap">
     <div class="head">
-      <div><p class="kick"><i></i>Your dashboard</p><h2 class="split">Everything you need to know, on one screen</h2></div>
+      <div><p class="kick"><i></i>Your dashboard</p><h2 class="split">{{ dash.heading }}</h2></div>
       <p class="lead" data-r>A simple screen for the {{ dash.who|lower }}: today's numbers, what needs attention and what to do next. Or just ask the assistant beside it, in plain words. Sample data shown.</p>
     </div>
     <div class="dashgrid">
-      {{ dashboard(dash) }}
+      {% include "dash/" ~ b.slug ~ ".html" %}
       <div class="askcol">
         <p class="tryit navy"><span class="pulse-dot"></span>Ask your dashboard: tap a question</p>
         {{ phone_chat(dash.ask, b.slug ~ '-ask', color='#0B2545') }}

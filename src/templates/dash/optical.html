@@ -1,0 +1,24 @@
+<div class="dash do" data-r>
+  <div class="dwin"><span></span><span></span><span></span><b>Orders and eye tests · Clear Vision Opticals</b><em>Sample data</em></div>
+  <div class="dbody">
+    <div class="dgrid og">
+      <div class="dcard">
+        <h4>This month: from eye test to collected</h4>
+        <div class="funnel">{% for l, v, note in [("Eye tests",120,""),("Bought glasses",84,"70% of tests"),("Sent to lab",84,""),("Ready, customer told",76,"on WhatsApp"),("Collected",64,"12 still to collect")] %}
+          <div class="fs" style="--w:{{ (v/120*100)|round }}%;--i:{{ loop.index0 }}"><b>{{ v }}</b><span>{{ l }}</span>{% if note %}<em>{{ note }}</em>{% endif %}</div>{% endfor %}</div>
+      </div>
+      <div class="dcard">
+        <h4>Yearly check-ups due</h4>
+        <div class="gauge"><svg viewBox="0 0 120 70"><path d="M10 60 A50 50 0 0 1 110 60" class="gt"/><path d="M10 60 A50 50 0 0 1 110 60" class="gv" pathLength="100" stroke-dasharray="62 100" data-draw/></svg><b>62%</b><span>of 50 due customers have booked</span></div>
+        <div class="rx2"><p>Saved prescription · Ravi K.</p>
+          <table><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th><th>ADD</th></tr><tr><td>R</td><td>-1.75</td><td>-0.50</td><td>90</td><td>+1.50</td></tr><tr><td>L</td><td>-2.00</td><td>-0.75</td><td>85</td><td>+1.50</td></tr></table>
+          <small>Last test 6 Dec 2026 · next due Dec 2027</small></div>
+      </div>
+    </div>
+    <div class="dcard">
+      <h4>Days each lab takes (promise: 5 days)</h4>
+      <div class="labs">{% for l, d in [("City Lab",3.5),("Prime Lens",6.5),("Vision Co.",4.0),("Hi-Index Lab",5.5)] %}
+        <div class="lb2"><span>{{ l }}</span><div class="lt"><i class="{% if d > 5 %}over{% endif %}" style="--w:{{ (d/8*100)|round }}%"></i><u style="left:{{ (5/8*100)|round(1) }}%"></u></div><b>{{ d }} d</b></div>{% endfor %}</div>
+    </div>
+  </div>
+</div>

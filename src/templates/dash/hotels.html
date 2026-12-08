@@ -1,0 +1,40 @@
+{% set rooms = [("Cottage 1","BBBBFBB"),("Cottage 2","FBBBBBB"),("Cottage 3","FFBHBBB"),("Family 1","BBFFFBB"),("Family 2","FFFBBBB"),("Tent 1","FFFFFBB"),("Tent 2","HFFFBBB")] %}
+{% set days = ["Mon 7","Tue 8","Wed 9","Thu 10","Fri 11","Sat 12","Sun 13"] %}
+{% set src = [("WhatsApp",48,"#2E5E4E"),("Booking sites",22,"#E08A3C"),("Website",16,"#7FA88F"),("Walk-in",9,"#C9B79C"),("Phone",5,"#A3C4B5")] %}
+<div class="dash dh" data-r>
+  <div class="dwin"><span></span><span></span><span></span><b>Front desk · Hilltop Retreat, Ooty</b><em>Sample data</em></div>
+  <div class="dbody">
+    <div class="hk">
+      <div class="ring" style="--p:78"><svg viewBox="0 0 36 36"><circle class="rt" cx="18" cy="18" r="15.915"/><circle class="rv" cx="18" cy="18" r="15.915" stroke-dasharray="78 22" data-draw/></svg><b>78%</b><span>rooms full this week</span></div>
+      <div class="kpi"><span>Average room rate</span><b>Rs 4,100</b><small>+Rs 300 on weekends</small></div>
+      <div class="kpi"><span>Arriving today</span><b>6 guests</b><small>2 after dark: send route</small></div>
+      <div class="kpi"><span>Advance to collect</span><b>Rs 12,800</b><small>from 4 bookings</small></div>
+    </div>
+    <div class="dgrid hg">
+      <div class="dcard">
+        <h4>Room calendar, this week</h4>
+        <div class="occ" style="--n:{{ days|length }}">
+          <span></span>{% for d in days %}<span class="dh2">{{ d }}</span>{% endfor %}
+          {% for name, row in rooms %}<span class="rn">{{ name }}</span>{% for c in row %}<i class="c{{ c }}" style="--i:{{ loop.index0 }}" title="{{ name }} · {{ days[loop.index0] }}"></i>{% endfor %}{% endfor %}
+        </div>
+        <p class="legend"><span><i class="cB"></i>Booked</span><span><i class="cF"></i>Free</span><span><i class="cH"></i>Housekeeping</span></p>
+      </div>
+      <div class="dcard">
+        <h4>Where bookings came from</h4>
+        <div class="donutw">
+          <svg class="donut" viewBox="0 0 42 42">{% set ns = namespace(off=25) %}{% for l, v, c in src %}<circle cx="21" cy="21" r="15.915" fill="none" stroke="{{ c }}" stroke-width="7" stroke-dasharray="{{ v }} {{ 100 - v }}" stroke-dashoffset="{{ ns.off }}" data-draw/>{% set ns.off = ns.off - v %}{% endfor %}<text x="21" y="20" text-anchor="middle">43</text><text x="21" y="25.5" text-anchor="middle" class="sm">bookings</text></svg>
+          <ul>{% for l, v, c in src %}<li><i style="background:{{ c }}"></i>{{ l }}<b>{{ v }}%</b></li>{% endfor %}</ul>
+        </div>
+      </div>
+    </div>
+    <div class="dcard">
+      <h4>Today's arrivals</h4>
+      <div class="tline">
+        <div class="taxis"></div>
+        {% for g, at, note in [("Priya S. · Family room",8,"Balance Rs 3,700"),("Arjun K. · Cottage 2",30,"Paid"),("Rahul & Neha · Cottage 4",52,"Honeymoon: flowers"),("Meena R. · Tent 1",70,"Route sent"),("Sanjay T. · Family 2",90,"Late arrival")] %}
+        <div class="pin2 {{ loop.cycle('up','dn') }}" style="left:{{ at }}%;--i:{{ loop.index0 }}"><i></i><b>{{ g }}</b><small>{{ note }}</small></div>{% endfor %}
+        <div class="tlab">{% for t in ["12 PM","2 PM","4 PM","6 PM","8 PM","10 PM"] %}<span>{{ t }}</span>{% endfor %}</div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,6 @@
+<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect width="800" height="500" fill="#F0FBF9"/>
+  {% for x, y, r in [(520,120,60),(690,90,30),(740,260,80),(560,360,45),(450,240,22),(660,420,26)] %}<circle cx="{{ x }}" cy="{{ y }}" r="{{ r }}" fill="#A7F3D0" opacity=".45" class="bub" style="--i:{{ loop.index0 }}"/>{% endfor %}
+  <path d="M600 160c-40 0-60 30-54 66 5 30 20 46 25 75 5 32 10 70 30 70 21 0 20-62 51-62s30 62 51 62c20 0 25-38 30-70 5-29 20-45 25-75 6-36-14-66-54-66-25 0-37 15-52 15s-27-15-52-15z" fill="#fff" stroke="#0F9D94" stroke-width="6"/>
+  <path d="M640 190 l8 -18 l8 18 l18 8 l-18 8 l-8 18 l-8 -18 l-18 -8z" fill="#FB7185" class="spark"/>
+</svg>

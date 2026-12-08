@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=7018cc36">
+<link rel="stylesheet" href="assets/site.css?v=0a92c781">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-biz="optical" class="pg-optical">
@@ -111,6 +111,14 @@
 
 <main id="main">
 <section class="bhero band">
+  <div class="motif" aria-hidden="true"><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><radialGradient id="lens" cx=".35" cy=".35"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".6" stop-color="#C7D2FE" stop-opacity=".5"/><stop offset="1" stop-color="#22D3EE" stop-opacity=".25"/></radialGradient></defs>
+  <rect width="800" height="500" fill="#F3F2FF"/>
+<circle cx="600" cy="230" r="230" fill="none" stroke="#4F46E5" stroke-opacity="0.08" stroke-width="2" class="lring" style="--i:0"/><circle cx="600" cy="230" r="180" fill="none" stroke="#4F46E5" stroke-opacity="0.12" stroke-width="2" class="lring" style="--i:1"/><circle cx="600" cy="230" r="130" fill="none" stroke="#4F46E5" stroke-opacity="0.16" stroke-width="2" class="lring" style="--i:2"/><circle cx="600" cy="230" r="80" fill="none" stroke="#4F46E5" stroke-opacity="0.2" stroke-width="2" class="lring" style="--i:3"/>  <circle cx="470" cy="260" r="95" fill="url(#lens)" stroke="#1E1B4B" stroke-width="8"/>
+  <circle cx="700" cy="260" r="95" fill="url(#lens)" stroke="#1E1B4B" stroke-width="8"/>
+  <path d="M565 250 q20 -22 40 0" fill="none" stroke="#1E1B4B" stroke-width="8"/>
+  <path d="M440 220 q20 -25 50 -20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+</svg></div>
   <div class="wrap bhgrid">
     <div class="bhcopy">
       <p class="kick"><i></i>For optical stores and eye-care shops</p>
@@ -232,30 +240,32 @@
 <section class="band" id="dashboard">
   <div class="wrap">
     <div class="head">
-      <div><p class="kick"><i></i>Your dashboard</p><h2 class="split">Everything you need to know, on one screen</h2></div>
+      <div><p class="kick"><i></i>Your dashboard</p><h2 class="split">Every pair, from eye test to collected</h2></div>
       <p class="lead" data-r>A simple screen for the owner and counter: today's numbers, what needs attention and what to do next. Or just ask the assistant beside it, in plain words. Sample data shown.</p>
     </div>
     <div class="dashgrid">
-      <div class="dash" data-r>
-  <div class="dwin"><span></span><span></span><span></span><b>Clear Vision Opticals · This week</b><em>Sample data</em></div>
+<div class="dash do" data-r>
+  <div class="dwin"><span></span><span></span><span></span><b>Orders and eye tests · Clear Vision Opticals</b><em>Sample data</em></div>
   <div class="dbody">
-    <div class="kpis"><div class="kpi"><span>Orders ready</span><b>12</b><small>customers told on WhatsApp</small></div><div class="kpi"><span>Waiting on lab</span><b>7</b><small>2 past due date</small></div><div class="kpi"><span>Eye tests booked</span><b>23</b><small>8 from reminders</small></div><div class="kpi"><span>Balance to collect</span><b>Rs 18,600</b><small>on 12 orders</small></div></div>
-    <div class="dgrid">
+    <div class="dgrid og">
       <div class="dcard">
-        <h4>Eye tests per day</h4>
-        <div class="bars"><div class="barc"><i style="--h:50.0%"><em>3</em></i><span>Mon</span></div><div class="barc"><i style="--h:66.7%"><em>4</em></i><span>Tue</span></div><div class="barc"><i style="--h:33.3%"><em>2</em></i><span>Wed</span></div><div class="barc"><i style="--h:83.3%"><em>5</em></i><span>Thu</span></div><div class="barc"><i style="--h:50.0%"><em>3</em></i><span>Fri</span></div><div class="barc"><i style="--h:100.0%"><em>6</em></i><span>Sat</span></div><div class="barc"><i style="--h:0.0%"><em>0</em></i><span>Sun</span></div></div>
+        <h4>This month: from eye test to collected</h4>
+        <div class="funnel">          <div class="fs" style="--w:100.0%;--i:0"><b>120</b><span>Eye tests</span></div>          <div class="fs" style="--w:70.0%;--i:1"><b>84</b><span>Bought glasses</span><em>70% of tests</em></div>          <div class="fs" style="--w:70.0%;--i:2"><b>84</b><span>Sent to lab</span></div>          <div class="fs" style="--w:63.0%;--i:3"><b>76</b><span>Ready, customer told</span><em>on WhatsApp</em></div>          <div class="fs" style="--w:53.0%;--i:4"><b>64</b><span>Collected</span><em>12 still to collect</em></div></div>
       </div>
       <div class="dcard">
-        <h4>Orders to follow up</h4>
-        <table class="dtab"><thead><tr><th>Order</th><th>Customer</th><th>Lab</th><th>Status</th></tr></thead>
-        <tbody><tr><td>CV-2381</td><td>Ravi K.</td><td>City Lab</td><td><span class="st">Ready</span></td></tr><tr><td>CV-2390</td><td>Sita P.</td><td>Prime Lens</td><td><span class="st">2 days late</span></td></tr><tr><td>CV-2394</td><td>Kiran M.</td><td>City Lab</td><td><span class="st">In lab</span></td></tr></tbody></table>
-        <div class="alerts"><p><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg>CV-2390 is late: call Prime Lens</p><p><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg>31 customers due for yearly check-up</p></div>
+        <h4>Yearly check-ups due</h4>
+        <div class="gauge"><svg viewBox="0 0 120 70"><path d="M10 60 A50 50 0 0 1 110 60" class="gt"/><path d="M10 60 A50 50 0 0 1 110 60" class="gv" pathLength="100" stroke-dasharray="62 100" data-draw/></svg><b>62%</b><span>of 50 due customers have booked</span></div>
+        <div class="rx2"><p>Saved prescription · Ravi K.</p>
+          <table><tr><th></th><th>SPH</th><th>CYL</th><th>AXIS</th><th>ADD</th></tr><tr><td>R</td><td>-1.75</td><td>-0.50</td><td>90</td><td>+1.50</td></tr><tr><td>L</td><td>-2.00</td><td>-0.75</td><td>85</td><td>+1.50</td></tr></table>
+          <small>Last test 6 Dec 2026 · next due Dec 2027</small></div>
       </div>
     </div>
+    <div class="dcard">
+      <h4>Days each lab takes (promise: 5 days)</h4>
+      <div class="labs">        <div class="lb2"><span>City Lab</span><div class="lt"><i class="" style="--w:44.0%"></i><u style="left:62.5%"></u></div><b>3.5 d</b></div>        <div class="lb2"><span>Prime Lens</span><div class="lt"><i class="over" style="--w:81.0%"></i><u style="left:62.5%"></u></div><b>6.5 d</b></div>        <div class="lb2"><span>Vision Co.</span><div class="lt"><i class="" style="--w:50.0%"></i><u style="left:62.5%"></u></div><b>4.0 d</b></div>        <div class="lb2"><span>Hi-Index Lab</span><div class="lt"><i class="over" style="--w:69.0%"></i><u style="left:62.5%"></u></div><b>5.5 d</b></div></div>
+    </div>
   </div>
-</div>
-
-      <div class="askcol">
+</div>      <div class="askcol">
         <p class="tryit navy"><span class="pulse-dot"></span>Ask your dashboard: tap a question</p>
         <div class="dphone chatphone" data-chat-id="optical-ask">
   <div class="scr">
@@ -370,7 +380,7 @@
 </dialog>
 <dialog class="lb" id="lb"><img id="lbImg" alt=""><p id="lbCap"></p><button type="button" id="lbClose" aria-label="Close">×</button></dialog>
 <script type="application/json" id="waData">{"hotels": {"label": "hotel / room stay", "menu": "Hotels & stays", "problems": ["Enquiries come at night and go unanswered", "The same questions, fifty times a day", "Double bookings between phone, walk-ins and booking sites", "Advances tracked in a notebook", "Guests get lost on the ghat road", "Happy guests leave without a review"]}, "restaurants": {"label": "restaurant", "menu": "Restaurants", "problems": ["The phone rings nonstop at lunch time", "Delivery apps take a big share of every order", "Crowd and confusion at the counter", "The menu changes daily, customers don't know", "No idea what sold best this week", "New people in town can't find you"]}, "optical": {"label": "optical store", "menu": "Optical stores", "problems": ["Prescriptions on paper slips get lost", "Customers call to ask: are my glasses ready?", "Nobody comes back for the yearly eye test", "Lab orders and balances tracked in a register", "Customers can't see new frames without visiting", "Hard to stand out from the shop next door"]}, "dental": {"label": "dental clinic", "menu": "Dental clinics", "problems": ["The phone rings while the doctor is treating", "Patients forget their next sitting", "Six-month check-ups are forgotten", "Treatment plans and payments on paper", "Too many patients in one hour, empty chair the next", "New patients can't judge the clinic online"]}, "stores": {"label": "department store / supermarket", "menu": "Department stores", "problems": ["Items run out before anyone notices", "Credit (khata) balances in a notebook", "Home-delivery orders come as phone calls", "Offers reach nobody", "No clear picture of daily sales", "Staff mistakes at billing"]}, "promotion": {"label": "business", "menu": "Digital promotion", "problems": ["I want more customers from Instagram and Facebook", "I want to run Google or Meta ads", "My Google listing gets few calls"]}, "other": {"label": "business", "menu": "Other business", "problems": ["Too much paperwork and manual updates", "Missed enquiries and calls", "No clear view of sales and payments", "Customers don't come back", "I need a website or WhatsApp assistant"]}}</script>
-<script src="assets/vendor/anime.umd.min.js?v=7018cc36" defer></script>
-<script src="assets/site.js?v=7018cc36" defer></script>
+<script src="assets/vendor/anime.umd.min.js?v=0a92c781" defer></script>
+<script src="assets/site.js?v=0a92c781" defer></script>
 </body>
 </html>

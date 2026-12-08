@@ -398,6 +398,7 @@ def _ask(name, turns):
 
 DASH = {
     "hotels": {
+        "heading": "Your front desk on one screen: every room, every night",
         "title": "Hilltop Retreat · Today", "who": "Owner and front desk",
         "kpis": [("Rooms booked tonight", "14 / 18", "+3 since morning"), ("Check-ins today", "6", "2 arriving after 6 PM"),
                  ("Advance received", "Rs 38,500", "this week"), ("New reviews", "4.7 ★", "5 new this week")],
@@ -413,6 +414,7 @@ DASH = {
         ]),
     },
     "restaurants": {
+        "heading": "Your kitchen and counter, live",
         "title": "Sri Sai Tiffins & Meals · Today", "who": "Owner and counter",
         "kpis": [("Sales today", "Rs 42,300", "+12% vs last Tuesday"), ("Orders", "318", "96 on WhatsApp"),
                  ("Busiest hour", "1-2 PM", "74 orders"), ("Avg. wait", "11 min", "down from 18")],
@@ -427,6 +429,7 @@ DASH = {
         ]),
     },
     "optical": {
+        "heading": "Every pair, from eye test to collected",
         "title": "Clear Vision Opticals · This week", "who": "Owner and counter",
         "kpis": [("Orders ready", "12", "customers told on WhatsApp"), ("Waiting on lab", "7", "2 past due date"),
                  ("Eye tests booked", "23", "8 from reminders"), ("Balance to collect", "Rs 18,600", "on 12 orders")],
@@ -441,6 +444,7 @@ DASH = {
         ]),
     },
     "dental": {
+        "heading": "Both chairs, the whole day, at a glance",
         "title": "Smile Dental Care · Today", "who": "Doctor and front desk",
         "kpis": [("Appointments", "18", "3 slots free after 5 PM"), ("Arrived", "7", "1 waiting now"),
                  ("Sittings due this week", "11", "reminders sent"), ("Recall visits", "6", "from 6-month reminders")],
@@ -455,6 +459,7 @@ DASH = {
         ]),
     },
     "stores": {
+        "heading": "Stock, credit and sales, without the notebook",
         "title": "Lakshmi Super Market · Today", "who": "Owner and billing staff",
         "kpis": [("Sales today", "Rs 64,800", "+8% vs last week"), ("WhatsApp orders", "27", "22 delivered"),
                  ("Credit to collect", "Rs 1,12,400", "from 58 customers"), ("Items low", "9", "reorder list ready")],
