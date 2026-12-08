@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=3aa16e54">
+<link rel="stylesheet" href="assets/site.css?v=7018cc36">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-biz="restaurants" class="pg-restaurants">
@@ -126,7 +126,7 @@
       </ul>
     </div>
     <div class="bhphone">
-      <p class="tryit"><span class="pulse-dot"></span>Try it: tap the green replies</p>
+      <p class="tryit"><span class="pulse-dot"></span>WhatsApp Business API sample: tap the green replies</p>
       <div class="dphone chatphone" data-chat-id="restaurants-chat">
   <div class="scr">
     <div class="wah"><span class="av">S</span><div><b>Sri Sai Tiffins &amp; Meals</b><small>Sample restaurant · Yelamanchili</small></div><button class="rst" type="button" data-restart aria-label="Start the chat again"><svg class="ico" aria-hidden="true"><use href="#i-replay"/></svg></button></div>
@@ -229,6 +229,48 @@
   </div>
 </section>
 
+<section class="band" id="dashboard">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kick"><i></i>Your dashboard</p><h2 class="split">Everything you need to know, on one screen</h2></div>
+      <p class="lead" data-r>A simple screen for the owner and counter: today's numbers, what needs attention and what to do next. Or just ask the assistant beside it, in plain words. Sample data shown.</p>
+    </div>
+    <div class="dashgrid">
+      <div class="dash" data-r>
+  <div class="dwin"><span></span><span></span><span></span><b>Sri Sai Tiffins &amp; Meals · Today</b><em>Sample data</em></div>
+  <div class="dbody">
+    <div class="kpis"><div class="kpi"><span>Sales today</span><b>Rs 42,300</b><small>+12% vs last Tuesday</small></div><div class="kpi"><span>Orders</span><b>318</b><small>96 on WhatsApp</small></div><div class="kpi"><span>Busiest hour</span><b>1-2 PM</b><small>74 orders</small></div><div class="kpi"><span>Avg. wait</span><b>11 min</b><small>down from 18</small></div></div>
+    <div class="dgrid">
+      <div class="dcard">
+        <h4>Orders by hour, 8 AM to 9 PM</h4>
+        <div class="bars"><div class="barc"><i style="--h:29.7%"><em>22</em></i><span>8a</span></div><div class="barc"><i style="--h:24.3%"><em>18</em></i><span>10a</span></div><div class="barc"><i style="--h:55.4%"><em>41</em></i><span>12p</span></div><div class="barc"><i style="--h:100.0%"><em>74</em></i><span>1p</span></div><div class="barc"><i style="--h:70.3%"><em>52</em></i><span>2p</span></div><div class="barc"><i style="--h:51.4%"><em>38</em></i><span>7p</span></div><div class="barc"><i style="--h:60.8%"><em>45</em></i><span>8p</span></div><div class="barc"><i style="--h:37.8%"><em>28</em></i><span>9p</span></div></div>
+      </div>
+      <div class="dcard">
+        <h4>Top items today</h4>
+        <table class="dtab"><thead><tr><th>Item</th><th>Sold</th><th>Sales</th><th>Stock</th></tr></thead>
+        <tbody><tr><td>Chicken biryani</td><td>84</td><td>Rs 18,480</td><td><span class="st">Low</span></td></tr><tr><td>Veg meals</td><td>96</td><td>Rs 11,520</td><td><span class="st">OK</span></td></tr><tr><td>Masala dosa</td><td>61</td><td>Rs 4,270</td><td><span class="st">OK</span></td></tr></tbody></table>
+        <div class="alerts"><p><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg>Chicken stock low for dinner</p><p><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg>Token 214 waiting 15 min</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      <div class="askcol">
+        <p class="tryit navy"><span class="pulse-dot"></span>Ask your dashboard: tap a question</p>
+        <div class="dphone chatphone" data-chat-id="restaurants-ask">
+  <div class="scr">
+    <div class="wah" style="background:#0B2545"><span class="av" style="color:#0B2545">L</span><div><b>Ask your dashboard</b><small>Dashboard assistant · sample</small></div><button class="rst" type="button" data-restart aria-label="Start the chat again"><svg class="ico" aria-hidden="true"><use href="#i-replay"/></svg></button></div>
+    <div class="chat" aria-live="polite" data-chat></div>
+    <div class="bar"><div class="in">Tap a reply above</div></div>
+  </div>
+  <script type="application/json" data-chat-script>{"av": "L", "name": "Ask your dashboard", "sub": "Dashboard assistant \u00b7 sample", "turns": [{"bot": "Hi! Ask me about today\u0027s sales or stock.", "opts": ["What sold best this week?", "How much came from WhatsApp?"], "pick": 0}, {"bot": "This week\u0027s top 3:\n1. Chicken biryani \u00b7 512 plates\n2. Veg meals \u00b7 488\n3. Masala dosa \u00b7 301\nBiryani sells out by 2 PM on Sundays.", "opts": ["Remind me to order more chicken"], "pick": 0}, {"bot": "Reminder set for *Saturday 7 PM*: order extra chicken for Sunday lunch.", "opts": []}]}</script>
+</div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band tint">
   <div class="wrap">
     <div class="head">
@@ -328,7 +370,7 @@
 </dialog>
 <dialog class="lb" id="lb"><img id="lbImg" alt=""><p id="lbCap"></p><button type="button" id="lbClose" aria-label="Close">×</button></dialog>
 <script type="application/json" id="waData">{"hotels": {"label": "hotel / room stay", "menu": "Hotels & stays", "problems": ["Enquiries come at night and go unanswered", "The same questions, fifty times a day", "Double bookings between phone, walk-ins and booking sites", "Advances tracked in a notebook", "Guests get lost on the ghat road", "Happy guests leave without a review"]}, "restaurants": {"label": "restaurant", "menu": "Restaurants", "problems": ["The phone rings nonstop at lunch time", "Delivery apps take a big share of every order", "Crowd and confusion at the counter", "The menu changes daily, customers don't know", "No idea what sold best this week", "New people in town can't find you"]}, "optical": {"label": "optical store", "menu": "Optical stores", "problems": ["Prescriptions on paper slips get lost", "Customers call to ask: are my glasses ready?", "Nobody comes back for the yearly eye test", "Lab orders and balances tracked in a register", "Customers can't see new frames without visiting", "Hard to stand out from the shop next door"]}, "dental": {"label": "dental clinic", "menu": "Dental clinics", "problems": ["The phone rings while the doctor is treating", "Patients forget their next sitting", "Six-month check-ups are forgotten", "Treatment plans and payments on paper", "Too many patients in one hour, empty chair the next", "New patients can't judge the clinic online"]}, "stores": {"label": "department store / supermarket", "menu": "Department stores", "problems": ["Items run out before anyone notices", "Credit (khata) balances in a notebook", "Home-delivery orders come as phone calls", "Offers reach nobody", "No clear picture of daily sales", "Staff mistakes at billing"]}, "promotion": {"label": "business", "menu": "Digital promotion", "problems": ["I want more customers from Instagram and Facebook", "I want to run Google or Meta ads", "My Google listing gets few calls"]}, "other": {"label": "business", "menu": "Other business", "problems": ["Too much paperwork and manual updates", "Missed enquiries and calls", "No clear view of sales and payments", "Customers don't come back", "I need a website or WhatsApp assistant"]}}</script>
-<script src="assets/vendor/anime.umd.min.js?v=3aa16e54" defer></script>
-<script src="assets/site.js?v=3aa16e54" defer></script>
+<script src="assets/vendor/anime.umd.min.js?v=7018cc36" defer></script>
+<script src="assets/site.js?v=7018cc36" defer></script>
 </body>
 </html>

@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=3aa16e54">
+<link rel="stylesheet" href="assets/site.css?v=7018cc36">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-biz="optical" class="pg-optical">
@@ -126,7 +126,7 @@
       </ul>
     </div>
     <div class="bhphone">
-      <p class="tryit"><span class="pulse-dot"></span>Try it: tap the green replies</p>
+      <p class="tryit"><span class="pulse-dot"></span>WhatsApp Business API sample: tap the green replies</p>
       <div class="dphone chatphone" data-chat-id="optical-chat">
   <div class="scr">
     <div class="wah"><span class="av">C</span><div><b>Clear Vision Opticals</b><small>Sample optical store · Anakapalle</small></div><button class="rst" type="button" data-restart aria-label="Start the chat again"><svg class="ico" aria-hidden="true"><use href="#i-replay"/></svg></button></div>
@@ -229,6 +229,48 @@
   </div>
 </section>
 
+<section class="band" id="dashboard">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kick"><i></i>Your dashboard</p><h2 class="split">Everything you need to know, on one screen</h2></div>
+      <p class="lead" data-r>A simple screen for the owner and counter: today's numbers, what needs attention and what to do next. Or just ask the assistant beside it, in plain words. Sample data shown.</p>
+    </div>
+    <div class="dashgrid">
+      <div class="dash" data-r>
+  <div class="dwin"><span></span><span></span><span></span><b>Clear Vision Opticals · This week</b><em>Sample data</em></div>
+  <div class="dbody">
+    <div class="kpis"><div class="kpi"><span>Orders ready</span><b>12</b><small>customers told on WhatsApp</small></div><div class="kpi"><span>Waiting on lab</span><b>7</b><small>2 past due date</small></div><div class="kpi"><span>Eye tests booked</span><b>23</b><small>8 from reminders</small></div><div class="kpi"><span>Balance to collect</span><b>Rs 18,600</b><small>on 12 orders</small></div></div>
+    <div class="dgrid">
+      <div class="dcard">
+        <h4>Eye tests per day</h4>
+        <div class="bars"><div class="barc"><i style="--h:50.0%"><em>3</em></i><span>Mon</span></div><div class="barc"><i style="--h:66.7%"><em>4</em></i><span>Tue</span></div><div class="barc"><i style="--h:33.3%"><em>2</em></i><span>Wed</span></div><div class="barc"><i style="--h:83.3%"><em>5</em></i><span>Thu</span></div><div class="barc"><i style="--h:50.0%"><em>3</em></i><span>Fri</span></div><div class="barc"><i style="--h:100.0%"><em>6</em></i><span>Sat</span></div><div class="barc"><i style="--h:0.0%"><em>0</em></i><span>Sun</span></div></div>
+      </div>
+      <div class="dcard">
+        <h4>Orders to follow up</h4>
+        <table class="dtab"><thead><tr><th>Order</th><th>Customer</th><th>Lab</th><th>Status</th></tr></thead>
+        <tbody><tr><td>CV-2381</td><td>Ravi K.</td><td>City Lab</td><td><span class="st">Ready</span></td></tr><tr><td>CV-2390</td><td>Sita P.</td><td>Prime Lens</td><td><span class="st">2 days late</span></td></tr><tr><td>CV-2394</td><td>Kiran M.</td><td>City Lab</td><td><span class="st">In lab</span></td></tr></tbody></table>
+        <div class="alerts"><p><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg>CV-2390 is late: call Prime Lens</p><p><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg>31 customers due for yearly check-up</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      <div class="askcol">
+        <p class="tryit navy"><span class="pulse-dot"></span>Ask your dashboard: tap a question</p>
+        <div class="dphone chatphone" data-chat-id="optical-ask">
+  <div class="scr">
+    <div class="wah" style="background:#0B2545"><span class="av" style="color:#0B2545">L</span><div><b>Ask your dashboard</b><small>Dashboard assistant · sample</small></div><button class="rst" type="button" data-restart aria-label="Start the chat again"><svg class="ico" aria-hidden="true"><use href="#i-replay"/></svg></button></div>
+    <div class="chat" aria-live="polite" data-chat></div>
+    <div class="bar"><div class="in">Tap a reply above</div></div>
+  </div>
+  <script type="application/json" data-chat-script>{"av": "L", "name": "Ask your dashboard", "sub": "Dashboard assistant \u00b7 sample", "turns": [{"bot": "Hello! Ask me about orders, eye tests or customers.", "opts": ["Which orders are late?", "Who is due for a check-up?"], "pick": 0}, {"bot": "1 order is late:\n*CV-2390* \u00b7 Sita P. \u00b7 progressive lenses\nPrime Lens promised Fri 4 Dec.", "opts": ["Tell the customer"], "pick": 0}, {"bot": "Sent to Sita P. on WhatsApp: \"Your lenses are taking 2 more days. We will message you when ready.\"", "opts": []}]}</script>
+</div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band tint">
   <div class="wrap">
     <div class="head">
@@ -328,7 +370,7 @@
 </dialog>
 <dialog class="lb" id="lb"><img id="lbImg" alt=""><p id="lbCap"></p><button type="button" id="lbClose" aria-label="Close">×</button></dialog>
 <script type="application/json" id="waData">{"hotels": {"label": "hotel / room stay", "menu": "Hotels & stays", "problems": ["Enquiries come at night and go unanswered", "The same questions, fifty times a day", "Double bookings between phone, walk-ins and booking sites", "Advances tracked in a notebook", "Guests get lost on the ghat road", "Happy guests leave without a review"]}, "restaurants": {"label": "restaurant", "menu": "Restaurants", "problems": ["The phone rings nonstop at lunch time", "Delivery apps take a big share of every order", "Crowd and confusion at the counter", "The menu changes daily, customers don't know", "No idea what sold best this week", "New people in town can't find you"]}, "optical": {"label": "optical store", "menu": "Optical stores", "problems": ["Prescriptions on paper slips get lost", "Customers call to ask: are my glasses ready?", "Nobody comes back for the yearly eye test", "Lab orders and balances tracked in a register", "Customers can't see new frames without visiting", "Hard to stand out from the shop next door"]}, "dental": {"label": "dental clinic", "menu": "Dental clinics", "problems": ["The phone rings while the doctor is treating", "Patients forget their next sitting", "Six-month check-ups are forgotten", "Treatment plans and payments on paper", "Too many patients in one hour, empty chair the next", "New patients can't judge the clinic online"]}, "stores": {"label": "department store / supermarket", "menu": "Department stores", "problems": ["Items run out before anyone notices", "Credit (khata) balances in a notebook", "Home-delivery orders come as phone calls", "Offers reach nobody", "No clear picture of daily sales", "Staff mistakes at billing"]}, "promotion": {"label": "business", "menu": "Digital promotion", "problems": ["I want more customers from Instagram and Facebook", "I want to run Google or Meta ads", "My Google listing gets few calls"]}, "other": {"label": "business", "menu": "Other business", "problems": ["Too much paperwork and manual updates", "Missed enquiries and calls", "No clear view of sales and payments", "Customers don't come back", "I need a website or WhatsApp assistant"]}}</script>
-<script src="assets/vendor/anime.umd.min.js?v=3aa16e54" defer></script>
-<script src="assets/site.js?v=3aa16e54" defer></script>
+<script src="assets/vendor/anime.umd.min.js?v=7018cc36" defer></script>
+<script src="assets/site.js?v=7018cc36" defer></script>
 </body>
 </html>

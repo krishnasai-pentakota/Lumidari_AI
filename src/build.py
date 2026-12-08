@@ -154,7 +154,7 @@ def main():
     for out, tpl, pid, biz, title, desc, revs in pages:
         b = next((x for x in C.BUSINESSES if x["slug"] == pid), None)
         html = env.get_template(tpl).render(page_id=pid, biz=biz, title=title, desc=desc, b=b,
-                                            review_list=revs, **common)
+                                            review_list=revs, dash=C.DASH.get(pid), **common)
         (OUT / out).write_text(html)
         print("wrote", out)
 

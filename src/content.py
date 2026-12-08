@@ -388,3 +388,84 @@ def wa_problems():
         "Too much paperwork and manual updates", "Missed enquiries and calls", "No clear view of sales and payments",
         "Customers don't come back", "I need a website or WhatsApp assistant"]}
     return data
+
+
+# ---------------------------------------------------------------------------
+# Sample owner dashboards and dashboard assistant chats, one per business.
+def _ask(name, turns):
+    return {"name": name, "sub": "Dashboard assistant · sample", "av": "L", "turns": turns}
+
+
+DASH = {
+    "hotels": {
+        "title": "Hilltop Retreat · Today", "who": "Owner and front desk",
+        "kpis": [("Rooms booked tonight", "14 / 18", "+3 since morning"), ("Check-ins today", "6", "2 arriving after 6 PM"),
+                 ("Advance received", "Rs 38,500", "this week"), ("New reviews", "4.7 ★", "5 new this week")],
+        "chart": ("Bookings by source, this week", ["WhatsApp", "Website", "Walk-in", "Booking sites", "Phone"], [21, 9, 4, 7, 3]),
+        "table": ("Arriving today", ["Guest", "Room", "Time", "Balance"],
+                  [("Priya S.", "Family room", "12:30 PM", "Rs 3,700"), ("Arjun K.", "Cottage 2", "3:00 PM", "Paid"),
+                   ("Meena R.", "Tent 1", "6:30 PM", "Rs 700")]),
+        "alerts": ["Cottage 4 needs housekeeping before 2 PM", "2 guests asked for a bonfire tonight"],
+        "ask": _ask("Ask your dashboard", [
+            {"bot": "Good morning! Ask me anything about your bookings.", "opts": ["How many rooms are free this weekend?", "Who still owes a balance?"], "pick": 0},
+            {"bot": "This weekend (Sat 12 Dec):\n*4 rooms free*: 2 cottages, 1 family room, 1 tent.\nLast weekend you were full by Thursday.", "opts": ["Send an offer to past guests"], "pick": 0},
+            {"bot": "Done. A weekend offer went to *126 past guests* who said yes to offers. I will show you the replies here.", "opts": []},
+        ]),
+    },
+    "restaurants": {
+        "title": "Sri Sai Tiffins & Meals · Today", "who": "Owner and counter",
+        "kpis": [("Sales today", "Rs 42,300", "+12% vs last Tuesday"), ("Orders", "318", "96 on WhatsApp"),
+                 ("Busiest hour", "1-2 PM", "74 orders"), ("Avg. wait", "11 min", "down from 18")],
+        "chart": ("Orders by hour, 8 AM to 9 PM", ["8a", "10a", "12p", "1p", "2p", "7p", "8p", "9p"], [22, 18, 41, 74, 52, 38, 45, 28]),
+        "table": ("Top items today", ["Item", "Sold", "Sales", "Stock"],
+                  [("Chicken biryani", "84", "Rs 18,480", "Low"), ("Veg meals", "96", "Rs 11,520", "OK"), ("Masala dosa", "61", "Rs 4,270", "OK")]),
+        "alerts": ["Chicken stock low for dinner", "Token 214 waiting 15 min"],
+        "ask": _ask("Ask your dashboard", [
+            {"bot": "Hi! Ask me about today's sales or stock.", "opts": ["What sold best this week?", "How much came from WhatsApp?"], "pick": 0},
+            {"bot": "This week's top 3:\n1. Chicken biryani · 512 plates\n2. Veg meals · 488\n3. Masala dosa · 301\nBiryani sells out by 2 PM on Sundays.", "opts": ["Remind me to order more chicken"], "pick": 0},
+            {"bot": "Reminder set for *Saturday 7 PM*: order extra chicken for Sunday lunch.", "opts": []},
+        ]),
+    },
+    "optical": {
+        "title": "Clear Vision Opticals · This week", "who": "Owner and counter",
+        "kpis": [("Orders ready", "12", "customers told on WhatsApp"), ("Waiting on lab", "7", "2 past due date"),
+                 ("Eye tests booked", "23", "8 from reminders"), ("Balance to collect", "Rs 18,600", "on 12 orders")],
+        "chart": ("Eye tests per day", ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], [3, 4, 2, 5, 3, 6, 0]),
+        "table": ("Orders to follow up", ["Order", "Customer", "Lab", "Status"],
+                  [("CV-2381", "Ravi K.", "City Lab", "Ready"), ("CV-2390", "Sita P.", "Prime Lens", "2 days late"), ("CV-2394", "Kiran M.", "City Lab", "In lab")]),
+        "alerts": ["CV-2390 is late: call Prime Lens", "31 customers due for yearly check-up"],
+        "ask": _ask("Ask your dashboard", [
+            {"bot": "Hello! Ask me about orders, eye tests or customers.", "opts": ["Which orders are late?", "Who is due for a check-up?"], "pick": 0},
+            {"bot": "1 order is late:\n*CV-2390* · Sita P. · progressive lenses\nPrime Lens promised Fri 4 Dec.", "opts": ["Tell the customer"], "pick": 0},
+            {"bot": "Sent to Sita P. on WhatsApp: \"Your lenses are taking 2 more days. We will message you when ready.\"", "opts": []},
+        ]),
+    },
+    "dental": {
+        "title": "Smile Dental Care · Today", "who": "Doctor and front desk",
+        "kpis": [("Appointments", "18", "3 slots free after 5 PM"), ("Arrived", "7", "1 waiting now"),
+                 ("Sittings due this week", "11", "reminders sent"), ("Recall visits", "6", "from 6-month reminders")],
+        "chart": ("Visits by treatment, this month", ["Check-up", "Cleaning", "Fillings", "Root canal", "Braces"], [42, 31, 26, 14, 9]),
+        "table": ("Next patients", ["Time", "Patient", "For", "Status"],
+                  [("4:00 PM", "Anil R.", "Root canal · sitting 2", "Arrived"), ("4:30 PM", "Lakshmi D.", "Cleaning", "Booked"), ("5:00 PM", "New patient", "Tooth pain", "Booked")]),
+        "alerts": ["Anil R. balance Rs 2,500 after today", "No-show: 11:30 AM slot"],
+        "ask": _ask("Ask your dashboard", [
+            {"bot": "Good evening, doctor. Ask me about today or this week.", "opts": ["Who missed a sitting this month?", "How many free slots tomorrow?"], "pick": 0},
+            {"bot": "3 patients missed a sitting:\nRamesh T. · root canal\nFarah S. · braces adjustment\nVenu G. · crown fitting", "opts": ["Send them a booking link"], "pick": 0},
+            {"bot": "Sent. Each got a WhatsApp message with free times this week. 1 has already booked for Thursday.", "opts": []},
+        ]),
+    },
+    "stores": {
+        "title": "Lakshmi Super Market · Today", "who": "Owner and billing staff",
+        "kpis": [("Sales today", "Rs 64,800", "+8% vs last week"), ("WhatsApp orders", "27", "22 delivered"),
+                 ("Credit to collect", "Rs 1,12,400", "from 58 customers"), ("Items low", "9", "reorder list ready")],
+        "chart": ("Sales this week (Rs thousand)", ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], [52, 48, 55, 61, 58, 79, 65]),
+        "table": ("Low stock", ["Item", "Left", "Sells per day", "Order"],
+                  [("Sunflower oil 1 L", "14", "9", "Today"), ("Sona masoori 25 kg", "6", "3", "Tomorrow"), ("Toothpaste 150 g", "11", "5", "Tomorrow")]),
+        "alerts": ["12 credit customers over 30 days", "Delivery LS-219 out at 6:10 PM"],
+        "ask": _ask("Ask your dashboard", [
+            {"bot": "Namaste! Ask me about sales, stock or credit.", "opts": ["Who owes the most credit?", "What should I reorder?"], "pick": 0},
+            {"bot": "Top 3 credit balances:\nSrinivas K. · Rs 8,450 · 41 days\nPadma V. · Rs 6,200 · 35 days\nRaju B. · Rs 5,900 · 18 days", "opts": ["Send polite reminders"], "pick": 0},
+            {"bot": "Polite reminders sent with a UPI link to the 12 customers over 30 days. Padma V. has already paid Rs 3,000.", "opts": []},
+        ]),
+    },
+}

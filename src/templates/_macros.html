@@ -82,3 +82,25 @@
   </div>
 </section>
 {% endmacro %}
+
+{% macro dashboard(d) %}
+<div class="dash" data-r>
+  <div class="dwin"><span></span><span></span><span></span><b>{{ d.title }}</b><em>Sample data</em></div>
+  <div class="dbody">
+    <div class="kpis">{% for l, v, n in d.kpis %}<div class="kpi"><span>{{ l }}</span><b>{{ v }}</b><small>{{ n }}</small></div>{% endfor %}</div>
+    <div class="dgrid">
+      <div class="dcard">
+        <h4>{{ d.chart[0] }}</h4>
+        {% set mx = d.chart[2]|max %}
+        <div class="bars">{% for lab in d.chart[1] %}{% set v = d.chart[2][loop.index0] %}<div class="barc"><i style="--h:{{ (v / mx * 100)|round(1) }}%"><em>{{ v }}</em></i><span>{{ lab }}</span></div>{% endfor %}</div>
+      </div>
+      <div class="dcard">
+        <h4>{{ d.table[0] }}</h4>
+        <table class="dtab"><thead><tr>{% for c in d.table[1] %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+        <tbody>{% for r in d.table[2] %}<tr>{% for c in r %}<td>{% if loop.last %}<span class="st">{{ c }}</span>{% else %}{{ c }}{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody></table>
+        <div class="alerts">{% for a in d.alerts %}<p>{{ icon('i-bell') }}{{ a }}</p>{% endfor %}</div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endmacro %}

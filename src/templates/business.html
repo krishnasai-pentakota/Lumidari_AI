@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import icon, phone_chat, arch, problems, ba, steps, cta with context %}
+{% from "_macros.html" import icon, phone_chat, arch, problems, ba, steps, cta, dashboard with context %}
 {% block main %}
 <section class="bhero band">
   <div class="wrap bhgrid">
@@ -17,7 +17,7 @@
       </ul>
     </div>
     <div class="bhphone">
-      <p class="tryit"><span class="pulse-dot"></span>Try it: tap the green replies</p>
+      <p class="tryit"><span class="pulse-dot"></span>WhatsApp Business API sample: tap the green replies</p>
       {{ phone_chat(b.chat, b.slug ~ '-chat') }}
       <div class="ownerping" data-owner-ping>{{ icon('i-bell') }}<div><b>Owner's phone</b><span>{{ b.chat.owner }}</span></div></div>
     </div>
@@ -43,6 +43,22 @@
       <p class="lead" data-r>Customers find you, get an answer straight away, and everything lands in one place that you and your team can see. Follow the light from left to right.</p>
     </div>
     {{ arch(b.arch, b.slug ~ '-arch') }}
+  </div>
+</section>
+
+<section class="band" id="dashboard">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kick"><i></i>Your dashboard</p><h2 class="split">Everything you need to know, on one screen</h2></div>
+      <p class="lead" data-r>A simple screen for the {{ dash.who|lower }}: today's numbers, what needs attention and what to do next. Or just ask the assistant beside it, in plain words. Sample data shown.</p>
+    </div>
+    <div class="dashgrid">
+      {{ dashboard(dash) }}
+      <div class="askcol">
+        <p class="tryit navy"><span class="pulse-dot"></span>Ask your dashboard: tap a question</p>
+        {{ phone_chat(dash.ask, b.slug ~ '-ask', color='#0B2545') }}
+      </div>
+    </div>
   </div>
 </section>
 

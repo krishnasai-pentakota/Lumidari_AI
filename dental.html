@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=3aa16e54">
+<link rel="stylesheet" href="assets/site.css?v=7018cc36">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-biz="dental" class="pg-dental">
@@ -126,7 +126,7 @@
       </ul>
     </div>
     <div class="bhphone">
-      <p class="tryit"><span class="pulse-dot"></span>Try it: tap the green replies</p>
+      <p class="tryit"><span class="pulse-dot"></span>WhatsApp Business API sample: tap the green replies</p>
       <div class="dphone chatphone" data-chat-id="dental-chat">
   <div class="scr">
     <div class="wah"><span class="av">S</span><div><b>Smile Dental Care</b><small>Sample dental clinic</small></div><button class="rst" type="button" data-restart aria-label="Start the chat again"><svg class="ico" aria-hidden="true"><use href="#i-replay"/></svg></button></div>
@@ -229,6 +229,48 @@
   </div>
 </section>
 
+<section class="band" id="dashboard">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kick"><i></i>Your dashboard</p><h2 class="split">Everything you need to know, on one screen</h2></div>
+      <p class="lead" data-r>A simple screen for the doctor and front desk: today's numbers, what needs attention and what to do next. Or just ask the assistant beside it, in plain words. Sample data shown.</p>
+    </div>
+    <div class="dashgrid">
+      <div class="dash" data-r>
+  <div class="dwin"><span></span><span></span><span></span><b>Smile Dental Care · Today</b><em>Sample data</em></div>
+  <div class="dbody">
+    <div class="kpis"><div class="kpi"><span>Appointments</span><b>18</b><small>3 slots free after 5 PM</small></div><div class="kpi"><span>Arrived</span><b>7</b><small>1 waiting now</small></div><div class="kpi"><span>Sittings due this week</span><b>11</b><small>reminders sent</small></div><div class="kpi"><span>Recall visits</span><b>6</b><small>from 6-month reminders</small></div></div>
+    <div class="dgrid">
+      <div class="dcard">
+        <h4>Visits by treatment, this month</h4>
+        <div class="bars"><div class="barc"><i style="--h:100.0%"><em>42</em></i><span>Check-up</span></div><div class="barc"><i style="--h:73.8%"><em>31</em></i><span>Cleaning</span></div><div class="barc"><i style="--h:61.9%"><em>26</em></i><span>Fillings</span></div><div class="barc"><i style="--h:33.3%"><em>14</em></i><span>Root canal</span></div><div class="barc"><i style="--h:21.4%"><em>9</em></i><span>Braces</span></div></div>
+      </div>
+      <div class="dcard">
+        <h4>Next patients</h4>
+        <table class="dtab"><thead><tr><th>Time</th><th>Patient</th><th>For</th><th>Status</th></tr></thead>
+        <tbody><tr><td>4:00 PM</td><td>Anil R.</td><td>Root canal · sitting 2</td><td><span class="st">Arrived</span></td></tr><tr><td>4:30 PM</td><td>Lakshmi D.</td><td>Cleaning</td><td><span class="st">Booked</span></td></tr><tr><td>5:00 PM</td><td>New patient</td><td>Tooth pain</td><td><span class="st">Booked</span></td></tr></tbody></table>
+        <div class="alerts"><p><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg>Anil R. balance Rs 2,500 after today</p><p><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg>No-show: 11:30 AM slot</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      <div class="askcol">
+        <p class="tryit navy"><span class="pulse-dot"></span>Ask your dashboard: tap a question</p>
+        <div class="dphone chatphone" data-chat-id="dental-ask">
+  <div class="scr">
+    <div class="wah" style="background:#0B2545"><span class="av" style="color:#0B2545">L</span><div><b>Ask your dashboard</b><small>Dashboard assistant · sample</small></div><button class="rst" type="button" data-restart aria-label="Start the chat again"><svg class="ico" aria-hidden="true"><use href="#i-replay"/></svg></button></div>
+    <div class="chat" aria-live="polite" data-chat></div>
+    <div class="bar"><div class="in">Tap a reply above</div></div>
+  </div>
+  <script type="application/json" data-chat-script>{"av": "L", "name": "Ask your dashboard", "sub": "Dashboard assistant \u00b7 sample", "turns": [{"bot": "Good evening, doctor. Ask me about today or this week.", "opts": ["Who missed a sitting this month?", "How many free slots tomorrow?"], "pick": 0}, {"bot": "3 patients missed a sitting:\nRamesh T. \u00b7 root canal\nFarah S. \u00b7 braces adjustment\nVenu G. \u00b7 crown fitting", "opts": ["Send them a booking link"], "pick": 0}, {"bot": "Sent. Each got a WhatsApp message with free times this week. 1 has already booked for Thursday.", "opts": []}]}</script>
+</div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band tint">
   <div class="wrap">
     <div class="head">
@@ -328,7 +370,7 @@
 </dialog>
 <dialog class="lb" id="lb"><img id="lbImg" alt=""><p id="lbCap"></p><button type="button" id="lbClose" aria-label="Close">×</button></dialog>
 <script type="application/json" id="waData">{"hotels": {"label": "hotel / room stay", "menu": "Hotels & stays", "problems": ["Enquiries come at night and go unanswered", "The same questions, fifty times a day", "Double bookings between phone, walk-ins and booking sites", "Advances tracked in a notebook", "Guests get lost on the ghat road", "Happy guests leave without a review"]}, "restaurants": {"label": "restaurant", "menu": "Restaurants", "problems": ["The phone rings nonstop at lunch time", "Delivery apps take a big share of every order", "Crowd and confusion at the counter", "The menu changes daily, customers don't know", "No idea what sold best this week", "New people in town can't find you"]}, "optical": {"label": "optical store", "menu": "Optical stores", "problems": ["Prescriptions on paper slips get lost", "Customers call to ask: are my glasses ready?", "Nobody comes back for the yearly eye test", "Lab orders and balances tracked in a register", "Customers can't see new frames without visiting", "Hard to stand out from the shop next door"]}, "dental": {"label": "dental clinic", "menu": "Dental clinics", "problems": ["The phone rings while the doctor is treating", "Patients forget their next sitting", "Six-month check-ups are forgotten", "Treatment plans and payments on paper", "Too many patients in one hour, empty chair the next", "New patients can't judge the clinic online"]}, "stores": {"label": "department store / supermarket", "menu": "Department stores", "problems": ["Items run out before anyone notices", "Credit (khata) balances in a notebook", "Home-delivery orders come as phone calls", "Offers reach nobody", "No clear picture of daily sales", "Staff mistakes at billing"]}, "promotion": {"label": "business", "menu": "Digital promotion", "problems": ["I want more customers from Instagram and Facebook", "I want to run Google or Meta ads", "My Google listing gets few calls"]}, "other": {"label": "business", "menu": "Other business", "problems": ["Too much paperwork and manual updates", "Missed enquiries and calls", "No clear view of sales and payments", "Customers don't come back", "I need a website or WhatsApp assistant"]}}</script>
-<script src="assets/vendor/anime.umd.min.js?v=3aa16e54" defer></script>
-<script src="assets/site.js?v=3aa16e54" defer></script>
+<script src="assets/vendor/anime.umd.min.js?v=7018cc36" defer></script>
+<script src="assets/site.js?v=7018cc36" defer></script>
 </body>
 </html>

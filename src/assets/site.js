@@ -358,6 +358,10 @@
     reset();
   }
 
+  /* ---------- dashboard bars ---------- */
+  onView($$('.bars'), b => anim($$('i', b), { scaleY: [0, 1], delay: A ? A.stagger(70) : 0, duration: 900, ease: 'outExpo' }));
+  onView($$('.kpi b'), el => anim(el, { opacity: [0, 1], translateY: [10, 0], duration: 600, ease: 'outCubic' }));
+
   /* ---------- promotion orbit ---------- */
   const orb = $('.orbit');
   if (orb && A && !RM) {
