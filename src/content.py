@@ -24,10 +24,10 @@ BUSINESSES = [
         "title": "Hotels, resorts and room stays",
         "kick": "For hotels, resorts and homestays in tourist spots",
         "h1": "Fill your rooms, even while you sleep",
-        "lead": "Guests in Maredumalli, Araku, Lambasingi and other tourist spots plan their trip on WhatsApp at 11 at night. "
+        "lead": "Guests heading to Ooty, Araku, Lonavala or Goa plan their trip on WhatsApp at 11 at night. "
                 "We make sure every enquiry gets an answer, every booking lands in one calendar, and every happy guest leaves a review.",
         "card": "Night-time enquiries, double bookings and advance payments, sorted.",
-        "sample": "Green Valley Stay, Maredumalli",
+        "sample": "Hilltop Retreat, Ooty",
         "problems": [
             ("Enquiries come at night and go unanswered", "A WhatsApp assistant that replies in seconds with rooms, prices, photos and the route, any hour of the day.", "i-moon"),
             ("The same questions, fifty times a day", "Ready answers for price, food, check-in time, route and what to bring. Your staff only handle real bookings.", "i-chat"),
@@ -71,16 +71,16 @@ BUSINESSES = [
             ("Reviews and repeat guests", "Thank-you, review link and festival offers sent for you."),
         ],
         "chat": {
-            "name": "Green Valley Stay", "sub": "Sample resort · Maredumalli", "av": "G",
+            "name": "Hilltop Retreat", "sub": "Sample resort · Ooty", "av": "H",
             "turns": [
-                {"bot": "Namaste! Welcome to Green Valley Stay, Maredumalli.\nHow can I help you?", "opts": ["Rooms and prices", "Photos and route", "Talk to the owner"], "pick": 0},
+                {"bot": "Namaste! Welcome to Hilltop Retreat, Ooty.\nHow can I help you?", "opts": ["Rooms and prices", "Photos and route", "Talk to the owner"], "pick": 0},
                 {"bot": "Which dates are you planning?", "opts": ["This Saturday", "Next weekend", "Other dates"], "pick": 0},
                 {"bot": "Saturday 12 Dec, 1 night. Free rooms:\n\n*Cottage* (2 guests) · Rs 3,500\n*Family room* (4 guests) · Rs 5,200\n*Tent* (2 guests) · Rs 2,200\n\nBreakfast included.", "opts": ["Cottage", "Family room", "Tent"], "pick": 1},
                 {"bot": "Family room on Sat 12 Dec. How many guests?", "opts": ["2 adults + 2 kids", "4 adults"], "pick": 0},
                 {"bot": "To hold the room, pay an advance of Rs 1,500 on the payment link. The balance is paid at check-in.", "opts": ["I have paid"], "pick": 0},
-                {"bot": "Booked! Code *GV-7Q2M*\nFamily room · Sat 12 Dec · 2 adults + 2 kids\nCheck-in from 12 PM.\n\nRoute: Rajahmundry to Maredumalli, about 2 hours on the ghat road. We will send the map pin on Friday.", "opts": []},
+                {"bot": "Booked! Code *HR-7Q2M*\nFamily room · Sat 12 Dec · 2 adults + 2 kids\nCheck-in from 12 PM.\n\nRoute: Coimbatore to Ooty, about 3 hours up the ghat road. We will send the map pin on Friday.", "opts": []},
             ],
-            "owner": "New booking GV-7Q2M · Family room · Sat 12 Dec · advance Rs 1,500 received",
+            "owner": "New booking HR-7Q2M · Family room · Sat 12 Dec · advance Rs 1,500 received",
         },
     },
     {
