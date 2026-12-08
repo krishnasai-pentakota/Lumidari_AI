@@ -1,29 +1,43 @@
 # Lumidari
 
-Website and digital pamphlet for Lumidari, an AI agency for local businesses in Visakhapatnam.
+Website for Lumidari, an agency for local businesses in Visakhapatnam, run by a group of 10 people and 10 freelancers.
 
-**Live page (GitHub Pages, until the .in domain is set up):** https://krishnasai-pentakota.github.io/Lumidari_AI/
+**Live (GitHub Pages, until the domain is set up):** https://krishnasai-pentakota.github.io/Lumidari_AI/
 
-To view locally, open `index.html` (or `work.html` for the full case studies) in a browser. Everything it needs is in this folder: the page, and the screenshots, recordings and videos in `media/`.
+## Pages
 
-**To share as one file:** send `Lumidari-AI-agency.html` (7.4 MB) on WhatsApp or email. It has every picture, video and font built in and opens offline on any phone or computer.
+| Page | What it shows |
+| --- | --- |
+| `index.html` | Home: our two recent builds, who we help, how it connects, automated replies, team, how we work |
+| `timbertrack.html` | TimberTrack for Aditya Traders: before and after, Loads App and Mills App videos, finish-a-load demo, architecture |
+| `clinic.html` | Sri Ratna's Homoeo Clinic: website, booking, dashboard, TV, banner, the WhatsApp assistant, architecture |
+| `hotels.html`, `restaurants.html`, `optical.html`, `dental.html`, `stores.html` | One page per business type: problems, a WhatsApp chat to try, how it connects, before and after, enquiry |
+| `promotion.html` | Digital promotion and ads (coming soon) |
+| `whatsapp-replies.html` | How automated WhatsApp replies work, and the three levels |
+| `audit.html` | Free business audit form that opens a ready WhatsApp message |
 
-## What's on the page
+Every enquiry button opens WhatsApp to +91 63050 51175 with a message based on the business type and the problem chosen.
 
-`index.html` is the pamphlet, written for any business owner:
+## Editing
 
-1. Turn visitors into customers, with a WhatsApp enquiry answered and booked in seconds
-2. A visitor looks, a customer acts: the small gaps that lose customers
-3. How it works: five steps from first look to your front door
-4. How it fits together: customers, one place for everything, you and your team
-5. An example for resorts, homestays and hotels
-6. What automation does for you, before and after
-7. Real work: TimberTrack for Aditya Traders and Sri Ratna's Homoeo Clinic
-8. Our team of 10 people and 10 freelancers, how we work, contact
+The pages are generated. Change the text in `src/content.py` (businesses, problems, chats) or the layouts in `src/templates/`, styles in `src/assets/`, then run:
 
-`work.html` has the full case studies: TimberTrack (Loads App and Mills App videos, try-it demo), the clinic and its WhatsApp booking demo, problems we solve, studio work and services.
+```
+pip install jinja2
+python3 src/build.py
+```
 
-All screens and videos use sample customers and figures. No real customer data is in this repository.
+This rewrites the `.html` files and `assets/site.css`, `assets/site.js`. Animations use [anime.js](https://animejs.com) (MIT), kept in `assets/vendor/`.
+
+To add a client review, put the owner's approved words in `REVIEWS` in `src/content.py` and rebuild.
+
+To view locally, run `python3 -m http.server` in this folder and open http://localhost:8000.
+
+All screens, videos and chats use sample customers and figures. No real customer data is in this repository.
+
+## Moving to your own domain
+
+Add a `CNAME` file with the domain, point the domain's DNS to GitHub Pages, and update `SITE_URL` in `src/content.py`. All links between pages are relative, so nothing else changes.
 
 ## Contact
 

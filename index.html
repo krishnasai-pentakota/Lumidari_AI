@@ -2,596 +2,409 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lumidari · Turn visitors into customers</title>
-<meta name="description" content="Lumidari builds websites, WhatsApp replies and simple business apps that turn visitors into customers and take repeat work off your hands. A team of 10 people and 10 freelancers in Visakhapatnam.">
-<meta name="theme-color" content="#0B2545">
-<link rel="canonical" href="https://krishnasai-pentakota.github.io/Lumidari_AI/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lumidari · We turn business problems into simple tools</title>
+<meta name="description" content="Apps, websites and WhatsApp assistants for local businesses: hotels, restaurants, optical stores, dental clinics and department stores. Free business audit.">
+<meta name="theme-color" content="#E8F3FF">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Lumidari">
-<meta property="og:title" content="Lumidari · Turn visitors into customers">
-<meta property="og:description" content="Websites, WhatsApp replies and simple business apps that bring people to your door and save you hours every week.">
-<meta property="og:url" content="https://krishnasai-pentakota.github.io/Lumidari_AI/">
+<meta property="og:title" content="Lumidari · We turn business problems into simple tools">
+<meta property="og:description" content="Apps, websites and WhatsApp assistants for local businesses: hotels, restaurants, optical stores, dental clinics and department stores. Free business audit.">
 <meta property="og:image" content="https://krishnasai-pentakota.github.io/Lumidari_AI/media/og-image.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='12' r='5.5' fill='%231E6FD9'/%3E%3Cpath d='M24 20C20 28 13 35 6 44M24 20C28 28 35 35 42 44' fill='none' stroke='%231E6FD9' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-/* VOICE warm, plain, sure of itself: a local team that explains, then builds
-   IDEA a path of light that leads a visitor from first look to your front door
-   PICTURE a glowing path running through the page; a phone that answers a guest in seconds
-   COLOUR navy night and sky blue, with one warm lamp-light for the moment a visitor becomes a customer
-   TYPE Sora display + Inter text
-   LAYOUT cover, who it's for, the journey, how it fits together, a resort example, what automation does, real work, team, contact */
-:root{color-scheme:light;--bg:#F4F9FF;--bg2:#E6F1FF;--card:#FFFFFF;--ink:#0B2545;--muted:#45607F;--blue:#1E6FD9;--blued:#155BBE;--sky:#BFDDFB;--line:#D3E5F8;--night:#071A33;--lamp:#F6B44B;--lamp2:#FFE3B0;--wa:#0B6B5E;--forest:#1E3F2E;--rust:#C4570F}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
-h2{font-size:clamp(32px,4.4vw,52px)}
-h3{font-size:21px;line-height:1.25}
-p{margin:0}
-a{color:inherit}
-img,video,svg{max-width:100%;display:block}
-.wrap{max-width:1180px;margin:0 auto}
-.band{padding:clamp(64px,9vw,120px) max(5vw,18px)}
-.kick{display:inline-flex;align-items:center;gap:9px;font:600 14px/1 Sora,sans-serif;color:var(--blue);margin-bottom:16px}
-.kick i{width:22px;height:2px;background:currentColor;border-radius:2px}
-.lead{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:60ch;margin-top:18px}
-.center{text-align:center}.center .lead{margin-inline:auto}
-.ico{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.hl{stroke:var(--lamp)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font:600 16px/1 Inter,sans-serif;text-decoration:none;border:1.5px solid transparent;transition:transform .25s,background .25s,box-shadow .25s;white-space:nowrap;cursor:pointer}
-.btn:hover{transform:translateY(-2px)}
-.btn.primary{background:var(--blue);color:#fff;box-shadow:0 14px 30px -14px rgba(30,111,217,.9)}
-.btn.primary:hover{background:var(--blued)}
-.btn.lamp{background:var(--lamp);color:var(--night);box-shadow:0 14px 34px -12px rgba(246,180,75,.8)}
-.btn.ghost{border-color:rgba(191,221,251,.5);color:#fff}
-.btn.ghost:hover{background:rgba(255,255,255,.08)}
-.btn .ico{width:20px;height:20px}
-:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
-
-/* opening: the folded pamphlet */
-.fold{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 30%,#14396A,var(--night) 70%);perspective:1600px;cursor:pointer}
-.fold .panels{display:flex;width:min(84vw,420px);aspect-ratio:3/2.1;filter:drop-shadow(0 40px 60px rgba(0,0,0,.45))}
-.fold .pn{flex:1;background:linear-gradient(160deg,#fff,#DCEBFF);transform-style:preserve-3d;display:grid;place-items:center}
-.fold .pn.l{transform-origin:right center;transform:rotateY(-180deg);animation:openL 1.5s .5s cubic-bezier(.6,0,.2,1) forwards;border-radius:10px 0 0 10px}
-.fold .pn.r{transform-origin:left center;transform:rotateY(180deg);animation:openR 1.5s .9s cubic-bezier(.6,0,.2,1) forwards;border-radius:0 10px 10px 0}
-.fold .pn.m{position:relative;z-index:2;display:grid;justify-items:center;align-content:center;gap:10px;color:var(--ink);text-align:center;padding:10px}
-.fold .pn.m svg{width:54px;height:54px;color:var(--blue)}
-.fold .pn.m b{font:600 26px/1 Sora,sans-serif;letter-spacing:-.02em}
-.fold .pn.m small{font:500 12px/1.3 Sora,sans-serif;color:var(--blue)}
-.fold .skip{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:var(--sky);font-size:14px}
-.fold.out{animation:fadeOut .7s ease forwards}
-@keyframes openL{to{transform:rotateY(0)}}
-@keyframes openR{to{transform:rotateY(0)}}
-@keyframes fadeOut{to{opacity:0;visibility:hidden}}
-
-/* top bar */
-.top{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;gap:14px;padding:12px max(5vw,18px);transition:background .3s,box-shadow .3s,color .3s;color:#fff}
-.top.solid{background:rgba(244,249,255,.92);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line);color:var(--ink)}
-.brand{display:flex;align-items:center;gap:10px;font:600 21px/1 Sora,sans-serif;text-decoration:none;margin-right:auto}
-.brand svg{width:30px;height:30px}
-.top nav{display:flex;gap:22px;font-size:15px;font-weight:500}
-.top nav a{text-decoration:none;opacity:.85}.top nav a:hover{opacity:1}
-.top .btn{min-height:42px;padding:0 18px;font-size:15px}
-.progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--lamp));z-index:31}
-
-/* hero */
-.hero{position:relative;background:radial-gradient(120% 90% at 78% 10%,#1B4C85 0%,var(--ink) 50%,var(--night) 100%);color:#fff;padding:clamp(110px,14vw,160px) max(5vw,18px) clamp(70px,9vw,110px);overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,64px);align-items:center;position:relative;z-index:2}
-.hero h1{font-size:clamp(44px,6.6vw,84px);line-height:1}
-.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--lamp),#FFD58A);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .lead{color:var(--sky);max-width:52ch}
-.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.hero .trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;color:var(--sky);font-size:14px}
-.hero .trust b{display:block;color:#fff;font:600 26px/1.1 Sora,sans-serif}
-.stars{position:absolute;inset:0;z-index:0}
-.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.6;animation:tw 3s ease-in-out infinite}
-.lightpath{position:absolute;left:0;right:0;bottom:-2px;height:140px;z-index:1}
-@keyframes tw{50%{opacity:.15}}
-
-/* phone */
-.phone{width:min(330px,100%);margin-inline:auto;border-radius:42px;background:#0D1B2E;padding:10px;box-shadow:0 50px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08);position:relative}
-.phone::after{content:"";position:absolute;inset:-30px;border-radius:60px;background:radial-gradient(closest-side,rgba(246,180,75,.25),transparent);z-index:-1;animation:glow 4s ease-in-out infinite}
-@keyframes glow{50%{opacity:.4}}
-.scr{border-radius:33px;overflow:hidden;background:#EFE7DD;height:520px;display:flex;flex-direction:column}
-.wah{display:flex;align-items:center;gap:10px;padding:16px 14px 12px;background:var(--wa);color:#fff}
-.wah b{display:block;font:600 15px/1.2 Inter,sans-serif}.wah small{font-size:12px;opacity:.85}
-.av{width:36px;height:36px;border-radius:50%;background:#fff;color:var(--wa);display:grid;place-items:center;font:700 15px Sora,sans-serif;flex:none}
-.chat{flex:1;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:12px 10px}
-.m{max-width:86%;padding:8px 11px 6px;border-radius:10px;font-size:14px;line-height:1.42;color:#111B21;box-shadow:0 1px 1px rgba(0,0,0,.1);animation:pop .4s cubic-bezier(.2,.8,.2,1)}
-.m.me{align-self:flex-end;background:#D9FDD3;border-top-right-radius:3px}
-.m.bot{align-self:flex-start;background:#fff;border-top-left-radius:3px}
-.m .t{display:block;text-align:right;font-size:10.5px;color:#667781;margin-top:2px}
-.m .btns{display:grid;margin:7px -11px -6px;border-top:1px solid #E9EDEF}
-.m .btns span{padding:9px;text-align:center;color:var(--wa);font-weight:600;font-size:13px;border-bottom:1px solid #E9EDEF}
-.m .btns span:last-child{border-bottom:0}
-.m.ok{background:#fff;border-left:4px solid #1FA463}
-.typing{align-self:flex-start;background:#fff;border-radius:10px;padding:10px 12px;display:flex;gap:4px}
-.typing i{width:7px;height:7px;border-radius:50%;background:#9AA7AE;animation:dots 1s infinite}
-.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
-@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}}
-@keyframes dots{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
-.plab{text-align:center;margin-top:14px;font-size:13px;color:var(--sky)}
-
-/* who it's for */
-.for{background:var(--night);color:#fff;padding:22px 0;overflow:hidden}
-.for .track{display:flex;gap:44px;width:max-content;animation:marq 40s linear infinite;font:500 18px/1 Sora,sans-serif;color:var(--sky)}
-.for .track span{display:flex;align-items:center;gap:44px;white-space:nowrap}
-.for .track span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--lamp)}
-@keyframes marq{to{transform:translateX(-50%)}}
-
-/* visitor vs customer */
-.vc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:44px}
-.vcc{border-radius:28px;padding:30px;position:relative;overflow:hidden}
-.vcc.v{background:var(--card);border:1px solid var(--line)}
-.vcc.c{background:linear-gradient(150deg,#14396A,var(--ink));color:#fff}
-.vcc h3{font-size:26px}
-.vcc ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
-.vcc li{display:flex;gap:12px;align-items:flex-start}
-.vcc li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;margin-top:9px;background:#B9C7D8}
-.vcc.c li::before{background:var(--lamp);box-shadow:0 0 0 5px rgba(246,180,75,.2)}
-.vcc.v li{color:var(--muted)}
-.vcc .big{position:absolute;right:-10px;bottom:-30px;font:700 150px/1 Sora,sans-serif;opacity:.06}
-
-/* journey */
-.journey{background:var(--bg2)}
-.jpath{position:relative;margin-top:56px}
-.jpath svg.line{position:absolute;left:0;right:0;top:34px;width:100%;height:20px;overflow:visible}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;position:relative}
-.step{display:grid;gap:12px;justify-items:start}
-.dot{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid var(--line);color:var(--blue);transition:background .5s,color .5s,border-color .5s,box-shadow .5s;position:relative;z-index:2}
-.dot .ico{width:30px;height:30px}
-.step.on .dot{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 0 0 8px rgba(30,111,217,.14)}
-.step.last.on .dot{background:var(--lamp);border-color:var(--lamp);color:var(--night);box-shadow:0 0 0 10px rgba(246,180,75,.25)}
-.step small{font:600 12px/1 Sora,sans-serif;color:var(--blue);letter-spacing:.02em}
-.step h3{font-size:20px}
-.step p{font-size:15px;color:var(--muted)}
-.step .we{margin-top:4px;font-size:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;color:var(--ink)}
-.step .we b{display:block;font:600 12px/1.2 Sora,sans-serif;color:var(--blue);margin-bottom:3px}
-
-/* architecture */
-.arch{display:grid;grid-template-columns:minmax(0,1fr) 70px minmax(0,1.1fr) 70px minmax(0,1fr);align-items:stretch;margin-top:52px}
-.col{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:24px;display:grid;gap:14px;align-content:start}
-.col.core{background:linear-gradient(160deg,#14396A,var(--ink));color:#fff;border:0;box-shadow:0 30px 60px -30px rgba(11,37,69,.7)}
-.col h3{font-size:20px}
-.col .sub{font-size:14px;color:var(--muted);margin-top:-6px}
-.col.core .sub{color:var(--sky)}
-.chip{display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:14px;background:var(--bg);font-size:15px;font-weight:500}
-.chip .ico{width:22px;height:22px;color:var(--blue)}
-.col.core .chip{background:rgba(255,255,255,.08)}
-.col.core .chip .ico{color:var(--lamp)}
-.flow{position:relative;display:grid;place-items:center}
-.flow svg{width:100%;height:100%;min-height:120px}
-.flow .lbl{position:absolute;font:600 11px/1.2 Sora,sans-serif;color:var(--muted);text-align:center;background:var(--bg);padding:3px 6px;border-radius:8px;top:calc(50% - 46px)}
-.archnote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
-.archnote div{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--muted)}
-.archnote .ico{color:var(--blue)}
-.archnote b{color:var(--ink);display:block;font-family:Sora,sans-serif}
-
-/* quote */
-.quote{background:var(--night);color:#fff;text-align:center;position:relative;overflow:hidden}
-.quote blockquote{margin:0 auto;max-width:900px;position:relative;z-index:2}
-.quote p{font:500 clamp(24px,3.4vw,40px)/1.3 Sora,sans-serif;letter-spacing:-.01em}
-.quote p em{font-style:normal;color:var(--lamp)}
-.quote cite{display:block;margin-top:22px;font:500 15px Inter,sans-serif;font-style:normal;color:var(--sky)}
-.quote .qm{font:700 120px/0 Sora,sans-serif;color:var(--blue);opacity:.5;display:block;height:60px}
-
-/* resort example */
-.resort{background:linear-gradient(180deg,#EAF6EF 0%,var(--bg) 100%)}
-.rgrid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,5vw,64px);align-items:center;margin-top:44px}
-.tl{list-style:none;padding:0;margin:0;display:grid;gap:0;position:relative}
-.tl::before{content:"";position:absolute;left:21px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--wa),var(--lamp))}
-.tl li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:12px 0}
-.tl .n{width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid var(--wa);color:var(--wa);display:grid;place-items:center;font:700 15px Sora,sans-serif;position:relative;z-index:1}
-.tl li:last-child .n{border-color:var(--lamp);background:var(--lamp);color:var(--night)}
-.tl b{display:block;font:600 18px/1.3 Sora,sans-serif}
-.tl span{font-size:15px;color:var(--muted)}
-.resort .phone::after{background:radial-gradient(closest-side,rgba(11,107,94,.25),transparent)}
-.resort .plab{color:var(--muted)}
-.owner{margin-top:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.owner div{background:#fff;border:1px solid #CFE7DA;border-radius:18px;padding:16px}
-.owner b{display:block;font:600 26px/1.1 Sora,sans-serif;color:var(--forest)}
-.owner span{font-size:13px;color:var(--muted)}
-.note{font-size:13px;color:var(--muted);margin-top:14px}
-
-/* automation */
-.autos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:48px}
-.auto{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px;display:grid;gap:14px;transition:transform .35s,box-shadow .35s}
-.auto:hover{transform:translateY(-4px);box-shadow:0 30px 50px -30px rgba(11,37,69,.35)}
-.auto .ih{width:52px;height:52px;border-radius:16px;background:var(--bg2);color:var(--blue);display:grid;place-items:center}
-.auto h3{font-size:22px}
-.auto .ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;font-size:14px}
-.auto .ba div{border-radius:14px;padding:10px 12px}
-.auto .ba .b{background:#FBEFEF;color:#7A3A3A}
-.auto .ba .a{background:#E9F7EF;color:#1D5E3A}
-.auto .ba small{display:block;font:600 11px/1 Sora,sans-serif;margin-bottom:5px;opacity:.8}
-.gates{margin-top:30px;border-left:3px solid var(--lamp);padding:6px 0 6px 18px;max-width:780px}
-.gates p{font:500 18px/1.5 Sora,sans-serif}
-.gates cite{display:block;margin-top:8px;font-size:14px;font-style:normal;color:var(--muted)}
-.gates .ours{margin-top:10px;font-size:15px;color:var(--muted)}
-
-/* work */
-.work{background:var(--bg2)}
-.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:48px}
-.case{border-radius:28px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;box-shadow:0 30px 60px -36px rgba(11,37,69,.5)}
-.case .media{position:relative;aspect-ratio:16/10;background:#000;overflow:hidden}
-.case .media video,.case .media img{width:100%;height:100%;object-fit:cover}
-.case .media .play{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.95);color:var(--ink);border:0;border-radius:999px;padding:10px 16px;font:600 14px Inter,sans-serif;cursor:pointer;min-height:44px}
-.case .media .play .ico{width:18px;height:18px;color:var(--blue)}
-.case .body{padding:24px;display:grid;gap:12px;align-content:start}
-.case.tt .body{background:#F3EEE6;color:#2A2620}
-.case.tt h3{color:var(--forest)}
-.case.cl .body{background:#fff}
-.case.cl h3{color:#0F5C5A}
-.case h3{font-size:24px}
-.case .tag{font:600 12px/1 Sora,sans-serif;color:var(--rust)}
-.case.cl .tag{color:#0F5C5A}
-.case .was{font-size:15px;color:#7A6F63}
-.case .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
-.case .facts b{display:block;font:600 22px/1.1 Sora,sans-serif}
-.case .facts span{font-size:12.5px;color:#7A6F63;line-height:1.3;display:block;margin-top:3px}
-.case a.more{font-weight:600;color:var(--blue);text-decoration:none;margin-top:4px}
-.alsow{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.alsow span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:500}
-
-/* team & steps */
-.teamg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
-.nums{display:flex;gap:18px;flex-wrap:wrap;margin-top:28px}
-.nums div{flex:1 1 150px;background:var(--ink);color:#fff;border-radius:24px;padding:22px}
-.nums b{display:block;font:600 56px/1 Sora,sans-serif;letter-spacing:-.03em}
-.nums span{color:var(--sky);font-size:14px}
-.how{list-style:none;padding:0;margin:0;display:grid;gap:14px;counter-reset:h}
-.how li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;counter-increment:h}
-.how li::before{content:counter(h);width:48px;height:48px;border-radius:50%;background:var(--bg2);color:var(--blue);display:grid;place-items:center;font:700 18px Sora,sans-serif}
-.how b{display:block;font:600 18px/1.3 Sora,sans-serif}
-.how span{font-size:15px;color:var(--muted)}
-.promise{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.promise span{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;background:var(--bg2);border-radius:999px;padding:8px 14px}
-.promise .ico{width:18px;height:18px;color:var(--blue)}
-
-/* contact */
-.contact{background:radial-gradient(120% 100% at 50% 0%,#1B4C85,var(--ink) 55%,var(--night));color:#fff;text-align:center;position:relative;overflow:hidden}
-.contact .lead{color:var(--sky);margin-inline:auto}
-.contact .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
-.card{margin:40px auto 0;max-width:560px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:24px;display:grid;gap:10px;text-align:left}
-.card .n{font:600 20px/1.2 Sora,sans-serif}
-.card .r{color:var(--sky);font-size:14px}
-.card .ln{display:flex;gap:12px;align-items:center;font-size:16px}
-.card .ln .ico{width:20px;height:20px;color:var(--lamp)}
-.card a{text-decoration:none}
-footer{background:var(--night);color:var(--sky);text-align:center;padding:28px 18px 36px;font-size:14px}
-footer .brand{justify-content:center;color:#fff;margin:0 0 8px}
-
-/* reveal */
-.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1) var(--d,0s),transform .8s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
-.js .rv.in{opacity:1;transform:none}
-
-@media(max-width:980px){
- .hero .wrap,.rgrid,.teamg{grid-template-columns:minmax(0,1fr)}
- .steps{grid-template-columns:minmax(0,1fr);gap:22px}
- .jpath svg.line{display:none}
- .step{grid-template-columns:70px minmax(0,1fr);column-gap:16px;align-items:start}
- .step .dot{grid-row:span 4}
- .arch{grid-template-columns:minmax(0,1fr)}
- .flow{height:70px}.flow svg{transform:rotate(90deg);min-height:0;width:70px;height:70px}.flow .lbl{top:auto;left:calc(50% + 30px)}
- .archnote,.owner{grid-template-columns:minmax(0,1fr)}
- .top nav{display:none}
-}
-@media(max-width:700px){
- .vc,.autos,.cases{grid-template-columns:minmax(0,1fr)}
- .auto .ba{grid-template-columns:minmax(0,1fr)}
- .scr{height:470px}
-}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.fold{display:none}}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=ce1cc7c2">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
+<body data-biz="other" class="pg-home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="mark" viewBox="0 0 48 48"><circle cx="24" cy="12" r="5.5" fill="currentColor"/><path d="M24 20C20 28 13 35 6 44M24 20C28 28 35 35 42 44" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M24 24v6M24 35v7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".7"/></symbol>
-<symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.2-4.1A8 8 0 1 1 8.3 19z"/><path d="M9 8.6c.2 2.8 2.6 5.3 5.6 5.7l1-1.3-1.8-1-.9.8c-.9-.4-1.8-1.3-2.2-2.2l.8-.9-1-1.8z"/></symbol>
-<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3.5h3.2l1.6 4.3-2.1 1.5a11 11 0 0 0 7 7l1.5-2.1 4.3 1.6V19a1.5 1.5 0 0 1-1.6 1.5C10.6 20 4 13.4 3.5 5.1A1.5 1.5 0 0 1 5 3.5z"/></symbol>
-<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></symbol>
-<symbol id="i-local" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><path d="M9.3 10.8 12 8.3l2.7 2.5v2.5H9.3z"/></symbol>
-<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/><path class="hl" d="M10.5 13.5s-2.2-1.9-2.2-3.4a2.2 2.2 0 0 1 4.4 0c0 1.5-2.2 3.4-2.2 3.4z"/></symbol>
-<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v10.5H9.5L5 20v-4H4z"/><path class="hl" d="M8.5 10.7h.01M12 10.7h.01M15.5 10.7h.01"/></symbol>
-<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path class="hl" d="m9 15 2 2 4-4"/></symbol>
-<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3.5 20.5h17"/><rect x="5" y="12" width="3" height="6" rx=".6"/><rect x="10.5" y="8" width="3" height="10" rx=".6"/><rect class="hl" x="16" y="4.5" width="3" height="13.5" rx=".6"/></symbol>
-<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5"/><path d="M11.3 11.7 20 3M16.5 6.5l2.5 2.5M14 9l2 2"/></symbol>
-<symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.4 1.4 0 0 1 0 2l-6.7 6.7a1.4 1.4 0 0 1-2 0z"/><circle cx="8.3" cy="8.3" r="1.5"/></symbol>
-<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12.2 2.3 2.3 4.2-4.4"/></symbol>
-<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 19.5c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><path d="M16 5.5a3 3 0 0 1 0 6M17.5 14.6c2 .6 3.2 2.3 3.5 4.9"/></symbol>
-<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
 <symbol id="i-auto" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7"/><path d="M20 4v4.7h-4.7"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.3"/><path d="M4 20v-4.7h4.7"/></symbol>
 <symbol id="i-bridge" viewBox="0 0 24 24"><path d="M2 17h20"/><path d="M4 17V11"/><path d="M20 17V11"/><path d="M2 11c4 0 6-4 10-4s6 4 10 4"/><path d="M8 17v-4.5M12 17V7M16 17v-4.5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
 <symbol id="i-load" viewBox="0 0 24 24"><path d="M5 20h14"/><path d="M8 20V9l4-5 4 5v11"/><path d="M10 13h4"/></symbol>
+<symbol id="mark" viewBox="0 0 48 48"><circle cx="24" cy="12" r="5.5" fill="currentColor"/><path d="M24 20C20 28 13 35 6 44M24 20C28 28 35 35 42 44" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M24 24v6M24 35v7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".7"/></symbol>
 <symbol id="i-web" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="15" rx="2.5"/><path d="M3 9h18"/><path class="hl" d="M7 13h6M7 16h4"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle class="hl" cx="12" cy="10" r="2.4"/></symbol>
 <symbol id="i-social" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle class="hl" cx="12" cy="12" r="3.8"/><path d="M16.8 7.2h.01"/></symbol>
-<symbol id="i-book" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 3.5v17"/><path class="hl" d="M11.5 8.5h4.5M11.5 12h4.5M11.5 15.5h3"/></symbol>
-<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/><path class="hl" d="M17 3.5v3M15.5 5h3"/></symbol>
-<symbol id="i-ring" viewBox="0 0 24 24"><path d="M5 3.5h3.2l1.6 4.3-2.1 1.5a11 11 0 0 0 7 7l1.5-2.1 4.3 1.6V19a1.5 1.5 0 0 1-1.6 1.5C10.6 20 4 13.4 3.5 5.1A1.5 1.5 0 0 1 5 3.5z"/><path class="hl" d="M14.5 3.5a6 6 0 0 1 6 6M14.5 7a2.5 2.5 0 0 1 2.5 2.5"/></symbol>
-<symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#1E6FD9" stroke="none"/><path d="M10 8v8l6-4z" fill="#fff" stroke="none"/></symbol>
-<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
 <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path class="hl" d="M10.5 9.5v5l4.2-2.5z"/></symbol>
+<symbol id="i-brand" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.2-1-1.5-1-2.6 0-1 .8-1.7 1.9-1.7H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle class="hl" cx="7.5" cy="11" r="1.2"/><circle class="hl" cx="10.5" cy="7.5" r="1.2"/><circle class="hl" cx="15" cy="7.8" r="1.2"/></symbol>
 <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path class="hl" d="M14 14h2.5v2.5H14zM18 18h2.5v2.5H18zM14 20.5h1.5M20.5 14v1.5"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v10.5H9.5L5 20v-4H4z"/><path class="hl" d="M8.5 10.7h.01M12 10.7h.01M15.5 10.7h.01"/></symbol>
 <symbol id="i-crm" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8v-13"/><path class="hl" d="M4.5 12c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8"/></symbol>
-<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
-<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
-<symbol id="i-door" viewBox="0 0 24 24"><path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><circle cx="15" cy="12" r="1"/></symbol>
-<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
-<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></symbol>
-<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
-<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
-</svg>
-
-<div class="fold" id="fold" role="button" tabindex="0" aria-label="Open the Lumidari pamphlet">
-  <div class="panels">
-    <div class="pn l"></div>
-    <div class="pn m"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#mark"/></svg><b>Lumidari</b><small>Lighting the way to your door</small></div>
-    <div class="pn r"></div>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3.5 20.5h17"/><rect x="5" y="12" width="3" height="6" rx=".6"/><rect x="10.5" y="8" width="3" height="10" rx=".6"/><rect class="hl" x="16" y="4.5" width="3" height="13.5" rx=".6"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path class="hl" d="m9 15 2 2 4-4"/></symbol>
+<symbol id="i-tv" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 17v3.5"/><path class="hl" d="M7 9h6M7 12h4"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="8.5" rx="2"/><path class="hl" d="M7 14h10v6.5H7z"/></symbol>
+<symbol id="i-ring" viewBox="0 0 24 24"><path d="M5 3.5h3.2l1.6 4.3-2.1 1.5a11 11 0 0 0 7 7l1.5-2.1 4.3 1.6V19a1.5 1.5 0 0 1-1.6 1.5C10.6 20 4 13.4 3.5 5.1A1.5 1.5 0 0 1 5 3.5z"/><path class="hl" d="M14.5 3.5a6 6 0 0 1 6 6M14.5 7a2.5 2.5 0 0 1 2.5 2.5"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/><path class="hl" d="M10.5 13.5s-2.2-1.9-2.2-3.4a2.2 2.2 0 0 1 4.4 0c0 1.5-2.2 3.4-2.2 3.4z"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/><path class="hl" d="M17 3.5v3M15.5 5h3"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 3.5v17"/><path class="hl" d="M11.5 8.5h4.5M11.5 12h4.5M11.5 15.5h3"/></symbol>
+<symbol id="i-files" viewBox="0 0 24 24"><path d="M8 3.5h7l4 4V17a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 17V5A1.5 1.5 0 0 1 8 3.5z"/><path d="M4.5 7v12.5A1.5 1.5 0 0 0 6 21h9"/><path class="hl" d="M9.5 10h6M9.5 13h6"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle class="hl" cx="9" cy="10" r="1.8"/><path d="m20.5 16-5-5-8 8.5"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5"/><path d="M11.3 11.7 20 3M16.5 6.5l2.5 2.5M14 9l2 2"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.4 1.4 0 0 1 0 2l-6.7 6.7a1.4 1.4 0 0 1-2 0z"/><circle cx="8.3" cy="8.3" r="1.5"/></symbol>
+<symbol id="i-local" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><path d="M9.3 10.8 12 8.3l2.7 2.5v2.5H9.3z"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12.2 2.3 2.3 4.2-4.4"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 19.5c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><path d="M16 5.5a3 3 0 0 1 0 6M17.5 14.6c2 .6 3.2 2.3 3.5 4.9"/></symbol>
+<symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 8.5 4.5 9.5 6-.5.8-1.6 2.2-3.2 3.5M6.5 7.6C4.7 8.9 3.4 10.7 2.5 12c1 1.5 4.5 6 9.5 6 1.5 0 2.9-.4 4.1-1"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.2-4.1A8 8 0 1 1 8.3 19z"/><path d="M9 8.6c.2 2.8 2.6 5.3 5.6 5.7l1-1.3-1.8-1-.9.8c-.9-.4-1.8-1.3-2.2-2.2l.8-.9-1-1.8z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3.5h3.2l1.6 4.3-2.1 1.5a11 11 0 0 0 7 7l1.5-2.1 4.3 1.6V19a1.5 1.5 0 0 1-1.6 1.5C10.6 20 4 13.4 3.5 5.1A1.5 1.5 0 0 1 5 3.5z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></symbol>
+<symbol id="i-replay" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#1E6FD9" stroke="none"/><path d="M10 8v8l6-4z" fill="#fff" stroke="none"/></symbol>
+<symbol id="i-flip" viewBox="0 0 24 24"><path d="M4 9h13l-3-3M20 15H7l3 3"/></symbol>
+<symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18V6M3 14h18v4M21 14v-2.5a3 3 0 0 0-3-3h-7V14"/><circle cx="7" cy="10.5" r="1.8"/></symbol>
+<symbol id="i-food" viewBox="0 0 24 24"><path d="M3.5 14h17a8.5 8.5 0 0 1-17 0z"/><path d="M12 5.5v2M8 7l.8 1.7M16 7l-.8 1.7"/><path d="M2.5 20.5h19"/></symbol>
+<symbol id="i-glasses" viewBox="0 0 24 24"><circle cx="6.5" cy="14" r="3.6"/><circle cx="17.5" cy="14" r="3.6"/><path d="M10.1 13.4c1.2-.8 2.6-.8 3.8 0M2.9 13 4.5 7M21.1 13 19.5 7"/></symbol>
+<symbol id="i-tooth" viewBox="0 0 24 24"><path d="M7.5 3.5c-3 0-4.5 2.5-4 5.5.4 2.4 1.6 3.7 2 6 .4 2.6.8 5.5 2.4 5.5 1.7 0 1.6-5 4.1-5s2.4 5 4.1 5c1.6 0 2-2.9 2.4-5.5.4-2.3 1.6-3.6 2-6 .5-3-1-5.5-4-5.5-2 0-3 1.2-4.5 1.2S9.5 3.5 7.5 3.5z"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M2.5 4h2.6l2.3 10.5h11l2-7.5H6.2"/><circle cx="9" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></symbol>
+<symbol id="i-mega" viewBox="0 0 24 24"><path d="M3.5 10v4h3l8 4.5v-13l-8 4.5z"/><path d="M6.5 14l1.2 5h2.3l-1-4.4M18 9a4 4 0 0 1 0 6"/></symbol>
+<symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 3 6 11h3l-4 6h14l-4-6h3z"/><path d="M12 17v4"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></symbol>
+<symbol id="i-rupee" viewBox="0 0 24 24"><path d="M6 4h12M6 8.5h12M9 4c6 0 6 9 0 9H6l8 7"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></symbol>
+</svg><a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><i></i></div>
+<header class="top" id="top">
+  <div class="toprow">
+    <a class="brand" href="index.html"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#mark"/></svg>Lumidari</a>
+    <nav class="mainnav" aria-label="Main">
+      <div class="dd">
+        <button class="ddbtn" type="button" aria-expanded="false" aria-controls="dd-builds">Our builds<svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></button>
+        <div class="ddpanel" id="dd-builds">
+          <a href="timbertrack.html" class="ddcard tt"><img src="media/tt-owner.webp" alt="" loading="lazy"><span><b>TimberTrack</b><small>Loads App and Mills App for a timber trader</small></span></a>
+          <a href="clinic.html" class="ddcard"><img src="media/clinic-phone.webp" alt="" loading="lazy"><span><b>Sri Ratna's Homoeo Clinic</b><small>Website, booking, WhatsApp and dashboard</small></span></a>
+        </div>
+      </div>
+      <a href="whatsapp-replies.html">How auto replies work</a>
+      <a href="index.html#how" data-home>How we work</a>
+    </nav>
+    <a class="btn primary sm audit-btn" href="audit.html"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>Free business audit</a>
+    <button class="menubtn" type="button" aria-expanded="false" aria-controls="mobnav" aria-label="Open menu"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
   </div>
-  <p class="skip">Tap anywhere to open</p>
+  <nav class="bizrow" aria-label="Businesses we help">
+    <span class="bizlab">For your business</span>
+<a href="hotels.html" class="bz"><svg class="ico" aria-hidden="true"><use href="#i-bed"/></svg>Hotels &amp; stays</a><a href="restaurants.html" class="bz"><svg class="ico" aria-hidden="true"><use href="#i-food"/></svg>Restaurants</a><a href="optical.html" class="bz"><svg class="ico" aria-hidden="true"><use href="#i-glasses"/></svg>Optical stores</a><a href="dental.html" class="bz"><svg class="ico" aria-hidden="true"><use href="#i-tooth"/></svg>Dental clinics</a><a href="stores.html" class="bz"><svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg>Department stores</a>    <a href="promotion.html" class="bz"><svg class="ico" aria-hidden="true"><use href="#i-mega"/></svg>Digital promotion<em>Soon</em></a>
+  </nav>
+</header>
+<div class="mobnav" id="mobnav" hidden>
+  <div class="mobin">
+    <p class="moblab">Our builds</p>
+    <a href="timbertrack.html"><svg class="ico" aria-hidden="true"><use href="#i-load"/></svg>TimberTrack</a>
+    <a href="clinic.html"><svg class="ico" aria-hidden="true"><use href="#i-crm"/></svg>Sri Ratna's Homoeo Clinic</a>
+    <p class="moblab">For your business</p>
+<a href="hotels.html"><svg class="ico" aria-hidden="true"><use href="#i-bed"/></svg>Hotels &amp; stays</a><a href="restaurants.html"><svg class="ico" aria-hidden="true"><use href="#i-food"/></svg>Restaurants</a><a href="optical.html"><svg class="ico" aria-hidden="true"><use href="#i-glasses"/></svg>Optical stores</a><a href="dental.html"><svg class="ico" aria-hidden="true"><use href="#i-tooth"/></svg>Dental clinics</a><a href="stores.html"><svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg>Department stores</a>    <a href="promotion.html"><svg class="ico" aria-hidden="true"><use href="#i-mega"/></svg>Digital promotion <em>Soon</em></a>
+    <p class="moblab">More</p>
+    <a href="whatsapp-replies.html"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>How auto replies work</a>
+    <a href="index.html#how"><svg class="ico" aria-hidden="true"><use href="#i-auto"/></svg>How we work</a>
+    <a class="btn primary" href="audit.html">Free business audit</a>
+  </div>
 </div>
 
-<div class="progress" id="progress"></div>
-<header class="top" id="top">
-  <a class="brand" href="#home"><svg viewBox="0 0 48 48" aria-hidden="true" style="color:currentColor"><use href="#mark"/></svg>Lumidari</a>
-  <nav aria-label="Sections"><a href="#journey">How it works</a><a href="#resort">For hotels and resorts</a><a href="#automation">Automation</a><a href="#work">Our work</a><a href="#team">Team</a></nav>
-  <a class="btn lamp" href="https://wa.me/916305051175?text=Hi%20Lumidari%2C%20I%20saw%20your%20pamphlet.%20Can%20we%20talk%20about%20my%20business%3F" target="_blank" rel="noopener">Talk to us</a>
-</header>
-
-<main>
+<main id="main">
 <section class="hero" id="home">
-  <div class="stars" id="stars" aria-hidden="true"></div>
-  <div class="wrap">
+  <div class="wrap herogrid">
     <div>
-      <p class="kick" style="color:var(--lamp)"><i></i>Lumidari · AI and automation agency</p>
-      <h1>Turn visitors into <em>customers</em>.</h1>
-      <p class="lead">People already look you up. We make sure they find you, get a quick answer, and book, buy or walk in. Then we take the repeat work off your hands, so you can focus on your guests and customers.</p>
-      <div class="ctas">
-        <a class="btn lamp" href="https://wa.me/916305051175?text=Hi%20Lumidari%2C%20I%20would%20like%20a%20free%20look%20at%20my%20business." target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Get a free business check</a>
-        <a class="btn ghost" href="#journey">See how it works</a>
-      </div>
-      <div class="trust"><div><b>10 + 10</b>core team and freelancers</div><div><b>24 × 7</b>replies on WhatsApp</div><div><b>100%</b>yours to keep</div></div>
+      <a class="pill" href="timbertrack.html" style="text-decoration:none" data-r><span class="live"></span>Live now: a timber trader runs trucks and sawmills on one app</a>
+      <h1 class="split">We turn your daily problems into <em>simple tools</em> that work for you.</h1>
     </div>
-    <div>
-      <div class="phone" aria-label="Animated example of a WhatsApp enquiry being answered and booked">
-        <div class="scr">
-          <div class="wah"><span class="av">R</span><div><b>Your business</b><small>Replies in seconds</small></div></div>
-          <div class="chat" id="heroChat"></div>
+    <div class="herocopy">
+      <p class="lead" data-r>Lumidari studies how your business really runs, then builds the apps, websites and WhatsApp assistants that bridge the gaps. We save your time, reduce your workload and automate the work you repeat every day.</p>
+      <div class="ctas" data-r>
+        <a class="btn primary" href="audit.html"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>Book a free business audit</a>
+        <a class="btn outline" href="#builds">See our builds</a>
+      </div>
+    </div>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <svg id="sceneSvg" viewBox="0 0 800 400" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9DAFB"/><stop offset="1" stop-color="#EEF6FF"/></linearGradient>
+        <radialGradient id="glow"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".4" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+        <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9CAF0"/><stop offset="1" stop-color="#7AA7DE"/></linearGradient>
+        <pattern id="awn" width="16" height="10" patternUnits="userSpaceOnUse"><rect width="8" height="10" fill="#fff"/><rect x="8" width="8" height="10" fill="#3F7FD3"/></pattern>
+        <g id="cl"><ellipse cx="0" cy="0" rx="34" ry="12"/><ellipse cx="-14" cy="-8" rx="16" ry="12"/><ellipse cx="10" cy="-11" rx="19" ry="15"/></g>
+      </defs>
+      <rect width="800" height="400" fill="url(#sky)"/>
+      <g fill="#fff" opacity=".9">
+        <use href="#cl" class="cloud" y="70" style="animation-duration:70s;animation-delay:-20s"/>
+        <use href="#cl" class="cloud" y="120" style="animation-duration:95s;animation-delay:-60s"/>
+        <use href="#cl" class="cloud" y="45" style="animation-duration:120s;animation-delay:-90s"/>
+        <use href="#cl" class="cloud" y="150" style="animation-duration:85s;animation-delay:-5s"/>
+      </g>
+      <circle cx="520" cy="216" r="230" fill="url(#glow)"/>
+      <circle cx="520" cy="206" r="22" fill="#fff"/>
+      <g id="city" fill="#A6C9F0"></g>
+      <rect y="220" width="800" height="180" fill="#C9E1FA"/>
+      <path d="M514 220C478 272 380 326 296 402H628C596 330 548 272 526 220Z" fill="url(#road)"/>
+      <path d="M520 222C502 280 474 330 462 402" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="16" stroke-linecap="round"/>
+      <path id="lp" class="flow" d="M520 222C502 280 474 330 462 402" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+      <g><circle r="13" fill="#fff" opacity=".55"/><circle r="5.5" fill="#1E6FD9"/>
+        <animateMotion dur="4.5s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#lp"/></animateMotion>
+        <animateTransform attributeName="transform" type="scale" values="1.5;.35" dur="4.5s" repeatCount="indefinite"/></g>
+      <rect y="372" width="800" height="30" fill="#B3D3F6"/>
+      <g id="shops"></g>
+      <g transform="translate(676 0)">
+        <ellipse class="pulse" cy="288" rx="18" ry="5" fill="none" stroke="#1E6FD9" stroke-width="2"/>
+        <path d="M0 282C-14 266-22 256-22 244a22 22 0 0 1 44 0c0 12-8 22-22 38Z" fill="#1E6FD9"/>
+        <circle cy="244" r="8" fill="#fff"/>
+      </g>
+    </svg>
+</div></section>
+
+<div class="marq" aria-hidden="true"><div class="mtrack"><span>We bridge the gaps</span><span>We save your time</span><span>We reduce your workload</span><span>We automate the repeats</span><span>Hotels and room stays</span><span>Restaurants</span><span>Optical stores</span><span>Dental clinics</span><span>Department stores</span><span>We bridge the gaps</span><span>We save your time</span><span>We reduce your workload</span><span>We automate the repeats</span><span>Hotels and room stays</span><span>Restaurants</span><span>Optical stores</span><span>Dental clinics</span><span>Department stores</span></div></div>
+
+<section class="band" id="builds">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kick"><i></i>Our two most recent builds</p><h2 class="split">Real problems, solved and running today</h2></div>
+      <p class="lead" data-r>Not mock-ups. Two local businesses use these every day. Open each one to see the problem, the system and how it works, step by step.</p>
+    </div>
+    <div class="builds">
+      <a class="buildcard timbertrack" href="timbertrack.html" data-r data-tilt style="--d:0.0s">
+        <div class="bmedia"><img src="media/timbertrack-poster.webp" alt="" loading="lazy"><span class="bnum">01</span><span class="bplay"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>Watch the story</span></div>
+        <div class="bbody">
+          <p class="tag">Business app for a timber trader</p>
+          <h3>TimberTrack</h3>
+          <p class="bclient">Aditya Traders</p>
+          <p>A wood trader ran on messy files, paper and calls. Now every truck, every mill and every rupee owed is in one place.</p>
+          <div class="bfacts"><div><b>2 apps</b><span>Loads App and Mills App</span></div><div><b>1 record</b><span>per truck, planning to paid</span></div><div><b>1,500+ km</b><span>per load, yard to buyer</span></div></div>
+          <span class="more">See how it works <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </div>
-      </div>
-      <p class="plab">A visitor asks at 11 pm. They are booked by 11:01.</p>
+      </a>
+      <a class="buildcard clinic" href="clinic.html" data-r data-tilt style="--d:0.1s">
+        <div class="bmedia"><img src="media/build-story-poster.webp" alt="" loading="lazy"><span class="bnum">02</span><span class="bplay"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>Watch the story</span></div>
+        <div class="bbody">
+          <p class="tag">Website, booking, WhatsApp assistant and dashboard</p>
+          <h3>Sri Ratna&#39;s Homoeo Clinic</h3>
+          <p class="bclient">Two branches, Anakapalle and Yelamanchili</p>
+          <p>Patients could only book by phone. Now they book on the website or WhatsApp in seconds, and the doctor sees the day&#39;s list before the first patient walks in.</p>
+          <div class="bfacts"><div><b>17 days</b><span>to a live WhatsApp assistant</span></div><div><b>2 branches</b><span>in one booking system</span></div><div><b>6 seats</b><span>per hour, never overbooked</span></div></div>
+          <span class="more">See how it works <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </div>
+      </a>
     </div>
-  </div>
-  <svg class="lightpath" viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 120C300 120 420 40 640 50S1000 120 1200 70" fill="none" stroke="#BFDDFB" stroke-opacity=".18" stroke-width="16" stroke-linecap="round"/>
-    <path id="lp" d="M0 120C300 120 420 40 640 50S1000 120 1200 70" fill="none" stroke="#F6B44B" stroke-width="2.5" stroke-dasharray="6 12" stroke-linecap="round"/>
-    <circle r="6" fill="#FFE3B0"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#lp"/></animateMotion></circle>
-  </svg>
-</section>
-
-<div class="for" aria-label="Businesses we help"><div class="track"><span>Resorts and homestays</span><span>Hotels and restaurants</span><span>Clinics and hospitals</span><span>Timber and trading</span><span>Shops and showrooms</span><span>Schools and coaching</span><span>Salons and gyms</span><span>Factories and mills</span><span>Resorts and homestays</span><span>Hotels and restaurants</span><span>Clinics and hospitals</span><span>Timber and trading</span><span>Shops and showrooms</span><span>Schools and coaching</span><span>Salons and gyms</span><span>Factories and mills</span></div></div>
-
-<section class="band" id="why">
-  <div class="wrap">
-    <p class="kick rv"><i></i>The real difference</p>
-    <h2 class="rv">A visitor looks. A customer acts.<br>We build the path between.</h2>
-    <p class="lead rv">Most businesses don't lack visitors. They lose them in small gaps: a call nobody picked up, a question answered the next morning, a price that was hard to find. We close those gaps.</p>
-    <div class="vc">
-      <div class="vcc v rv"><h3>A visitor…</h3><ul><li>finds you, but can't see prices or photos</li><li>sends "is it available?" and waits for hours</li><li>forgets, and books somewhere else</li><li>never comes back, because nobody followed up</li></ul><span class="big" aria-hidden="true">?</span></div>
-      <div class="vcc c rv" style="--d:.1s"><h3>…becomes a customer when</h3><ul><li>everything they need is clear on one page</li><li>they get an answer in seconds, even at midnight</li><li>booking or paying takes one tap</li><li>a friendly reminder and a thank-you bring them back</li></ul><span class="big" aria-hidden="true">✓</span></div>
-    </div>
+    
   </div>
 </section>
 
-<section class="band journey" id="journey">
+<section class="band tint" id="who">
   <div class="wrap">
-    <p class="kick rv"><i></i>How it works</p>
-    <h2 class="rv">Five steps from first look to your front door</h2>
-    <p class="lead rv">At each step, we put one simple tool in place. Together they work as one path, so nobody gets lost on the way.</p>
-    <div class="jpath" id="jpath">
-      <svg class="line" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true"><path d="M35 10H965" stroke="#C9DDF5" stroke-width="3" stroke-dasharray="6 8" fill="none"/><path id="jfill" d="M35 10H965" stroke="#1E6FD9" stroke-width="3" fill="none" stroke-dasharray="930" stroke-dashoffset="930"/></svg>
-      <ol class="steps" id="steps">
-        <li class="step"><span class="dot"><svg class="ico"><use href="#i-search"/></svg></span><small>1 · FOUND</small><h3>They find you</h3><p>On Google Maps, Instagram or a friend's message.</p><div class="we"><b>We set up</b>Google listing, a fast website, social pages</div></li>
-        <li class="step"><span class="dot"><svg class="ico"><use href="#i-eye"/></svg></span><small>2 · INTERESTED</small><h3>They like what they see</h3><p>Real photos, clear prices, reviews, one clear button.</p><div class="we"><b>We make</b>photos, short videos, posters in your look</div></li>
-        <li class="step"><span class="dot"><svg class="ico"><use href="#i-chat"/></svg></span><small>3 · ASKS</small><h3>They ask a question</h3><p>And get a correct answer in seconds, day or night.</p><div class="we"><b>We build</b>a WhatsApp assistant that answers and hands over to you</div></li>
-        <li class="step"><span class="dot"><svg class="ico"><use href="#i-cal"/></svg></span><small>4 · BOOKS</small><h3>They book or buy</h3><p>A date, a time, an advance. Confirmed instantly.</p><div class="we"><b>We build</b>online booking, payment links, no double bookings</div></li>
-        <li class="step last"><span class="dot"><svg class="ico"><use href="#i-door"/></svg></span><small>5 · COMES BACK</small><h3>They come back</h3><p>Reminders, directions, a thank-you and a review request.</p><div class="we"><b>We automate</b>reminders, feedback, offers for returning customers</div></li>
+    <div class="head">
+      <div><p class="kick"><i></i>Who we help</p><h2 class="split">Pick your business and see how it helps you</h2></div>
+      <p class="lead" data-r>Each page shows the everyday problems, what we build, how it connects, and a WhatsApp chat you can try.</p>
+    </div>
+    <div class="bizgrid">
+      <a class="bizcard" href="hotels.html" data-r style="--d:0.0s">
+        <span class="bic"><svg class="ico" aria-hidden="true"><use href="#i-bed"/></svg></span>
+        <h3>Hotels, resorts and room stays</h3>
+        <p>Night-time enquiries, double bookings and advance payments, sorted.</p>
+        <span class="more">Open <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="bizcard" href="restaurants.html" data-r style="--d:0.05s">
+        <span class="bic"><svg class="ico" aria-hidden="true"><use href="#i-food"/></svg></span>
+        <h3>Restaurants in busy small towns</h3>
+        <p>Phone orders in the rush, app commissions and the billing queue, sorted.</p>
+        <span class="more">Open <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="bizcard" href="optical.html" data-r style="--d:0.1s">
+        <span class="bic"><svg class="ico" aria-hidden="true"><use href="#i-glasses"/></svg></span>
+        <h3>Optical stores</h3>
+        <p>Paper prescriptions, &#39;is it ready?&#39; calls and missed yearly check-ups, sorted.</p>
+        <span class="more">Open <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="bizcard" href="dental.html" data-r style="--d:0.15000000000000002s">
+        <span class="bic"><svg class="ico" aria-hidden="true"><use href="#i-tooth"/></svg></span>
+        <h3>Dental clinics</h3>
+        <p>Calls during treatment, missed sittings and forgotten check-ups, sorted.</p>
+        <span class="more">Open <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="bizcard" href="stores.html" data-r style="--d:0.2s">
+        <span class="bic"><svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg></span>
+        <h3>Department stores and supermarkets</h3>
+        <p>Stock run-outs, khata credit and phone orders, sorted.</p>
+        <span class="more">Open <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="bizcard soon" href="promotion.html" data-r style="--d:.25s">
+        <span class="bic"><svg class="ico" aria-hidden="true"><use href="#i-mega"/></svg></span>
+        <h3>Digital promotion and ads <em>Coming soon</em></h3>
+        <p>Ads, posts and promotion that bring real customers. Coming soon.</p>
+        <span class="more">Register interest <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="connect">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kick"><i></i>The architecture, in plain words</p><h2 class="split">One system behind every business we build for</h2></div>
+      <p class="lead" data-r>The same simple pattern works for a resort, a restaurant or a clinic. Tap any box to see what it does.</p>
+    </div>
+    <div class="arch" id="home-arch" data-arch>
+  <svg class="archsvg" aria-hidden="true"></svg>
+  <div class="lane" data-lane="0">
+    <p class="lanet"><span>1</span>Where customers find you</p>
+    <div class="lnodes">
+    <button class="node" type="button" data-detail="A complete Google listing with photos, timings and a WhatsApp button."><svg class="ico" aria-hidden="true"><use href="#i-local"/></svg><span>Google Maps</span></button>
+    <button class="node" type="button" data-detail="Every post links to WhatsApp with a ready message."><svg class="ico" aria-hidden="true"><use href="#i-social"/></svg><span>Instagram and posts</span></button>
+    <button class="node" type="button" data-detail="One scan to book, order, pay or leave a review."><svg class="ico" aria-hidden="true"><use href="#i-qr"/></svg><span>QR on banners and bills</span></button>
+    </div>
+  </div>
+  <div class="lane" data-lane="1">
+    <p class="lanet"><span>2</span>What answers them</p>
+    <div class="lnodes">
+    <button class="node" type="button" data-detail="Answers the common questions with tap buttons, any hour, and hands the rest to you."><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp assistant</span></button>
+    <button class="node" type="button" data-detail="Fast, simple and built for phones, with the same booking or order rules."><svg class="ico" aria-hidden="true"><use href="#i-web"/></svg><span>Your website</span></button>
+    </div>
+  </div>
+  <div class="lane" data-lane="2">
+    <p class="lanet"><span>3</span>One system behind it</p>
+    <div class="lnodes">
+    <button class="node" type="button" data-detail="One list for every booking or order, from every source."><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg><span>Bookings and orders</span></button>
+    <button class="node" type="button" data-detail="Customers, bills, advances and balances, entered once."><svg class="ico" aria-hidden="true"><use href="#i-files"/></svg><span>Records and payments</span></button>
+    </div>
+  </div>
+  <div class="lane" data-lane="3">
+    <p class="lanet"><span>4</span>What you see</p>
+    <div class="lnodes">
+    <button class="node" type="button" data-detail="The whole business at a glance on your phone."><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg><span>Owner&#39;s dashboard</span></button>
+    <button class="node" type="button" data-detail="Each person sees only what they need. Money stays hidden from staff."><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><span>Staff screens</span></button>
+    <button class="node" type="button" data-detail="Reminders, PDFs and daily summaries go out on their own."><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg><span>Reminders and reports</span></button>
+    </div>
+  </div>
+  <div class="archdetail" aria-live="polite"><b>Tap any box</b><span>to see what it does for you.</span></div>
+</div>
+
+  </div>
+</section>
+
+<section class="band" id="replies">
+  <div class="wrap repgrid">
+    <div>
+      <p class="kick"><i></i>Automated replies</p>
+      <h2 class="split">Your business answers WhatsApp, even at midnight</h2>
+      <p class="lead" style="margin-top:16px" data-r>This is the real assistant we built for Sri Ratna's Homoeo Clinic, shown with a sample patient. Tap the green replies to book a visit in under a minute.</p>
+      <ol class="steps3" data-r>
+        <li><div><b>The customer says hi</b><span>Any time, from a Google listing, a banner QR or a saved number.</span></div></li>
+        <li><div><b>The assistant answers with buttons</b><span>No typing needed. It follows your rules: timings, prices, free slots.</span></div></li>
+        <li><div><b>The booking lands in your system</b><span>You see it on your dashboard. Hard questions go to a real person.</span></div></li>
       </ol>
+      <a class="btn outline" href="whatsapp-replies.html" data-r>How automated replies work <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
+    <div class="repphone"><div class="dphone chatphone" data-chat-id="home-clinic-chat">
+  <div class="scr">
+    <div class="wah"><span class="av">S</span><div><b>Sri Ratna&#39;s Homoeo Clinic</b><small>Real assistant · sample patient</small></div><button class="rst" type="button" data-restart aria-label="Start the chat again"><svg class="ico" aria-hidden="true"><use href="#i-replay"/></svg></button></div>
+    <div class="chat" aria-live="polite" data-chat></div>
+    <div class="bar"><div class="in">Tap a reply above</div></div>
+  </div>
+  <script type="application/json" data-chat-script>{"av": "S", "name": "Sri Ratna\u0027s Homoeo Clinic", "owner": "New booking SR-7K3Q \u00b7 Anakapalle \u00b7 Wed 11 AM \u00b7 on the doctor\u0027s dashboard", "sub": "Real assistant \u00b7 sample patient", "turns": [{"bot": "Namaste! Welcome to Sri Ratna\u0027s Homoeo Clinic.\n\nI can book your visit, show or cancel your bookings, and share our timings and address.\n\nTo send feedback to the doctor, type *feedback*.", "foot": "In an emergency, please go to the nearest hospital.", "opts": ["Book a visit", "My bookings", "Timings \u0026 address"], "pick": 0}, {"bot": "Which branch would you like to visit?\n\n*Anakapalle (main clinic)*\nMon\u2013Wed: 10 AM \u2013 2 PM, 5 PM \u2013 9 PM\nFri, Sat: 10 AM \u2013 2 PM, 5 PM \u2013 9 PM\n\n*Yelamanchili (Thursdays)*\nThu: 11 AM \u2013 8:30 PM", "opts": ["Anakapalle", "Yelamanchili"], "pick": 0}, {"bot": "*Anakapalle (main clinic)*\nChoose a day for your visit:\n\nTomorrow, Wed 25 Nov \u00b7 38 seats free\nFri 27 Nov \u00b7 40 seats free\nSat 28 Nov \u00b7 44 seats free\nMon 30 Nov \u00b7 46 seats free", "opts": ["Tomorrow, Wed 25 Nov", "Fri 27 Nov", "Sat 28 Nov", "Mon 30 Nov"], "pick": 0}, {"bot": "*Anakapalle (main clinic)*\nWednesday, 25 November 2026\nChoose a time:\n\n10 AM \u2013 11 AM \u00b7 4 seats free\n11 AM \u2013 12 PM \u00b7 6 seats free\n12 PM \u2013 1 PM \u00b7 5 seats free\n5 PM \u2013 6 PM \u00b7 6 seats free\n6 PM \u2013 7 PM \u00b7 2 seats free\n7 PM \u2013 8 PM \u00b7 6 seats free", "opts": ["10 AM \u2013 11 AM", "11 AM \u2013 12 PM", "12 PM \u2013 1 PM", "5 PM \u2013 6 PM", "6 PM \u2013 7 PM", "7 PM \u2013 8 PM"], "pick": 1}, {"bot": "Wed 25 Nov, 11 AM \u2013 12 PM\n\nHow would you like to see the doctor?", "opts": ["Visit the clinic", "Phone/video call"], "pick": 0}, {"bot": "Who is the visit for? Please type the patient\u0027s full name.\n\nIf it\u0027s you, tap your name.", "opts": ["Ravi Kumar"], "pick": 0}, {"bot": "What is the visit for? Tap an option, or type it in a few words (for example: skin allergy, knee pain).", "opts": ["General consultation", "Follow-up visit", "Not sure", "Skin allergy"], "pick": 3}, {"bot": "Please check your booking:\n\nName: Ravi Kumar\nBranch: Anakapalle (main clinic)\nDate: Wednesday, 25 November 2026\nTime: 11 AM \u2013 12 PM\nVisit: Clinic visit\nFor: Skin allergy\nPhone: +919876543210\n\nBy tapping *Confirm \u0026 agree*, you agree that Sri Ratna\u0027s Homoeo Clinic stores these details to manage your visit. Privacy: https://sriratnashomoeo.in/privacy", "opts": ["Confirm \u0026 agree", "Change time", "Cancel"], "pick": 0}, {"bot": "Your visit is booked.\n\nBooking code: *SR-7K3Q*\nName: Ravi Kumar\nBranch: Anakapalle (main clinic)\nDate: Wednesday, 25 November 2026\nTime: 11 AM \u2013 12 PM\nVisit: Clinic visit\n\nAddress: 1st Floor, Karri Venkunaidu Complex, Anakapalle\nMap: https://maps.app/\u2026\nPlease come 10 minutes early and show this code at the clinic.\n\nTo see or cancel your bookings, type *my bookings*.", "opts": [], "pick": 0}]}</script>
+</div>
+</div>
   </div>
 </section>
 
-<section class="band" id="system">
+<section class="band tint" id="gains">
   <div class="wrap">
-    <p class="kick rv"><i></i>How it fits together</p>
-    <h2 class="rv">One simple system behind your business</h2>
-    <p class="lead rv">Your customers use what they already know: Google, Instagram and WhatsApp. Everything they send lands in one place that belongs to you. You and your team see it on your phones.</p>
-    <div class="arch">
-      <div class="col rv"><h3>Your customers</h3><p class="sub">Where people find and reach you</p><div class="chip"><svg class="ico"><use href="#i-pin"/></svg>Google Maps</div><div class="chip"><svg class="ico"><use href="#i-web"/></svg>Your website</div><div class="chip"><svg class="ico"><use href="#i-social"/></svg>Instagram, Facebook</div><div class="chip"><svg class="ico"><use href="#i-wa"/></svg>WhatsApp</div></div>
-      <div class="flow" aria-hidden="true"><svg viewBox="0 0 70 120"><path id="f1" d="M0 60H70" stroke="#C9DDF5" stroke-width="3" stroke-dasharray="4 6" fill="none"/><circle r="5" fill="#1E6FD9"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#f1"/></animateMotion></circle><circle r="5" fill="#1E6FD9" opacity=".5"><animateMotion dur="1.8s" begin=".9s" repeatCount="indefinite"><mpath href="#f1"/></animateMotion></circle></svg></div>
-      <div class="col core rv" style="--d:.1s"><h3>One place for everything</h3><p class="sub">Your own system, in your name</p><div class="chip"><svg class="ico"><use href="#i-cal"/></svg>Bookings and orders</div><div class="chip"><svg class="ico"><use href="#i-users"/></svg>Customers and their history</div><div class="chip"><svg class="ico"><use href="#i-tag"/></svg>Bills, payments and dues</div><div class="chip"><svg class="ico"><use href="#i-auto"/></svg>Automatic replies and reminders</div></div>
-      <div class="flow" aria-hidden="true"><svg viewBox="0 0 70 120"><path id="f2" d="M0 60H70" stroke="#F3D9A8" stroke-width="3" stroke-dasharray="4 6" fill="none"/><circle r="5" fill="#F6B44B"><animateMotion dur="1.8s" begin=".4s" repeatCount="indefinite"><mpath href="#f2"/></animateMotion></circle><circle r="5" fill="#F6B44B" opacity=".5"><animateMotion dur="1.8s" begin="1.3s" repeatCount="indefinite"><mpath href="#f2"/></animateMotion></circle></svg></div>
-      <div class="col rv" style="--d:.2s"><h3>You and your team</h3><p class="sub">The right view for each person</p><div class="chip"><svg class="ico"><use href="#i-bell"/></svg>Owner: alerts on WhatsApp</div><div class="chip"><svg class="ico"><use href="#i-chart"/></svg>Owner: one-screen summary</div><div class="chip"><svg class="ico"><use href="#i-phone"/></svg>Staff: simple daily screens</div><div class="chip"><svg class="ico"><use href="#i-file"/></svg>Accounts: bills and reports</div></div>
+    <div class="head">
+      <div><p class="kick"><i></i>What we do for you</p><h2 class="split">We take the hard parts off your plate</h2></div>
+      <p class="lead" data-r>Tell us the part of your business that is hardest today. We study how your team really works, then build simple tools that close that gap.</p>
     </div>
-    <div class="archnote">
-      <div class="rv"><svg class="ico"><use href="#i-key"/></svg><p><b>Yours to keep</b>Website, data and accounts are in your name.</p></div>
-      <div class="rv" style="--d:.08s"><svg class="ico"><use href="#i-lock"/></svg><p><b>Each person sees only their part</b>Staff never see your prices or profits unless you allow it.</p></div>
-      <div class="rv" style="--d:.16s"><svg class="ico"><use href="#i-clock"/></svg><p><b>Start small, grow later</b>Begin with one step, add the next when you're ready.</p></div>
+    <div class="gains">
+      <div class="gain" data-r><svg class="ico" aria-hidden="true"><use href="#i-bridge"/></svg><h3>We bridge the gaps</h3><p>Paper registers, scattered Excel files and calls to chase updates become one clear screen that everyone trusts.</p></div>
+      <div class="gain" data-r style="--d:.06s"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><h3>We save your time</h3><p>Bookings, bills, reports and reminders that took hours each day now take minutes.</p></div>
+      <div class="gain" data-r style="--d:.12s"><svg class="ico" aria-hidden="true"><use href="#i-load"/></svg><h3>We reduce your workload</h3><p>Your staff enter things once. Totals, balances, pay and summaries are worked out for them.</p></div>
+      <div class="gain" data-r style="--d:.18s"><svg class="ico" aria-hidden="true"><use href="#i-auto"/></svg><h3>We automate the repeats</h3><p>WhatsApp replies, reminders, PDFs and weekly sheets go out on their own, the same way every time.</p></div>
+    </div>
+    <div class="team" data-r>
+      <div><b data-count="10">10</b><span>people in our core team</span></div>
+      <div><b>+<span data-count="10" style="display:inline;margin:0;color:inherit;font-size:inherit">10</span></b><span>freelancers on call</span></div>
+      <p><strong>Lumidari is an agency run by a group of 10 people, with 10 freelancers</strong> who join when a project needs more hands. Small enough to know your business, big enough to deliver.</p>
     </div>
   </div>
 </section>
 
-<section class="band quote">
-  <blockquote class="rv"><span class="qm" aria-hidden="true">“</span><p>There is only one valid definition of business purpose: <em>to create a customer</em>.</p><cite>Peter Drucker, The Practice of Management</cite></blockquote>
+<section class="band dark quotes">
+  <div class="wrap qgrid">
+    <figure class="q" data-r><blockquote>“There is only one valid definition of business purpose: to create a customer.”</blockquote><figcaption>Peter Drucker</figcaption></figure>
+    <figure class="q" data-r style="--d:.1s"><blockquote>“The first rule of any technology used in a business is that automation applied to an efficient operation will magnify the efficiency.”</blockquote><figcaption>Bill Gates</figcaption></figure>
+    <p class="qnote" data-r>That is why we start by understanding how your business works today, and only then automate it.</p>
+  </div>
 </section>
 
-<section class="band resort" id="resort">
+<section class="band" id="how">
   <div class="wrap">
-    <p class="kick rv" style="color:var(--wa)"><i></i>Example: resorts, homestays and hotels</p>
-    <h2 class="rv">What this could look like for a resort</h2>
-    <p class="lead rv">Guests plan trips late at night, on their phones, and they book the place that replies first. Here is the same path, set up for a resort in the hills.</p>
-    <div class="rgrid">
-      <div>
-        <ol class="tl">
-          <li class="rv"><span class="n">1</span><div><b>Found on Google Maps and Instagram</b><span>Real photos of the cottages, the view, the food and the road, with the price per night.</span></div></li>
-          <li class="rv"><span class="n">2</span><div><b>"Is a cottage free this Saturday?"</b><span>The WhatsApp assistant checks the dates and replies with what is free and the price.</span></div></li>
-          <li class="rv"><span class="n">3</span><div><b>Booked with an advance</b><span>The guest pays the advance by link. The room is blocked, so it can't be booked twice.</span></div></li>
-          <li class="rv"><span class="n">4</span><div><b>Directions and check-in details</b><span>Sent the day before, with the map pin and what to carry.</span></div></li>
-          <li class="rv"><span class="n">5</span><div><b>A thank-you and a review request</b><span>After check-out. Happy guests leave reviews, and reviews bring the next guests.</span></div></li>
-        </ol>
-        <div class="owner rv"><div><b>Today</b><span>arrivals, departures, rooms ready</span></div><div><b>This week</b><span>occupancy and advances received</span></div><div><b>One tap</b><span>to message all of today's guests</span></div></div>
-        <p class="note">Sample conversation and figures, for illustration.</p>
-      </div>
-      <div class="rv" style="--d:.1s">
-        <div class="phone">
-          <div class="scr">
-            <div class="wah"><span class="av">H</span><div><b>Hillside Resort</b><small>Booking assistant</small></div></div>
-            <div class="chat" id="resortChat"></div>
-          </div>
-        </div>
-        <p class="plab">The guest's phone</p>
-      </div>
-    </div>
+    <div class="head"><div><p class="kick"><i></i>How we work</p><h2 class="split">From first call to going live</h2></div><p class="lead" data-r>Plain language, a fixed quote and no surprises. We meet you at your shop, in Telugu or English.</p></div>
+    <ol class="steps4">
+  <li data-r><span class="n">1</span><h3>Free business audit</h3><p>We visit or call, and look at how your business really runs: enquiries, records, payments and your Google listing.</p></li>
+  <li data-r style="--d:.08s"><span class="n">2</span><h3>Plan and fixed quote</h3><p>A written plan of what we build, the timeline and the cost, agreed before we start.</p></li>
+  <li data-r style="--d:.16s"><span class="n">3</span><h3>Build and launch</h3><p>You see progress at every step and approve everything before it goes live. We train your staff.</p></li>
+  <li data-r style="--d:.24s"><span class="n">4</span><h3>Support and growth</h3><p>Fixes, updates and new ideas as your business grows. Everything we build is yours to keep.</p></li>
+</ol>
+
   </div>
 </section>
 
-<section class="band" id="automation">
-  <div class="wrap">
-    <p class="kick rv"><i></i>What automation does for you</p>
-    <h2 class="rv">Less running around. More time for customers.</h2>
-    <p class="lead rv">Automation simply means the computer does the boring, repeated work, the same way every time. You keep the personal touch. It handles the reminders, totals and messages.</p>
-    <div class="autos">
-      <div class="auto rv"><span class="ih"><svg class="ico"><use href="#i-moon"/></svg></span><h3>Never miss an enquiry</h3><div class="ba"><div class="b"><small>BEFORE</small>Calls missed while you are busy, WhatsApps answered next day</div><div class="a"><small>AFTER</small>Every enquiry answered in seconds, at any hour</div></div></div>
-      <div class="auto rv" style="--d:.08s"><span class="ih"><svg class="ico"><use href="#i-cal"/></svg></span><h3>No double bookings, no confusion</h3><div class="ba"><div class="b"><small>BEFORE</small>Bookings in a notebook, on three phones and in someone's memory</div><div class="a"><small>AFTER</small>One list everyone trusts, updated the moment a booking comes in</div></div></div>
-      <div class="auto rv"><span class="ih"><svg class="ico"><use href="#i-file"/></svg></span><h3>Bills and reports made for you</h3><div class="ba"><div class="b"><small>BEFORE</small>Evenings spent adding up bills, wages and dues by hand</div><div class="a"><small>AFTER</small>Totals, balances, PDFs and weekly sheets ready on their own</div></div></div>
-      <div class="auto rv" style="--d:.08s"><span class="ih"><svg class="ico"><use href="#i-chart"/></svg></span><h3>See your whole business on one screen</h3><div class="ba"><div class="b"><small>BEFORE</small>Phone calls to ask what happened today</div><div class="a"><small>AFTER</small>Alerts and a daily summary on your own phone</div></div></div>
-    </div>
-    <div class="gates rv"><p>“The first rule of any technology used in a business is that automation applied to an efficient operation will magnify the efficiency. The second is that automation applied to an inefficient operation will magnify the inefficiency.”</p><cite>Bill Gates, The Road Ahead</cite><p class="ours">That is why we always start by sitting with your team and understanding how the work really happens, before we build anything.</p></div>
-  </div>
-</section>
-
-<section class="band work" id="work">
-  <div class="wrap">
-    <p class="kick rv"><i></i>Real work, running today</p>
-    <h2 class="rv">We have done this for real businesses</h2>
-    <p class="lead rv">Two very different businesses. The same idea: find the gap that costs time and customers, and close it with something simple.</p>
-    <div class="cases">
-      <article class="case tt rv">
-        <div class="media"><video src="media/timbertrack-story.mp4" poster="media/timbertrack-poster.webp" playsinline muted preload="none"></video><button class="play" type="button"><svg class="ico"><use href="#i-play"/></svg>Watch · 44 s</button></div>
-        <div class="body"><p class="tag">TIMBER TRADING AND SAWMILLS</p><h3>An app for a wood trader</h3><p class="was">Before: messy files, photos lost in chats, no link between loading, billing and payments, and calls all day for updates.</p><p>Now: one app with a Loads side and a Mills side. Every truck, every mill day and every rupee owed can be seen in one place.</p><div class="facts"><div><b>1,500 km</b><span>per load, tracked end to end</span></div><div><b>2 apps</b><span>loads and mills, one login page</span></div><div><b>0 prices</b><span>shown on staff phones</span></div></div><a class="more" href="work.html#timber">See the full story →</a></div>
-      </article>
-      <article class="case cl rv" style="--d:.1s">
-        <div class="media"><video src="media/build-story.mp4" poster="media/build-story-poster.webp" playsinline muted preload="none"></video><button class="play" type="button"><svg class="ico"><use href="#i-play"/></svg>Watch · 55 s</button></div>
-        <div class="body"><p class="tag">HEALTHCARE · TWO BRANCHES</p><h3>A clinic that books itself</h3><p class="was">Before: patients could only book by phone, and only during clinic hours.</p><p>Now: a website, online booking, a WhatsApp assistant, the doctor's daily list and a waiting-room TV, all working together.</p><div class="facts"><div><b>17 days</b><span>from start to a live WhatsApp assistant</span></div><div><b>24 × 7</b><span>bookings online and on WhatsApp</span></div><div><b>No</b><span>double bookings, checked by the system</span></div></div><a class="more" href="work.html#work">See the full story →</a></div>
-      </article>
-    </div>
-    <div class="alsow rv"><span>Festival slideshows</span><span>AI promo films</span><span>Sales dashboards</span><span>Print banners with QR codes</span><span>Telugu and English boards</span></div>
-  </div>
-</section>
-
-<section class="band" id="team">
-  <div class="wrap teamg">
+<section class="band ctaband">
+  <div class="wrap ctagrid">
     <div>
-      <p class="kick rv"><i></i>Who we are</p>
-      <h2 class="rv">A team of 10, with 10 freelancers</h2>
-      <p class="lead rv">Lumidari is an agency run by a group of 10 people, with 10 freelancers who join when a project needs more hands. We are based in Visakhapatnam, we speak Telugu and English, and we come and see your business in person.</p>
-      <div class="nums rv"><div><b>10</b><span>people in our core team</span></div><div><b>+10</b><span>freelancers on call</span></div></div>
-      <div class="promise rv"><span><svg class="ico"><use href="#i-key"/></svg>You own everything</span><span><svg class="ico"><use href="#i-tag"/></svg>Fixed, honest quotes</span><span><svg class="ico"><use href="#i-shield"/></svg>No fake reviews</span></div>
+      <p class="kick"><i></i>Free business audit</p>
+      <h2>Get a free business audit</h2>
+      <p class="lead" style="margin-top:14px">Tell us the problem that costs you the most time. We will show you what can be fixed first, free.</p>
     </div>
-    <ol class="how">
-      <li class="rv"><div><b>Free business check</b><span>We look at how customers find you today and where they drop off.</span></div></li>
-      <li class="rv" style="--d:.06s"><div><b>A clear plan and a fixed price</b><span>What we will build, by when, and what it costs. Agreed before we start.</span></div></li>
-      <li class="rv" style="--d:.12s"><div><b>Build, test and launch</b><span>You see it at every step and approve it before it goes live.</span></div></li>
-      <li class="rv" style="--d:.18s"><div><b>Support as you grow</b><span>Small changes, new ideas and monthly care when you want it.</span></div></li>
-    </ol>
+    <div class="ctacard" data-r>
+<p class="ctaq">Tap your biggest problem. WhatsApp opens with the message ready.</p>
+      <div class="chips static"><a class="chip" href="https://wa.me/916305051175?text=Hi%20Lumidari%2C%20I%20run%20a%20business.%0AMy%20main%20problem%3A%20Too%20much%20paperwork%20and%20manual%20updates.%0AI%20would%20like%20a%20free%20business%20audit." target="_blank" rel="noopener">Too much paperwork and manual updates</a><a class="chip" href="https://wa.me/916305051175?text=Hi%20Lumidari%2C%20I%20run%20a%20business.%0AMy%20main%20problem%3A%20Missed%20enquiries%20and%20calls.%0AI%20would%20like%20a%20free%20business%20audit." target="_blank" rel="noopener">Missed enquiries and calls</a><a class="chip" href="https://wa.me/916305051175?text=Hi%20Lumidari%2C%20I%20run%20a%20business.%0AMy%20main%20problem%3A%20No%20clear%20view%20of%20sales%20and%20payments.%0AI%20would%20like%20a%20free%20business%20audit." target="_blank" rel="noopener">No clear view of sales and payments</a><a class="chip" href="https://wa.me/916305051175?text=Hi%20Lumidari%2C%20I%20run%20a%20business.%0AMy%20main%20problem%3A%20Customers%20don%27t%20come%20back.%0AI%20would%20like%20a%20free%20business%20audit." target="_blank" rel="noopener">Customers don&#39;t come back</a></div>      <div class="cbtns">
+        <a class="btn wa" href="https://wa.me/916305051175?text=Hi%20Lumidari%2C%20I%20run%20a%20business.%0AI%20would%20like%20a%20free%20business%20audit." target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp us</a>
+        <a class="btn outline" href="audit.html"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>Free audit form</a>
+        <a class="btn outline" href="tel:+916305051175"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="band contact" id="contact">
-  <div class="wrap">
-    <p class="kick rv" style="color:var(--lamp)"><i></i>Let's talk</p>
-    <h2 class="rv">Tell us what is hard today.<br>We'll show you the simplest fix.</h2>
-    <p class="lead rv">Send a WhatsApp message. We'll look at your business for free and suggest the first steps, in plain words.</p>
-    <div class="ctas rv"><a class="btn lamp" href="https://wa.me/916305051175?text=Hi%20Lumidari%2C%20I%20would%20like%20a%20free%20look%20at%20my%20business." target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp us</a><a class="btn ghost" href="tel:+916305051175"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Call +91 63050 51175</a></div>
-    <div class="card rv">
-      <p class="n">Krishna Sai Pentakota</p><p class="r">Founder and AI Solutions Consultant, Lumidari</p>
-      <div class="ln"><svg class="ico"><use href="#i-phone"/></svg><a href="tel:+916305051175">+91 63050 51175 · Call or WhatsApp</a></div>
-      <div class="ln"><svg class="ico"><use href="#i-mail"/></svg><a href="mailto:pentakotakrishnasai17@gmail.com">pentakotakrishnasai17@gmail.com</a></div>
-      <div class="ln"><svg class="ico"><use href="#i-local"/></svg>Visakhapatnam, Andhra Pradesh · serving businesses across India</div>
-    </div>
-  </div>
-</section>
 </main>
 
-<footer>
-  <a class="brand" href="#home"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#mark"/></svg>Lumidari</a>
-  <p>“Lighting the way to your door.” · © 2026 Lumidari, Visakhapatnam · <a href="work.html">See all our work in detail</a></p>
+<footer class="foot2">
+  <div class="wrap fgrid">
+    <div class="fbrand">
+      <a class="brand" href="index.html"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#mark"/></svg>Lumidari</a>
+      <p class="fq">“Lighting the way to your door.”</p>
+      <p>An agency run by a group of 10 people and 10 freelancers. Visakhapatnam, serving businesses across India.</p>
+    </div>
+    <div><h4>Our builds</h4><a href="timbertrack.html">TimberTrack</a><a href="clinic.html">Sri Ratna's Homoeo Clinic</a></div>
+    <div><h4>For your business</h4><a href="hotels.html">Hotels &amp; stays</a><a href="restaurants.html">Restaurants</a><a href="optical.html">Optical stores</a><a href="dental.html">Dental clinics</a><a href="stores.html">Department stores</a><a href="promotion.html">Digital promotion</a></div>
+    <div><h4>Talk to us</h4><a href="audit.html">Free business audit</a><a href="whatsapp-replies.html">How auto replies work</a><a href="tel:+916305051175">+91 63050 51175</a><a href="mailto:pentakotakrishnasai17@gmail.com">Email us</a></div>
+  </div>
+  <p class="wrap copy">© 2026 Lumidari, Visakhapatnam</p>
 </footer>
 
-<script>
-{
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* opening */
-const fold=$('#fold');
-const closeFold=()=>{if(!fold||fold.classList.contains('out'))return;fold.classList.add('out');setTimeout(()=>fold.remove(),800)};
-if(fold){if(reduce){fold.remove()}else{fold.addEventListener('click',closeFold);fold.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')closeFold()});setTimeout(closeFold,2900)}}
-
-/* stars */
-const st=$('#stars');if(st){let h='';for(let i=0;i<46;i++)h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*80).toFixed(1)+'%;animation-delay:-'+(Math.random()*3).toFixed(1)+'s"></i>';st.innerHTML=h}
-
-/* top bar + progress */
-const top=$('#top'),pg=$('#progress');
-const onScroll=()=>{const y=scrollY;top.classList.toggle('solid',y>60);const m=document.documentElement.scrollHeight-innerHeight;pg.style.transform='scaleX('+(m>0?y/m:0)+')'};
-addEventListener('scroll',onScroll,{passive:true});onScroll();
-
-/* reveal */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
-$$('.rv').forEach(el=>io.observe(el));
-
-/* journey: light each step in turn */
-const steps=$$('#steps .step'),jf=$('#jfill');let jt=null;
-const runJ=()=>{if(jt)return;let i=0;const tick=()=>{steps.forEach((s,k)=>s.classList.toggle('on',k<=i));if(jf)jf.style.strokeDashoffset=930-930*(i/(steps.length-1));i++;if(i<steps.length)jt=setTimeout(tick,700);};tick()};
-if(jf)jf.style.transition='stroke-dashoffset .7s ease';
-const jio=new IntersectionObserver(es=>{if(es[0].isIntersecting){runJ();jio.disconnect()}},{threshold:.3});
-if(reduce)steps.forEach(s=>s.classList.add('on'));else if($('#jpath'))jio.observe($('#jpath'));
-
-/* chats */
-const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function player(box,script,loop){
-  if(!box)return;let timers=[];
-  const add=(m)=>{const d=document.createElement('div');d.className='m '+m.who+(m.ok?' ok':'');d.innerHTML=esc(m.text).replace(/\*(.+?)\*/g,'<b>$1</b>').replace(/\n/g,'<br>')+(m.btns?'<div class="btns">'+m.btns.map(b=>'<span>'+esc(b)+'</span>').join('')+'</div>':'')+'<span class="t">'+esc(m.time)+'</span>';box.appendChild(d);while(box.children.length>7)box.firstChild.remove()};
-  const run=()=>{box.innerHTML='';let t=300;script.forEach(m=>{if(m.who==='bot'){const s=t;timers.push(setTimeout(()=>{const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<i></i><i></i><i></i>';box.appendChild(ty);setTimeout(()=>ty.remove(),900)},s));t+=900}timers.push(setTimeout(()=>add(m),t));t+=m.who==='me'?1300:1800});if(loop)timers.push(setTimeout(run,t+3500))};
-  if(reduce){script.forEach(add);return}
-  const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){run();o.disconnect()}},{threshold:.3});o.observe(box);
-}
-player($('#heroChat'),[
- {who:'me',text:'Hi, are you open tomorrow? Can I book for 4 people?',time:'11:00 pm'},
- {who:'bot',text:'Hello! Yes, we are open tomorrow from 9 am. Which time suits you?',btns:['Morning','Afternoon','Evening'],time:'11:00 pm'},
- {who:'me',text:'Evening',time:'11:00 pm'},
- {who:'bot',ok:true,text:'*Booked!* Tomorrow, 7 pm, 4 people.\nYour code: *LM-4821*\nWe will send directions in the morning.',time:'11:01 pm'}
-],true);
-player($('#resortChat'),[
- {who:'me',text:'Hi! Is a cottage free this Saturday for 2 adults?',time:'10:42 pm'},
- {who:'bot',text:'Hello! For Sat 19 Dec, 2 adults, these are free:\n\n*Valley View Cottage* · ₹4,500 a night, breakfast included\n*Garden Room* · ₹3,200 a night',btns:['Valley View Cottage','Garden Room','See photos'],time:'10:42 pm'},
- {who:'me',text:'Valley View Cottage',time:'10:43 pm'},
- {who:'bot',text:'Lovely choice. Pay ₹1,000 advance to confirm, and the rest at check-in.',btns:['Pay ₹1,000 advance'],time:'10:43 pm'},
- {who:'bot',ok:true,text:'*Booking confirmed* · HR-2093\nValley View Cottage, Sat 19 Dec, 2 adults\nCheck-in from 12 noon. Directions will come on Friday.',time:'10:44 pm'}
-],true);
-
-/* videos */
-$$('.case .media').forEach(m=>{const v=m.querySelector('video'),b=m.querySelector('.play');if(!v||!b)return;b.addEventListener('click',()=>{v.controls=true;v.muted=false;v.play().catch(()=>{});b.hidden=true})});
-}
-</script>
+<button class="fab" type="button" aria-haspopup="dialog" aria-controls="enq"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span>Enquire on WhatsApp</span></button>
+<dialog class="enq" id="enq" aria-labelledby="enqT">
+  <form method="dialog" class="enqin" data-wa-form>
+    <div class="enqh"><span class="av">L</span><div><b id="enqT">Lumidari</b><small>Usually replies within the hour</small></div><button class="x" value="close" aria-label="Close" formnovalidate><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="enqbody">
+      <p class="m bot">Namaste! Tell us a little and we will send you a free business audit. Your message opens in WhatsApp, ready to send.</p>
+      <label class="fld"><span>Your business</span><select name="biz" data-biz-select></select></label>
+      <fieldset class="fld"><legend>Main problem</legend><div class="chips" data-problems></div></fieldset>
+      <label class="fld"><span>Town <small>(optional)</small></span><input name="town" autocomplete="address-level2" placeholder="e.g. Anakapalle"></label>
+      <label class="fld"><span>Your name <small>(optional)</small></span><input name="name" autocomplete="name"></label>
+      <p class="preview" data-preview></p>
+    </div>
+    <div class="enqf"><button class="btn wa" type="submit" value="send"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Send on WhatsApp</button></div>
+  </form>
+</dialog>
+<dialog class="lb" id="lb"><img id="lbImg" alt=""><p id="lbCap"></p><button type="button" id="lbClose" aria-label="Close">×</button></dialog>
+<script type="application/json" id="waData">{"hotels": {"label": "hotel / room stay", "menu": "Hotels & stays", "problems": ["Enquiries come at night and go unanswered", "The same questions, fifty times a day", "Double bookings between phone, walk-ins and booking sites", "Advances tracked in a notebook", "Guests get lost on the ghat road", "Happy guests leave without a review"]}, "restaurants": {"label": "restaurant", "menu": "Restaurants", "problems": ["The phone rings nonstop at lunch time", "Delivery apps take a big share of every order", "Crowd and confusion at the counter", "The menu changes daily, customers don't know", "No idea what sold best this week", "New people in town can't find you"]}, "optical": {"label": "optical store", "menu": "Optical stores", "problems": ["Prescriptions on paper slips get lost", "Customers call to ask: are my glasses ready?", "Nobody comes back for the yearly eye test", "Lab orders and balances tracked in a register", "Customers can't see new frames without visiting", "Hard to stand out from the shop next door"]}, "dental": {"label": "dental clinic", "menu": "Dental clinics", "problems": ["The phone rings while the doctor is treating", "Patients forget their next sitting", "Six-month check-ups are forgotten", "Treatment plans and payments on paper", "Too many patients in one hour, empty chair the next", "New patients can't judge the clinic online"]}, "stores": {"label": "department store / supermarket", "menu": "Department stores", "problems": ["Items run out before anyone notices", "Credit (khata) balances in a notebook", "Home-delivery orders come as phone calls", "Offers reach nobody", "No clear picture of daily sales", "Staff mistakes at billing"]}, "promotion": {"label": "business", "menu": "Digital promotion", "problems": ["I want more customers from Instagram and Facebook", "I want to run Google or Meta ads", "My Google listing gets few calls"]}, "other": {"label": "business", "menu": "Other business", "problems": ["Too much paperwork and manual updates", "Missed enquiries and calls", "No clear view of sales and payments", "Customers don't come back", "I need a website or WhatsApp assistant"]}}</script>
+<script src="assets/vendor/anime.umd.min.js?v=ce1cc7c2" defer></script>
+<script src="assets/site.js?v=ce1cc7c2" defer></script>
 </body>
 </html>

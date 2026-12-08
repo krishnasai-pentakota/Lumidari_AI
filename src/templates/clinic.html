@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, arch, phone_chat, reviews, cta with context %}
+{% block main %}
+{% include "_clinic_section.html" %}
+{{ reviews(review_list) }}
+<section class="band" id="assistant">
+  <div class="wrap repgrid">
+    <div>
+      <p class="kick"><i></i>The WhatsApp assistant</p>
+      <h2 class="split">Book a visit in under a minute</h2>
+      <p class="lead" style="margin-top:16px" data-r>This is the real assistant, shown with a sample patient. It uses the same booking rules as the website, so a seat is never given twice.</p>
+      <ol class="steps3" data-r>
+        <li><div><b>Branch, day and time</b><span>Only open days and free hours are offered.</span></div></li>
+        <li><div><b>Who and why</b><span>Name and reason in a few taps or words.</span></div></li>
+        <li><div><b>A booking code</b><span>The visit appears on the doctor's dashboard straight away.</span></div></li>
+      </ol>
+    </div>
+    <div class="repphone">{{ phone_chat(clinic_chat, 'clinic-chat') }}</div>
+  </div>
+</section>
+<section class="band dark" id="connect">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kick"><i></i>The architecture, in plain words</p><h2 class="split">How the clinic system is built</h2></div>
+      <p class="lead" data-r>Patients find the clinic, book on the website or WhatsApp, and one booking book feeds the doctor's dashboard and the waiting-room TV. Tap any box.</p>
+    </div>
+    {{ arch(clinic_arch, 'clinic-arch') }}
+  </div>
+</section>
+{{ cta('clinic', 'Run a clinic? Let patients book themselves.', 'We can bring the same website, booking, WhatsApp assistant and dashboard to your clinic.', problems=['Phone rings all day for appointments','Too many patients at one time','Patients forget follow-up visits','No proper website or Google listing']) }}
+{% endblock %}

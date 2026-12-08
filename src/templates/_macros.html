@@ -1,0 +1,84 @@
+{% macro icon(id, cls='ico') %}<svg class="{{ cls }}" aria-hidden="true"><use href="#{{ id }}"/></svg>{% endmacro %}
+
+{% macro phone_chat(chat, cid, auto=false, color='') %}
+<div class="dphone chatphone" data-chat-id="{{ cid }}">
+  <div class="scr">
+    <div class="wah"{% if color %} style="background:{{ color }}"{% endif %}><span class="av"{% if color %} style="color:{{ color }}"{% endif %}>{{ chat.av }}</span><div><b>{{ chat.name }}</b><small>{{ chat.sub }}</small></div><button class="rst" type="button" data-restart aria-label="Start the chat again">{{ icon('i-replay') }}</button></div>
+    <div class="chat" aria-live="polite" data-chat{% if auto %} data-auto{% endif %}></div>
+    <div class="bar"><div class="in">Tap a reply above</div></div>
+  </div>
+  <script type="application/json" data-chat-script>{{ chat|tojson }}</script>
+</div>
+{% endmacro %}
+
+{% macro arch(lanes, aid, title='How it all connects') %}
+<div class="arch" id="{{ aid }}" data-arch>
+  <svg class="archsvg" aria-hidden="true"></svg>
+  {% for lane_title, nodes in lanes %}
+  <div class="lane" data-lane="{{ loop.index0 }}">
+    <p class="lanet"><span>{{ loop.index }}</span>{{ lane_title }}</p>
+    <div class="lnodes">
+    {% for label, ic, detail in nodes %}
+    <button class="node" type="button" data-detail="{{ detail }}">{{ icon(ic) }}<span>{{ label }}</span></button>
+    {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+  <div class="archdetail" aria-live="polite"><b>Tap any box</b><span>to see what it does for you.</span></div>
+</div>
+{% endmacro %}
+
+{% macro problems(b) %}
+<div class="probs2">
+  {% for q, fix, ic in b.problems %}
+  <article class="pcard" data-r style="--d:{{ loop.index0*0.05 }}s">
+    <div class="pfront">{{ icon(ic) }}<p class="tag">Problem</p><h3>{{ q }}</h3></div>
+    <div class="pfix"><p class="tag">What we build</p><p>{{ fix }}</p>
+      <a class="mine" href="{{ wa_url(b.label, q) }}" target="_blank" rel="noopener">{{ icon('i-wa') }}This is my problem</a></div>
+  </article>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% macro ba(before, after, main_problem='') %}
+<div class="ba blue" data-r>
+  <div class="was"><h3>Before</h3><ul>{% for t, d in before %}<li><span class="x">✕</span><div><b>{{ t }}</b><span>{{ d }}</span></div></li>{% endfor %}</ul></div>
+  <div class="arrow" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 24h30M28 13l11 11-11 11"/></svg></div>
+  <div class="now2"><h3>With Lumidari</h3><ul>{% for t, d in after %}<li><span class="ok">✓</span><div><b>{{ t }}</b><span>{{ d }}</span></div></li>{% endfor %}</ul>
+  {% if main_problem %}<p class="mainprob">{{ main_problem|safe }}</p>{% endif %}</div>
+</div>
+{% endmacro %}
+
+{% macro reviews(list) %}
+{% if list %}<div class="reviews">{% for r in list %}<figure class="review" data-r><blockquote>“{{ r.text }}”</blockquote><figcaption><b>{{ r.name }}</b>{{ r.role }}</figcaption></figure>{% endfor %}</div>{% endif %}
+{% endmacro %}
+
+{% macro steps() %}
+<ol class="steps4">
+  <li data-r><span class="n">1</span><h3>Free business audit</h3><p>We visit or call, and look at how your business really runs: enquiries, records, payments and your Google listing.</p></li>
+  <li data-r style="--d:.08s"><span class="n">2</span><h3>Plan and fixed quote</h3><p>A written plan of what we build, the timeline and the cost, agreed before we start.</p></li>
+  <li data-r style="--d:.16s"><span class="n">3</span><h3>Build and launch</h3><p>You see progress at every step and approve everything before it goes live. We train your staff.</p></li>
+  <li data-r style="--d:.24s"><span class="n">4</span><h3>Support and growth</h3><p>Fixes, updates and new ideas as your business grows. Everything we build is yours to keep.</p></li>
+</ol>
+{% endmacro %}
+
+{% macro cta(b_label, title='Get a free business audit', text='Tell us the problem that costs you the most time. We will show you what can be fixed first, free.', problems=[]) %}
+<section class="band ctaband">
+  <div class="wrap ctagrid">
+    <div>
+      <p class="kick"><i></i>Free business audit</p>
+      <h2>{{ title }}</h2>
+      <p class="lead" style="margin-top:14px">{{ text }}</p>
+    </div>
+    <div class="ctacard" data-r>
+      {% if problems %}<p class="ctaq">Tap your biggest problem. WhatsApp opens with the message ready.</p>
+      <div class="chips static">{% for p in problems %}<a class="chip" href="{{ wa_url(b_label, p) }}" target="_blank" rel="noopener">{{ p }}</a>{% endfor %}</div>{% endif %}
+      <div class="cbtns">
+        <a class="btn wa" href="{{ wa_url(b_label) }}" target="_blank" rel="noopener">{{ icon('i-wa') }}WhatsApp us</a>
+        <a class="btn outline" href="audit.html">{{ icon('i-search') }}Free audit form</a>
+        <a class="btn outline" href="tel:+{{ wa_number }}">{{ icon('i-phone') }}Call</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endmacro %}

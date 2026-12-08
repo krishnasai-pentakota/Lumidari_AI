@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, phone_chat, arch, reviews, steps, cta with context %}
+{% block main %}
+<section class="hero" id="home">
+  <div class="wrap herogrid">
+    <div>
+      <a class="pill" href="timbertrack.html" style="text-decoration:none" data-r><span class="live"></span>Live now: a timber trader runs trucks and sawmills on one app</a>
+      <h1 class="split">We turn your daily problems into <em>simple tools</em> that work for you.</h1>
+    </div>
+    <div class="herocopy">
+      <p class="lead" data-r>Lumidari studies how your business really runs, then builds the apps, websites and WhatsApp assistants that bridge the gaps. We save your time, reduce your workload and automate the work you repeat every day.</p>
+      <div class="ctas" data-r>
+        <a class="btn primary" href="audit.html">{{ icon('i-search') }}Book a free business audit</a>
+        <a class="btn outline" href="#builds">See our builds</a>
+      </div>
+    </div>
+  </div>
+  {% include "_scene.html" %}
+</section>
+
+<div class="marq" aria-hidden="true"><div class="mtrack">{% for _ in range(2) %}<span>We bridge the gaps</span><span>We save your time</span><span>We reduce your workload</span><span>We automate the repeats</span><span>Hotels and room stays</span><span>Restaurants</span><span>Optical stores</span><span>Dental clinics</span><span>Department stores</span>{% endfor %}</div></div>
+
+<section class="band" id="builds">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kick"><i></i>Our two most recent builds</p><h2 class="split">Real problems, solved and running today</h2></div>
+      <p class="lead" data-r>Not mock-ups. Two local businesses use these every day. Open each one to see the problem, the system and how it works, step by step.</p>
+    </div>
+    <div class="builds">
+      {% for key in ['timbertrack','clinic'] %}{% set bd = builds[key] %}
+      <a class="buildcard {{ key }}" href="{{ bd.page }}" data-r data-tilt style="--d:{{ loop.index0*0.1 }}s">
+        <div class="bmedia"><img src="{{ bd.poster }}" alt="" loading="lazy"><span class="bnum">0{{ loop.index }}</span><span class="bplay">{{ icon('i-play') }}Watch the story</span></div>
+        <div class="bbody">
+          <p class="tag">{{ bd.kind }}</p>
+          <h3>{{ bd.name }}</h3>
+          <p class="bclient">{{ bd.client }}</p>
+          <p>{{ bd.line }}</p>
+          <div class="bfacts">{% for v, l in bd.facts %}<div><b>{{ v }}</b><span>{{ l }}</span></div>{% endfor %}</div>
+          <span class="more">See how it works {{ icon('i-arrow') }}</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    {{ reviews(review_list) }}
+  </div>
+</section>
+
+<section class="band tint" id="who">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kick"><i></i>Who we help</p><h2 class="split">Pick your business and see how it helps you</h2></div>
+      <p class="lead" data-r>Each page shows the everyday problems, what we build, how it connects, and a WhatsApp chat you can try.</p>
+    </div>
+    <div class="bizgrid">
+      {% for b in businesses %}
+      <a class="bizcard" href="{{ b.slug }}.html" data-r style="--d:{{ loop.index0*0.05 }}s">
+        <span class="bic">{{ icon(b.icon) }}</span>
+        <h3>{{ b.title }}</h3>
+        <p>{{ b.card }}</p>
+        <span class="more">Open {{ icon('i-arrow') }}</span>
+      </a>
+      {% endfor %}
+      <a class="bizcard soon" href="promotion.html" data-r style="--d:.25s">
+        <span class="bic">{{ icon('i-mega') }}</span>
+        <h3>Digital promotion and ads <em>Coming soon</em></h3>
+        <p>{{ promotion.card }}</p>
+        <span class="more">Register interest {{ icon('i-arrow') }}</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="connect">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kick"><i></i>The architecture, in plain words</p><h2 class="split">One system behind every business we build for</h2></div>
+      <p class="lead" data-r>The same simple pattern works for a resort, a restaurant or a clinic. Tap any box to see what it does.</p>
+    </div>
+    {{ arch(general_arch, 'home-arch') }}
+  </div>
+</section>
+
+<section class="band" id="replies">
+  <div class="wrap repgrid">
+    <div>
+      <p class="kick"><i></i>Automated replies</p>
+      <h2 class="split">Your business answers WhatsApp, even at midnight</h2>
+      <p class="lead" style="margin-top:16px" data-r>This is the real assistant we built for Sri Ratna's Homoeo Clinic, shown with a sample patient. Tap the green replies to book a visit in under a minute.</p>
+      <ol class="steps3" data-r>
+        <li><div><b>The customer says hi</b><span>Any time, from a Google listing, a banner QR or a saved number.</span></div></li>
+        <li><div><b>The assistant answers with buttons</b><span>No typing needed. It follows your rules: timings, prices, free slots.</span></div></li>
+        <li><div><b>The booking lands in your system</b><span>You see it on your dashboard. Hard questions go to a real person.</span></div></li>
+      </ol>
+      <a class="btn outline" href="whatsapp-replies.html" data-r>How automated replies work {{ icon('i-arrow') }}</a>
+    </div>
+    <div class="repphone">{{ phone_chat(clinic_chat, 'home-clinic-chat') }}</div>
+  </div>
+</section>
+
+<section class="band tint" id="gains">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kick"><i></i>What we do for you</p><h2 class="split">We take the hard parts off your plate</h2></div>
+      <p class="lead" data-r>Tell us the part of your business that is hardest today. We study how your team really works, then build simple tools that close that gap.</p>
+    </div>
+    <div class="gains">
+      <div class="gain" data-r>{{ icon('i-bridge') }}<h3>We bridge the gaps</h3><p>Paper registers, scattered Excel files and calls to chase updates become one clear screen that everyone trusts.</p></div>
+      <div class="gain" data-r style="--d:.06s">{{ icon('i-clock') }}<h3>We save your time</h3><p>Bookings, bills, reports and reminders that took hours each day now take minutes.</p></div>
+      <div class="gain" data-r style="--d:.12s">{{ icon('i-load') }}<h3>We reduce your workload</h3><p>Your staff enter things once. Totals, balances, pay and summaries are worked out for them.</p></div>
+      <div class="gain" data-r style="--d:.18s">{{ icon('i-auto') }}<h3>We automate the repeats</h3><p>WhatsApp replies, reminders, PDFs and weekly sheets go out on their own, the same way every time.</p></div>
+    </div>
+    <div class="team" data-r>
+      <div><b data-count="10">10</b><span>people in our core team</span></div>
+      <div><b>+<span data-count="10" style="display:inline;margin:0;color:inherit;font-size:inherit">10</span></b><span>freelancers on call</span></div>
+      <p><strong>Lumidari is an agency run by a group of 10 people, with 10 freelancers</strong> who join when a project needs more hands. Small enough to know your business, big enough to deliver.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band dark quotes">
+  <div class="wrap qgrid">
+    <figure class="q" data-r><blockquote>“There is only one valid definition of business purpose: to create a customer.”</blockquote><figcaption>Peter Drucker</figcaption></figure>
+    <figure class="q" data-r style="--d:.1s"><blockquote>“The first rule of any technology used in a business is that automation applied to an efficient operation will magnify the efficiency.”</blockquote><figcaption>Bill Gates</figcaption></figure>
+    <p class="qnote" data-r>That is why we start by understanding how your business works today, and only then automate it.</p>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <div class="head"><div><p class="kick"><i></i>How we work</p><h2 class="split">From first call to going live</h2></div><p class="lead" data-r>Plain language, a fixed quote and no surprises. We meet you at your shop, in Telugu or English.</p></div>
+    {{ steps() }}
+  </div>
+</section>
+
+{{ cta('business', problems=['Too much paperwork and manual updates','Missed enquiries and calls','No clear view of sales and payments','Customers don\'t come back']) }}
+{% endblock %}

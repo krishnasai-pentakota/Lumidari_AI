@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, arch, reviews, cta with context %}
+{% block main %}
+{% include "_tt_section.html" %}
+{{ reviews(review_list) }}
+<section class="band dark" id="connect">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kick"><i></i>The architecture, in plain words</p><h2 class="split">How TimberTrack is built</h2></div>
+      <p class="lead" data-r>Staff enter things once at the yard or the mill. The database checks who is allowed to see what, and the owner sees the whole business. Tap any box.</p>
+    </div>
+    {{ arch(tt_arch, 'tt-arch') }}
+  </div>
+</section>
+{{ cta('trading / factory business', 'Running on files, calls and notebooks too?', 'If your business has trucks, stock, mills, workers or parties to track, we can build the same kind of system for you.', problems=['Records spread over files, Excel and WhatsApp','Calls all day to know the status','Payments and balances hard to track','Workers, attendance and wages on paper']) }}
+{% endblock %}

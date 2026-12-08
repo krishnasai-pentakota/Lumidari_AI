@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon with context %}
+{% block main %}
+<section class="band soonband">
+  <div class="wrap soongrid">
+    <div>
+      <p class="kick"><i></i>Digital promotion and ads</p>
+      <h1 class="split">Coming soon</h1>
+      <p class="lead" style="margin-top:16px" data-r>We are adding a promotion service: posts, reels, Google and Meta ads, and WhatsApp offers that bring real customers to the systems we build. It will be measured in enquiries and bookings, not likes.</p>
+      <div class="ctas" data-r>
+        <a class="btn wa" href="{{ wa_url('business', 'I want to promote my business online (please tell me when promotion is available)') }}" target="_blank" rel="noopener">{{ icon('i-wa') }}Tell me when it's ready</a>
+        <a class="btn outline" href="audit.html">Free business audit</a>
+      </div>
+    </div>
+    <div class="soonart" aria-hidden="true">
+      <div class="orbit">
+        <span class="o1">{{ icon('i-social') }}</span><span class="o2">{{ icon('i-local') }}</span><span class="o3">{{ icon('i-wa') }}</span><span class="o4">{{ icon('i-chart') }}</span>
+        <div class="core">{{ icon('i-mega') }}</div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

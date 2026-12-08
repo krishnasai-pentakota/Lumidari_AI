@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ title }}</title>
+<meta name="description" content="{{ desc }}">
+<meta name="theme-color" content="#E8F3FF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ desc }}">
+<meta property="og:image" content="{{ site_url }}media/og-image.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='12' r='5.5' fill='%231E6FD9'/%3E%3Cpath d='M24 20C20 28 13 35 6 44M24 20C28 28 35 35 42 44' fill='none' stroke='%231E6FD9' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css?v={{ ver }}">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-biz="{{ biz or 'other' }}" class="pg-{{ page_id }}">
+{% include "_sprite.html" %}
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><i></i></div>
+<header class="top" id="top">
+  <div class="toprow">
+    <a class="brand" href="index.html"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#mark"/></svg>Lumidari</a>
+    <nav class="mainnav" aria-label="Main">
+      <div class="dd">
+        <button class="ddbtn{% if page_id in ('timbertrack','clinic') %} cur{% endif %}" type="button" aria-expanded="false" aria-controls="dd-builds">Our builds<svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></button>
+        <div class="ddpanel" id="dd-builds">
+          <a href="timbertrack.html" class="ddcard tt"><img src="media/tt-owner.webp" alt="" loading="lazy"><span><b>TimberTrack</b><small>Loads App and Mills App for a timber trader</small></span></a>
+          <a href="clinic.html" class="ddcard"><img src="media/clinic-phone.webp" alt="" loading="lazy"><span><b>Sri Ratna's Homoeo Clinic</b><small>Website, booking, WhatsApp and dashboard</small></span></a>
+        </div>
+      </div>
+      <a href="whatsapp-replies.html"{% if page_id=='replies' %} aria-current="page"{% endif %}>How auto replies work</a>
+      <a href="index.html#how"{% if page_id=='home' %} data-home{% endif %}>How we work</a>
+    </nav>
+    <a class="btn primary sm audit-btn" href="audit.html"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>Free business audit</a>
+    <button class="menubtn" type="button" aria-expanded="false" aria-controls="mobnav" aria-label="Open menu"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+  <nav class="bizrow" aria-label="Businesses we help">
+    <span class="bizlab">For your business</span>
+    {% for b in businesses %}<a href="{{ b.slug }}.html" class="bz"{% if page_id==b.slug %} aria-current="page"{% endif %}><svg class="ico" aria-hidden="true"><use href="#{{ b.icon }}"/></svg>{{ b.menu }}</a>{% endfor %}
+    <a href="promotion.html" class="bz"{% if page_id=='promotion' %} aria-current="page"{% endif %}><svg class="ico" aria-hidden="true"><use href="#i-mega"/></svg>Digital promotion<em>Soon</em></a>
+  </nav>
+</header>
+<div class="mobnav" id="mobnav" hidden>
+  <div class="mobin">
+    <p class="moblab">Our builds</p>
+    <a href="timbertrack.html"><svg class="ico" aria-hidden="true"><use href="#i-load"/></svg>TimberTrack</a>
+    <a href="clinic.html"><svg class="ico" aria-hidden="true"><use href="#i-crm"/></svg>Sri Ratna's Homoeo Clinic</a>
+    <p class="moblab">For your business</p>
+    {% for b in businesses %}<a href="{{ b.slug }}.html"><svg class="ico" aria-hidden="true"><use href="#{{ b.icon }}"/></svg>{{ b.menu }}</a>{% endfor %}
+    <a href="promotion.html"><svg class="ico" aria-hidden="true"><use href="#i-mega"/></svg>Digital promotion <em>Soon</em></a>
+    <p class="moblab">More</p>
+    <a href="whatsapp-replies.html"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>How auto replies work</a>
+    <a href="index.html#how"><svg class="ico" aria-hidden="true"><use href="#i-auto"/></svg>How we work</a>
+    <a class="btn primary" href="audit.html">Free business audit</a>
+  </div>
+</div>
+
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+
+<footer class="foot2">
+  <div class="wrap fgrid">
+    <div class="fbrand">
+      <a class="brand" href="index.html"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#mark"/></svg>Lumidari</a>
+      <p class="fq">“Lighting the way to your door.”</p>
+      <p>An agency run by a group of 10 people and 10 freelancers. Visakhapatnam, serving businesses across India.</p>
+    </div>
+    <div><h4>Our builds</h4><a href="timbertrack.html">TimberTrack</a><a href="clinic.html">Sri Ratna's Homoeo Clinic</a></div>
+    <div><h4>For your business</h4>{% for b in businesses %}<a href="{{ b.slug }}.html">{{ b.menu }}</a>{% endfor %}<a href="promotion.html">Digital promotion</a></div>
+    <div><h4>Talk to us</h4><a href="audit.html">Free business audit</a><a href="whatsapp-replies.html">How auto replies work</a><a href="tel:+{{ wa_number }}">{{ phone }}</a><a href="mailto:{{ email }}">Email us</a></div>
+  </div>
+  <p class="wrap copy">© 2026 Lumidari, Visakhapatnam</p>
+</footer>
+
+<button class="fab" type="button" aria-haspopup="dialog" aria-controls="enq"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span>Enquire on WhatsApp</span></button>
+<dialog class="enq" id="enq" aria-labelledby="enqT">
+  <form method="dialog" class="enqin" data-wa-form>
+    <div class="enqh"><span class="av">L</span><div><b id="enqT">Lumidari</b><small>Usually replies within the hour</small></div><button class="x" value="close" aria-label="Close" formnovalidate><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="enqbody">
+      <p class="m bot">Namaste! Tell us a little and we will send you a free business audit. Your message opens in WhatsApp, ready to send.</p>
+      <label class="fld"><span>Your business</span><select name="biz" data-biz-select></select></label>
+      <fieldset class="fld"><legend>Main problem</legend><div class="chips" data-problems></div></fieldset>
+      <label class="fld"><span>Town <small>(optional)</small></span><input name="town" autocomplete="address-level2" placeholder="e.g. Anakapalle"></label>
+      <label class="fld"><span>Your name <small>(optional)</small></span><input name="name" autocomplete="name"></label>
+      <p class="preview" data-preview></p>
+    </div>
+    <div class="enqf"><button class="btn wa" type="submit" value="send"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Send on WhatsApp</button></div>
+  </form>
+</dialog>
+<dialog class="lb" id="lb"><img id="lbImg" alt=""><p id="lbCap"></p><button type="button" id="lbClose" aria-label="Close">×</button></dialog>
+<script type="application/json" id="waData">{{ wa_data|safe }}</script>
+<script src="assets/vendor/anime.umd.min.js?v={{ ver }}" defer></script>
+<script src="assets/site.js?v={{ ver }}" defer></script>
+</body>
+</html>

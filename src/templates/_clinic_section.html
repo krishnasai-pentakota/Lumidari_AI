@@ -1,0 +1,89 @@
+<section class="band dark" id="work">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kick"><i></i>Real work, live today</p><h1 class="split">Sri Ratna's Homoeo Clinic</h1></div>
+      <div style="display:grid;gap:16px;justify-items:start">
+        <p class="lead" data-r>A two-branch homoeopathy clinic in Anakapalle and Yelamanchili. Patients used to book only by phone. We designed and built everything you see here.</p>
+        <a class="btn outline sm" href="https://sriratnashomoeo.in" target="_blank" rel="noopener" data-r>Open sriratnashomoeo.in</a>
+      </div>
+    </div>
+    <div class="facts" data-r>
+      <div class="fact"><b data-count="17">17</b><span>days from first commit to a live WhatsApp assistant</span></div>
+      <div class="fact"><b data-count="2">2</b><span>branches in one booking system</span></div>
+      <div class="fact"><b data-count="6">6</b><span>seats per hour, enforced by the database</span></div>
+      <div class="fact"><b data-count="500">500</b><span>automated checks in the code</span></div>
+    </div>
+    <div data-r>
+      <div class="player">
+        <video id="story" src="media/build-story.mp4" poster="media/build-story-poster.webp" playsinline muted preload="none"></video>
+        <button class="playbtn" id="storyBtn" type="button" aria-label="Play the 55-second build story"><span><svg aria-hidden="true"><use href="#i-play"/></svg>Watch how we built it · 55 s</span></button>
+      </div>
+      <p class="vcap">From brochure to booking, dashboard, banner and WhatsApp, with the real dates from our project history.</p>
+    </div>
+
+    <div class="tour">
+      <div class="tabs" role="tablist" aria-label="Parts of the clinic system">
+        <button role="tab" id="t-web" aria-controls="p-web" aria-selected="true" type="button"><svg class="ico" aria-hidden="true"><use href="#i-web"/></svg>Website</button>
+        <button role="tab" id="t-book" aria-controls="p-book" aria-selected="false" tabindex="-1" type="button"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg>Online booking</button>
+        <button role="tab" id="t-dash" aria-controls="p-dash" aria-selected="false" tabindex="-1" type="button"><svg class="ico" aria-hidden="true"><use href="#i-crm"/></svg>Doctor's dashboard</button>
+        <button role="tab" id="t-tv" aria-controls="p-tv" aria-selected="false" tabindex="-1" type="button"><svg class="ico" aria-hidden="true"><use href="#i-tv"/></svg>Waiting-room TV</button>
+        <button role="tab" id="t-print" aria-controls="p-print" aria-selected="false" tabindex="-1" type="button"><svg class="ico" aria-hidden="true"><use href="#i-print"/></svg>Print banner</button>
+      </div>
+      <div>
+        <div class="panel" role="tabpanel" id="p-web" aria-labelledby="t-web">
+          <div class="shots">
+            <div class="laptop"><div class="scr"><button class="zoom" type="button" data-zoom="media/clinic-home.webp" data-cap="The clinic's home page on a laptop"><img src="media/clinic-home.webp" alt="Sri Ratna's Homoeo Clinic home page with the clinic name, tagline and buttons to book, find the clinics or call" loading="lazy"></button></div></div>
+            <div class="phone over"><div class="scr"><img src="media/clinic-phone.webp" alt="The same home page on a phone, with Call, Book and Directions at the bottom" loading="lazy"></div></div>
+          </div>
+          <div>
+            <h3>A website patients can use at any hour</h3>
+            <ul><li>Both branches with hours and a live "open now" status</li><li>50 health concerns, searchable in English and Telugu</li><li>Call, Book and Directions always one tap away on phones</li><li>Wording kept within homoeopathy advertising rules</li></ul>
+            <div class="thumbs"><button type="button" data-zoom="media/concerns.webp" data-cap="Health concerns, grouped and labelled in Telugu"><img src="media/concerns.webp" alt="Concerns section with Telugu labels" loading="lazy"></button><button type="button" data-zoom="media/branches.webp" data-cap="Both branches with live open-now status"><img src="media/branches.webp" alt="Two branch cards with hours" loading="lazy"></button></div>
+          </div>
+        </div>
+        <div class="panel" role="tabpanel" id="p-book" aria-labelledby="t-book" hidden>
+          <div class="shots" style="gap:18px;grid-template-columns:auto auto;display:grid">
+            <div class="phone" style="width:230px"><div class="scr"><video data-auto src="media/booking.mp4" poster="media/booking-form.webp" muted loop playsinline preload="none" aria-label="Screen recording of a booking on a phone"></video></div></div>
+            <div class="phone" style="width:170px;align-self:end"><div class="scr"><img src="media/booking-done.webp" alt="Booking confirmed with code SR-7K3Q" loading="lazy"></div></div>
+          </div>
+          <div>
+            <h3>Branch, day, hour. A booking code in seconds.</h3>
+            <ul><li>Six seats per hour, checked by the database, not by hope</li><li>Full slots grey out while the patient is choosing</li><li>No double bookings: 12 people trying for the last 6 seats at once, exactly 6 get them</li><li>Google Maps links open the form with the right branch</li></ul>
+          </div>
+        </div>
+        <div class="panel" role="tabpanel" id="p-dash" aria-labelledby="t-dash" hidden>
+          <div class="shots">
+            <div class="laptop"><div class="scr"><video data-auto src="media/dashboard.mp4" poster="media/dashboard.webp" muted loop playsinline preload="none" aria-label="Screen recording of the doctor's dashboard"></video></div></div>
+            <div class="phone over"><div class="scr"><img src="media/dashboard-phone.webp" alt="The dashboard on a phone" loading="lazy"></div></div>
+          </div>
+          <div>
+            <h3>The day's list, before the first patient walks in</h3>
+            <ul><li>Bookings by time slot and branch, with Arrived, Done and No-show</li><li>"New patient" or "2nd visit", with the date of the last visit</li><li>Find any patient's visits by phone number</li><li>Close a branch for a holiday and both the website and WhatsApp stop offering those times</li><li>Google sign-in, invited clinic staff only</li></ul>
+            <div class="thumbs"><button type="button" data-zoom="media/dashboard-find.webp" data-cap="Find patient: every visit for one phone number"><img src="media/dashboard-find.webp" alt="Find patient view" loading="lazy"></button><button type="button" data-zoom="media/dashboard.webp" data-cap="Today's list on a laptop"><img src="media/dashboard.webp" alt="Dashboard today view" loading="lazy"></button></div>
+          </div>
+        </div>
+        <div class="panel" role="tabpanel" id="p-tv" aria-labelledby="t-tv" hidden>
+          <div class="shots"><button class="zoom" type="button" data-zoom="media/tv.webp" data-cap="Waiting-room screen"><img class="tv" src="media/tv.webp" alt="Waiting-room screen showing who is being seen now and who is next, with short names and booking codes" loading="lazy"></button></div>
+          <div>
+            <h3>Who's now, who's next</h3>
+            <ul><li>Runs on any TV with a browser and stays awake</li><li>Short names and booking codes only: no phone numbers, reasons or notes</li><li>Updates by itself as the doctor marks patients</li></ul>
+          </div>
+        </div>
+        <div class="panel" role="tabpanel" id="p-print" aria-labelledby="t-print" hidden>
+          <div class="shots"><button class="zoom" type="button" data-zoom="media/banner.webp" data-cap="Outdoor banner for the clinic, with booking and review QR codes"><img class="banner" src="media/banner.webp" alt="Clinic banner with QR codes to book a visit and to review on Google, with Telugu lines" loading="lazy"></button></div>
+          <div>
+            <h3>A banner that sends people online</h3>
+            <ul><li>One QR to book, one to leave a Google review</li><li>English and Telugu on the same board</li><li>Print-ready files, plus QR codes for each branch and for directions</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="note">Every screen here is the real clinic system, recorded with sample patients. Real patient data never leaves the clinic.</p>
+    <div class="safe">
+      <div data-r><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>Only signed-in clinic staff can see patients' details</div>
+      <div data-r style="--d:.06s"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>Website and WhatsApp share one set of booking rules</div>
+      <div data-r style="--d:.12s"><svg class="ico" aria-hidden="true"><use href="#i-eyeoff"/></svg>WhatsApp message text is never stored in logs</div>
+      <div data-r style="--d:.18s"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>The assistant never answers medical questions; it points to the clinic's phone</div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, steps with context %}
+{% block main %}
+<section class="band auditband">
+  <div class="wrap auditgrid">
+    <div>
+      <p class="kick"><i></i>Free business audit</p>
+      <h1 class="split">Let's find what is slowing your business down</h1>
+      <p class="lead" style="margin-top:16px" data-r>Answer three quick questions. Your answers open in WhatsApp as a ready message to Krishna at Lumidari, and we call you back. No charge, no pressure.</p>
+      <div class="checks" data-r>
+        <h3>What we look at</h3>
+        <ul>
+          <li>{{ icon('i-local') }}<span><b>How customers find you</b>Google listing, website, Instagram and reviews</span></li>
+          <li>{{ icon('i-chat') }}<span><b>How enquiries are answered</b>Phone, WhatsApp, walk-ins and how many get missed</span></li>
+          <li>{{ icon('i-files') }}<span><b>How work is recorded</b>Paper, Excel, notebooks and where things get lost</span></li>
+          <li>{{ icon('i-rupee') }}<span><b>How money is tracked</b>Bills, advances, credit and balances</span></li>
+          <li>{{ icon('i-auto') }}<span><b>What repeats every day</b>The work we can automate first</span></li>
+        </ul>
+      </div>
+    </div>
+    <form class="auditform" data-wa-form data-r>
+      <div class="astep"><span class="n">1</span><label class="fld"><span>What business do you run?</span><select name="biz" data-biz-select></select></label></div>
+      <div class="astep"><span class="n">2</span><fieldset class="fld"><legend>What is your main problem?</legend><div class="chips" data-problems></div></fieldset></div>
+      <div class="astep"><span class="n">3</span><div class="two"><label class="fld"><span>Town</span><input name="town" autocomplete="address-level2" placeholder="e.g. Yelamanchili"></label><label class="fld"><span>Your name</span><input name="name" autocomplete="name"></label></div></div>
+      <div class="pvwrap"><p class="pvlab">Your WhatsApp message</p><p class="preview m me" data-preview></p></div>
+      <button class="btn wa big" type="submit">{{ icon('i-wa') }}Send on WhatsApp</button>
+      <p class="fine">Opens WhatsApp to {{ phone }}. Nothing is sent until you press send there.</p>
+    </form>
+  </div>
+</section>
+<section class="band tint" id="how">
+  <div class="wrap">
+    <div class="head"><div><p class="kick"><i></i>After you send it</p><h2 class="split">What happens next</h2></div><p class="lead" data-r>Plain language, a fixed quote and no surprises.</p></div>
+    {{ steps() }}
+  </div>
+</section>
+{% endblock %}
