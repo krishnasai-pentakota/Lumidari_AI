@@ -280,7 +280,7 @@
     f.addEventListener('submit', e => {
       if (e.submitter && e.submitter.value === 'close') return;
       e.preventDefault();
-      window.open(`https://wa.me/${WA}?text=${encodeURIComponent(message(f))}`, '_blank', 'noopener');
+      const a = document.createElement('a'); a.href = `https://wa.me/${WA}?text=${encodeURIComponent(message(f))}`; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
       const dlg = f.closest('dialog'); if (dlg) dlg.close();
     });
     fill();
