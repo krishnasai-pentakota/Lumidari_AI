@@ -10,15 +10,15 @@ To view locally, open `index.html` in a browser. Everything it needs is in this 
 
 ## What's on the page
 
-- What we do for you: bridge the gaps, save time, reduce workload, automate repeat work; a team of 10 people and 10 freelancers
-- Problems we solve: six common pain points, each flipping to what we build
-- Case study: Sri Ratna's Homoeo Clinic (website, online booking, doctor's dashboard, waiting-room TV, print banner) with a 55-second build video
-- Try it: the clinic's WhatsApp booking assistant, with its real replies and a sample patient
-- TimberTrack for Aditya Traders (version 3.19): one app with a Loads App (trucks, multi-sawmill loads, CFT tally, weigh slips and driver photos, dispatch PDF, GST billing, party ledger) and a Mills App (each mill's day book, weekly pay, profit or loss), with role-based logins
-- Concept: eye-test results to WhatsApp for optical shops
-- Studio work, services, how we work, contact
+1. TimberTrack for Aditya Traders (first, our biggest build): before and after (messy files, no storage, no link between steps, manual updates → everything in one place), the Loads App and Mills App with a short video each, a try-it demo where the yard staff finish a load and the owner gets the dispatch details on WhatsApp, what it solved, and screens
+2. Case study: Sri Ratna's Homoeo Clinic (website, online booking, doctor's dashboard, waiting-room TV, print banner) with a 55-second build video
+3. Try it: the clinic's WhatsApp booking assistant, with its real replies and a sample patient
+4. What we do for you: bridge the gaps, save time, reduce workload, automate repeat work; a team of 10 people and 10 freelancers
+5. Problems we have turned into tools: six common pain points, each flipping to what we build
+6. Concept: eye-test results to WhatsApp for optical shops
+7. Studio work, services, how we work, contact
 
-All screens are recorded with sample patients, buyers and figures. No real customer data is in this repository.
+All screens and videos are recorded with sample patients, buyers, workers and figures. No real customer data is in this repository.
 
 ## Contact
 
