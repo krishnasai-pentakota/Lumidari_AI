@@ -1,0 +1,68 @@
+<div class="lmi" id="lmIntro" role="dialog" aria-modal="true" aria-labelledby="lmiT">
+  <div class="lmi-sky" aria-hidden="true">{% for i in range(36) %}<i style="--x:{{ (i*37)%100 }}%;--y:{{ (i*53)%100 }}%;--s:{{ 1 + (i%3) }}px;--t:{{ 2 + (i%5)*0.7 }}s;--dl:{{ (i%7)*0.4 }}s"></i>{% endfor %}</div>
+  <div class="lmi-stage">
+    <div class="lmi-card">
+      <div class="lmi-in">
+        <div class="lmi-cols">
+          <div>
+            <p class="lmi-h">What we build</p>
+            <ul class="lmi-build">
+              <li>Custom software and apps</li>
+              <li>Websites and online booking</li>
+              <li>WhatsApp auto replies</li>
+              <li>Dashboards, billing, GST</li>
+              <li>Automation for repeat work</li>
+              <li>Posters and brand visuals</li>
+            </ul>
+          </div>
+          <div>
+            <p class="lmi-h">Who we build for</p>
+            <ul class="lmi-who">
+              <li><a href="clinic.html"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Hospitals, clinics</a></li>
+              <li><a href="restaurants.html"><svg class="ico" aria-hidden="true"><use href="#i-food"/></svg>Restaurants</a></li>
+              <li><a href="hotels.html"><svg class="ico" aria-hidden="true"><use href="#i-bed"/></svg>Resorts, room stays</a></li>
+              <li><a href="optical.html"><svg class="ico" aria-hidden="true"><use href="#i-glasses"/></svg>Optical stores</a></li>
+              <li><a href="dental.html"><svg class="ico" aria-hidden="true"><use href="#i-tooth"/></svg>Dental clinics</a></li>
+              <li><a href="stores.html"><svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg>Dept. stores</a></li>
+              <li><a href="timbertrack.html"><svg class="ico" aria-hidden="true"><use href="#i-load"/></svg>Traders</a></li>
+              <li><a href="audit.html"><svg class="ico" aria-hidden="true"><use href="#i-rupee"/></svg>CAs, GST filing</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="lmi-ct"><span><b>Krishna Sai Pentakota</b>, Founder</span><i>·</i><a href="https://wa.me/916305051175">WhatsApp +91 63050 51175</a></p>
+        <div class="lmi-acts">
+          <button class="btn primary sm" type="button" data-lmi-close>Explore the website<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <a class="btn lmi-dl sm" href="media/lumidari-brochure.pdf" download="Lumidari-brochure.pdf"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download brochure</a>
+        </div>
+      </div>
+      <button class="lmi-cover" type="button" aria-label="Open the Lumidari card">
+        <span class="lmi-face">
+          <svg class="lmi-word" viewBox="0 0 300 110" aria-hidden="true">
+            <defs>
+              <radialGradient id="lmHalo"><stop offset="0" stop-color="#FFC861" stop-opacity=".6"/><stop offset=".35" stop-color="#F5A524" stop-opacity=".2"/><stop offset="1" stop-color="#F5A524" stop-opacity="0"/></radialGradient>
+              <radialGradient id="lmFl" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#FFFBEA"/><stop offset=".45" stop-color="#FFD27A"/><stop offset="1" stop-color="#F08A1C"/></radialGradient>
+              <linearGradient id="lmWax" x1="0" x2="1"><stop offset="0" stop-color="#E9DCC6"/><stop offset=".5" stop-color="#FFF6E6"/><stop offset="1" stop-color="#D8C7AB"/></linearGradient>
+              <linearGradient id="lmPath" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD27A" stop-opacity=".5"/><stop offset="1" stop-color="#FFD27A" stop-opacity="0"/></linearGradient>
+            </defs>
+            <g transform="translate(-2.6 0)">
+            <path class="lmi-path" d="M150 78 C147 88 132 100 112 110 L188 110 C168 100 153 88 150 78Z" fill="url(#lmPath)"/>
+            <circle class="lmi-halo" cx="150" cy="44" r="34" fill="url(#lmHalo)"/>
+            <text x="143.5" y="76" text-anchor="end" class="lmi-txt">lum</text><text x="156.5" y="76" class="lmi-txt">dari</text>
+            <g class="lmi-candle">
+              <rect x="146.2" y="58" width="7.6" height="18" rx="1.1" fill="url(#lmWax)"/>
+              <line x1="150" y1="54" x2="150" y2="58" stroke="#2B1D0B" stroke-width=".9"/>
+              <path class="lmi-flame" d="M150 33 C154.5 39.5 155 45 150 54.5 C145 45 145.5 39.5 150 33Z" fill="url(#lmFl)"/>
+              <path d="M150 41 C151.8 44 151.8 47 150 52 C148.2 47 148.2 44 150 41Z" fill="#fff" opacity=".85"/>
+            </g>
+            </g>
+          </svg>
+          <span class="lmi-tag" id="lmiT">Lighting the way to your door.</span>
+          <span class="lmi-mean"><b>lumi</b> light · <b>dari</b> path</span>
+        </span>
+        <span class="lmi-back" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#mark"/></svg><b>Lumidari</b><small>Visakhapatnam · serving businesses across India</small></span>
+      </button>
+    </div>
+    <p class="lmi-hint" aria-hidden="true"><span></span>Tap the card to open</p>
+  </div>
+  <button class="lmi-skip" type="button" data-lmi-close>Skip to website<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+</div>

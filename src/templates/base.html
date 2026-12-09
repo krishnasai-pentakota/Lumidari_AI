@@ -15,10 +15,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="assets/site.css?v={{ ver }}">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');{% if page_id=='home' %}try{if(sessionStorage.getItem('lmi')||/[?&]nointro/.test(location.search))document.documentElement.classList.add('lmi-seen')}catch(e){}{% endif %}</script>
 </head>
 <body data-biz="{{ biz or 'other' }}" class="pg-{{ page_id }}">
 {% include "_sprite.html" %}
+{% if page_id=='home' %}{% include "_intro.html" %}{% endif %}
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><i></i></div>
 <header class="top" id="top">
@@ -34,6 +35,7 @@
       </div>
       <a href="whatsapp-replies.html"{% if page_id=='replies' %} aria-current="page"{% endif %}>How auto replies work</a>
       <a href="index.html#how"{% if page_id=='home' %} data-home{% endif %}>How we work</a>
+      <a href="media/lumidari-brochure.pdf" download="Lumidari-brochure.pdf" class="navdl"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Brochure</a>
     </nav>
     <a class="btn primary sm audit-btn" href="audit.html"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>Free business audit</a>
     <button class="menubtn" type="button" aria-expanded="false" aria-controls="mobnav" aria-label="Open menu"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
@@ -55,6 +57,7 @@
     <p class="moblab">More</p>
     <a href="whatsapp-replies.html"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>How auto replies work</a>
     <a href="index.html#how"><svg class="ico" aria-hidden="true"><use href="#i-auto"/></svg>How we work</a>
+    <a href="media/lumidari-brochure.pdf" download="Lumidari-brochure.pdf"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download brochure (PDF)</a>
     <a class="btn primary" href="audit.html">Free business audit</a>
   </div>
 </div>
@@ -72,7 +75,7 @@
     </div>
     <div><h4>Our builds</h4><a href="timbertrack.html">TimberTrack</a><a href="clinic.html">Sri Ratna's Homoeo Clinic</a></div>
     <div><h4>For your business</h4>{% for b in businesses %}<a href="{{ b.slug }}.html">{{ b.menu }}</a>{% endfor %}<a href="promotion.html">Digital promotion</a></div>
-    <div><h4>Talk to us</h4><a href="audit.html">Free business audit</a><a href="whatsapp-replies.html">How auto replies work</a><a href="tel:+{{ wa_number }}">{{ phone }}</a><a href="mailto:{{ email }}">Email us</a></div>
+    <div><h4>Talk to us</h4><a href="audit.html">Free business audit</a><a href="whatsapp-replies.html">How auto replies work</a><a href="tel:+{{ wa_number }}">{{ phone }}</a><a href="mailto:{{ email }}">Email us</a><a href="media/lumidari-brochure.pdf" download="Lumidari-brochure.pdf">Download brochure (PDF)</a></div>
   </div>
   <p class="wrap copy">© 2026 Lumidari, Visakhapatnam</p>
 </footer>

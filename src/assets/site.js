@@ -394,3 +394,42 @@
     if (ph) A.animate(ph, { opacity: [0, 1], translateY: [40, 0], rotate: [3, 0], duration: 1100, delay: 200, ease: 'outExpo' });
   }
 })();
+
+/* ---------- opening card (home page) ---------- */
+(() => {
+  const box = document.getElementById('lmIntro');
+  if (!box || document.documentElement.classList.contains('lmi-seen')) { if (box) box.hidden = true; return; }
+  const A = window.anime || null;
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const anim = (t, p) => (A && !RM) ? A.animate(t, p) : null;
+  const cover = box.querySelector('.lmi-cover');
+  const root = document.documentElement;
+  root.classList.add('lmi-on');
+  const remember = () => { try { sessionStorage.setItem('lmi', '1'); } catch (e) {} };
+  anim(box.querySelector('.lmi-card'), { opacity: [0, 1], translateY: [40, 0], scale: [.92, 1], duration: 1100, ease: 'outExpo' });
+  anim(box.querySelectorAll('.lmi-txt, .lmi-tag, .lmi-mean'), { opacity: [0, 1], translateY: [10, 0], delay: A ? A.stagger(160, { start: 350 }) : 0, duration: 800, ease: 'outCubic' });
+  anim(box.querySelector('.lmi-candle'), { opacity: [0, 1], scale: [.6, 1], duration: 900, delay: 200, ease: 'outBack(2)' });
+  let opened = false;
+  const open = () => {
+    if (opened) return; opened = true; remember();
+    box.classList.add('open');
+    cover.setAttribute('aria-expanded', 'true');
+    if (A && !RM) {
+      box.classList.add('anim');
+      const items = box.querySelectorAll('.lmi-h, .lmi-in li, .lmi-ct, .lmi-acts .btn');
+      box.querySelectorAll('.lmi-in > *').forEach(e => { e.style.opacity = 1; });
+      A.animate(items, { opacity: [0, 1], translateX: [-14, 0], delay: A.stagger(45, { start: 650 }), duration: 600, ease: 'outCubic' });
+    }
+    setTimeout(() => { const b = box.querySelector('[data-lmi-close].btn'); if (b) b.focus({ preventScroll: true }); }, 1300);
+  };
+  const close = () => {
+    remember();
+    box.classList.add('out');
+    root.classList.remove('lmi-on');
+    setTimeout(() => { box.hidden = true; }, RM ? 0 : 650);
+  };
+  cover.addEventListener('click', open);
+  box.querySelectorAll('[data-lmi-close]').forEach(b => b.addEventListener('click', close));
+  box.querySelectorAll('.lmi-in a').forEach(a => a.addEventListener('click', remember));
+  document.addEventListener('keydown', e => { if (box.hidden) return; if (e.key === 'Escape') close(); });
+})();
