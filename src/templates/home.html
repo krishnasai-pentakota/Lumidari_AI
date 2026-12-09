@@ -4,11 +4,11 @@
 <section class="hero" id="home">
   <div class="wrap herogrid">
     <div>
-      <a class="pill" href="timbertrack.html" style="text-decoration:none" data-r><span class="live"></span>Live now: a timber trader runs trucks and sawmills on one app</a>
-      <h1 class="split">We turn your daily problems into <em>simple tools</em> that work for you.</h1>
+      <a class="pill" href="timbertrack.html" style="text-decoration:none" data-r><span class="live"></span>In use now: a timber trader runs trucks and sawmills on one app</a>
+      <h1>We build apps, websites and <em>WhatsApp assistants</em> for local businesses.</h1>
     </div>
     <div class="herocopy">
-      <p class="lead" data-r>Lumidari studies how your business really runs, then builds the apps, websites and WhatsApp assistants that bridge the gaps. We save your time, reduce your workload and automate the work you repeat every day.</p>
+      <p class="lead" data-r>We start by learning how your business runs: where enquiries come in, how records are kept and how money is tracked. Then we build for the work your staff repeat every day.</p>
       <div class="ctas" data-r>
         <a class="btn primary" href="audit.html">{{ icon('i-search') }}Book a free business audit</a>
         <a class="btn outline" href="#builds">See our builds</a>
@@ -19,18 +19,17 @@
   {% include "_scene.html" %}
 </section>
 
-<div class="marq" aria-hidden="true"><div class="mtrack">{% for _ in range(2) %}<span>We bridge the gaps</span><span>We save your time</span><span>We reduce your workload</span><span>We automate the repeats</span><span>Hotels and room stays</span><span>Restaurants</span><span>Optical stores</span><span>Dental clinics</span><span>Department stores</span>{% endfor %}</div></div>
 
 <section class="band" id="builds">
   <div class="wrap">
     <div class="head">
-      <div><p class="kick"><i></i>Our two most recent builds</p><h2 class="split">Real problems, solved and running today</h2></div>
-      <p class="lead" data-r>Not mock-ups. Two local businesses use these every day. Open each one to see the problem, the system and how it works, step by step.</p>
+      <div><p class="kick"><i></i>Our two most recent builds</p><h2>Two systems in daily use</h2></div>
+      <p class="lead" data-r>A timber trader and a two-branch clinic use these every day. Open each one to see the problem, the system and how it works.</p>
     </div>
     <div class="builds">
       {% for key in ['timbertrack','clinic'] %}{% set bd = builds[key] %}
-      <a class="buildcard {{ key }}" href="{{ bd.page }}" data-r data-tilt style="--d:{{ loop.index0*0.1 }}s">
-        <div class="bmedia"><img src="{{ bd.poster }}" alt="" loading="lazy"><span class="bnum">0{{ loop.index }}</span><span class="bplay">{{ icon('i-play') }}Watch the story</span></div>
+      <a class="buildcard {{ key }}" href="{{ bd.page }}" data-r style="--d:{{ loop.index0*0.1 }}s">
+        <div class="bmedia"><img src="{{ bd.poster }}" alt="" loading="lazy"><span class="bplay">{{ icon('i-play') }}Watch the story</span></div>
         <div class="bbody">
           <p class="tag">{{ bd.kind }}</p>
           <h3>{{ bd.name }}</h3>
@@ -49,8 +48,8 @@
 <section class="band tint" id="who">
   <div class="wrap">
     <div class="head">
-      <div><p class="kick"><i></i>Who we help</p><h2 class="split">Pick your business and see how it helps you</h2></div>
-      <p class="lead" data-r>Each page shows the everyday problems, what we build, how it connects, and a WhatsApp chat you can try.</p>
+      <div><p class="kick"><i></i>Who we help</p><h2>Pick your type of business</h2></div>
+      <p class="lead" data-r>Each page lists the usual problems, what we build for them and a sample WhatsApp chat you can try.</p>
     </div>
     <div class="bizgrid">
       {% for b in businesses %}
@@ -74,8 +73,8 @@
 <section class="band dark" id="connect">
   <div class="wrap">
     <div class="head">
-      <div><p class="kick"><i></i>The architecture, in plain words</p><h2 class="split">One system behind every business we build for</h2></div>
-      <p class="lead" data-r>The same simple pattern works for a resort, a restaurant or a clinic. Tap any box to see what it does.</p>
+      <div><p class="kick"><i></i>The architecture, in plain words</p><h2>The same four parts in every system we build</h2></div>
+      <p class="lead" data-r>A resort, a restaurant and a clinic all need these four parts. Tap any box to see what it does.</p>
     </div>
     {{ arch(general_arch, 'home-arch') }}
   </div>
@@ -85,7 +84,7 @@
   <div class="wrap repgrid">
     <div>
       <p class="kick"><i></i>Automated replies</p>
-      <h2 class="split">Your business answers WhatsApp, even at midnight</h2>
+      <h2>Answer common WhatsApp questions automatically</h2>
       <p class="lead" style="margin-top:16px" data-r>This is the real assistant we built for Sri Ratna's Homoeo Clinic, shown with a sample patient. Tap the green replies to book a visit in under a minute.</p>
       <ol class="steps3" data-r>
         <li><div><b>The customer says hi</b><span>Any time, from a Google listing, a banner QR or a saved number.</span></div></li>
@@ -101,11 +100,11 @@
 <section class="band tint" id="gains">
   <div class="wrap">
     <div class="head">
-      <div><p class="kick"><i></i>What we do for you</p><h2 class="split">We take the hard parts off your plate</h2></div>
-      <p class="lead" data-r>Tell us the part of your business that is hardest today. We study how your team really works, then build simple tools that close that gap.</p>
+      <div><p class="kick"><i></i>What we do for you</p><h2>What changes for you</h2></div>
+      <p class="lead" data-r>Tell us which part of the business takes the most time today. We watch how your team does it now, then build for that.</p>
     </div>
     <div class="gains">
-      <div class="gain" data-r>{{ icon('i-bridge') }}<h3>We bridge the gaps</h3><p>Paper registers, scattered Excel files and calls to chase updates become one clear screen that everyone trusts.</p></div>
+      <div class="gain" data-r>{{ icon('i-bridge') }}<h3>We bridge the gaps</h3><p>Paper registers, scattered Excel files and calls to chase updates are replaced by one screen everyone uses.</p></div>
       <div class="gain" data-r style="--d:.06s">{{ icon('i-clock') }}<h3>We save your time</h3><p>Bookings, bills, reports and reminders that took hours each day now take minutes.</p></div>
       <div class="gain" data-r style="--d:.12s">{{ icon('i-load') }}<h3>We reduce your workload</h3><p>Your staff enter things once. Totals, balances, pay and summaries are worked out for them.</p></div>
       <div class="gain" data-r style="--d:.18s">{{ icon('i-auto') }}<h3>We automate the repeats</h3><p>WhatsApp replies, reminders, PDFs and weekly sheets go out on their own, the same way every time.</p></div>
@@ -113,22 +112,15 @@
     <div class="team" data-r>
       <div><b data-count="10">10</b><span>people in our core team</span></div>
       <div><b>+<span data-count="10" style="display:inline;margin:0;color:inherit;font-size:inherit">10</span></b><span>freelancers on call</span></div>
-      <p><strong>Lumidari is an agency run by a group of 10 people, with 10 freelancers</strong> who join when a project needs more hands. Small enough to know your business, big enough to deliver.</p>
+      <p><strong>Lumidari is a team of 10 people, with 10 freelancers</strong> who join when a project needs more hands.</p>
     </div>
   </div>
 </section>
 
-<section class="band dark quotes">
-  <div class="wrap qgrid">
-    <figure class="q" data-r><blockquote>“There is only one valid definition of business purpose: to create a customer.”</blockquote><figcaption>Peter Drucker</figcaption></figure>
-    <figure class="q" data-r style="--d:.1s"><blockquote>“The first rule of any technology used in a business is that automation applied to an efficient operation will magnify the efficiency.”</blockquote><figcaption>Bill Gates</figcaption></figure>
-    <p class="qnote" data-r>That is why we start by understanding how your business works today, and only then automate it.</p>
-  </div>
-</section>
 
 <section class="band" id="how">
   <div class="wrap">
-    <div class="head"><div><p class="kick"><i></i>How we work</p><h2 class="split">From first call to going live</h2></div><p class="lead" data-r>Plain language, a fixed quote and no surprises. We meet you at your shop, in Telugu or English.</p></div>
+    <div class="head"><div><p class="kick"><i></i>How we work</p><h2>From first call to going live</h2></div><p class="lead" data-r>You get a fixed quote before we start. We can meet at your shop and talk in Telugu or English.</p></div>
     {{ steps() }}
   </div>
 </section>

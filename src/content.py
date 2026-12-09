@@ -23,10 +23,10 @@ BUSINESSES = [
         "label": "hotel / room stay",
         "title": "Hotels, resorts and room stays",
         "kick": "For hotels, resorts and homestays in tourist spots",
-        "h1": "Fill your rooms, even while you sleep",
-        "lead": "Guests heading to Ooty, Araku, Lonavala or Goa plan their trip on WhatsApp at 11 at night. "
-                "We make sure every enquiry gets an answer, every booking lands in one calendar, and every happy guest leaves a review.",
-        "card": "Night-time enquiries, double bookings and advance payments, sorted.",
+        "h1": "More bookings, fewer phone calls",
+        "lead": "Guests heading to Ooty, Araku, Lonavala or Goa often plan the trip on WhatsApp late at night. If nobody replies, they book the next place on the list. "
+                "We set up replies that go out straight away, one calendar for phone, walk-in and booking-site rooms, and a review request after checkout.",
+        "card": "Late-night enquiries, double bookings and advances kept in a notebook.",
         "sample": "Hilltop Retreat, Ooty",
         "problems": [
             ("Enquiries come at night and go unanswered", "A WhatsApp assistant that replies in seconds with rooms, prices, photos and the route, any hour of the day.", "i-moon"),
@@ -88,10 +88,10 @@ BUSINESSES = [
         "label": "restaurant",
         "title": "Restaurants in busy small towns",
         "kick": "For restaurants and tiffin centres in busy towns like Yelamanchili and Anakapalle",
-        "h1": "Serve the rush without losing a single order",
-        "lead": "Small towns, big crowds. At 1 PM the phone rings, the counter is full and the delivery apps take a big cut. "
-                "We give you your own ordering on WhatsApp, a token screen for the counter and a daily sales summary on your phone.",
-        "card": "Phone orders in the rush, app commissions and the billing queue, sorted.",
+        "h1": "Take lunch-hour orders without missing calls",
+        "lead": "At 1 PM the phone keeps ringing, the counter is full and the delivery apps take a big cut. "
+                "We set up ordering on your own WhatsApp number, a token screen for the counter and a sales summary on your phone every night.",
+        "card": "Phone orders in the rush, app commissions and a crowded billing counter.",
         "sample": "Sri Sai Tiffins & Meals, Yelamanchili",
         "problems": [
             ("The phone rings nonstop at lunch time", "Customers order on WhatsApp from a menu with prices. Orders arrive in a clean list, not on a missed call.", "i-phone"),
@@ -149,10 +149,10 @@ BUSINESSES = [
         "label": "optical store",
         "title": "Optical stores",
         "kick": "For optical stores and eye-care shops",
-        "h1": "Every prescription saved, every order on time",
+        "h1": "Keep every prescription and tell customers when glasses are ready",
         "lead": "Prescriptions on paper slips, customers calling to ask if their glasses are ready, and nobody reminded about their yearly eye test. "
-                "We keep every customer's eye power history in one place and send the updates for you.",
-        "card": "Paper prescriptions, 'is it ready?' calls and missed yearly check-ups, sorted.",
+                "We save each customer's eye power history by phone number and send the order and check-up messages for you.",
+        "card": "Paper prescriptions, 'is it ready?' calls and missed yearly check-ups.",
         "sample": "Clear Vision Opticals, Anakapalle",
         "problems": [
             ("Prescriptions on paper slips get lost", "Each customer's eye power history saved by phone number, ready in seconds at the counter.", "i-files"),
@@ -210,10 +210,10 @@ BUSINESSES = [
         "label": "dental clinic",
         "title": "Dental clinics",
         "kick": "For dental clinics",
-        "h1": "A full chair book, and patients who come back",
+        "h1": "Fewer calls during treatment, fewer missed sittings",
         "lead": "Patients call during treatments, forget their next sitting and skip the six-month cleaning. "
-                "We built a booking system and WhatsApp assistant for a real clinic, and we bring the same to dental practices.",
-        "card": "Calls during treatment, missed sittings and forgotten check-ups, sorted.",
+                "We built the booking system and WhatsApp assistant for a real clinic, and can set up the same for a dental practice.",
+        "card": "Calls during treatment, missed sittings and forgotten check-ups.",
         "sample": "Smile Dental Care",
         "problems": [
             ("The phone rings while the doctor is treating", "Patients book, move or cancel on WhatsApp and the website. The front desk stays free.", "i-phone"),
@@ -272,10 +272,10 @@ BUSINESSES = [
         "label": "department store / supermarket",
         "title": "Department stores and supermarkets",
         "kick": "For department stores, supermarkets and kirana shops",
-        "h1": "Know your stock, collect your credit, keep your regulars",
+        "h1": "Track stock and khata credit on your phone",
         "lead": "Items run out before anyone notices, credit (khata) balances live in a notebook and home-delivery orders come in as phone calls. "
-                "We give you one simple system for stock, credit and WhatsApp orders. We built the same kind of party ledger for a timber trader.",
-        "card": "Stock run-outs, khata credit and phone orders, sorted.",
+                "We set up one system for stock, credit and WhatsApp orders. The credit ledger works like the party ledger we built for a timber trader.",
+        "card": "Stock run-outs, khata credit in a notebook and phone orders.",
         "sample": "Lakshmi Super Market",
         "problems": [
             ("Items run out before anyone notices", "Low-stock alerts on the owner's phone, with a ready list to reorder.", "i-box"),
@@ -341,14 +341,14 @@ BUILDS = {
     "timbertrack": {
         "name": "TimberTrack", "client": "Aditya Traders", "page": "timbertrack.html",
         "kind": "Business app for a timber trader",
-        "line": "A wood trader ran on messy files, paper and calls. Now every truck, every mill and every rupee owed is in one place.",
+        "line": "A timber trader ran the business on paper, Excel and phone calls. Now trucks, mills and money owed are in one app.",
         "poster": "media/timbertrack-poster.webp",
         "facts": [("2 apps", "Loads App and Mills App"), ("1 record", "per truck, planning to paid"), ("1,500+ km", "per load, yard to buyer")],
     },
     "clinic": {
         "name": "Sri Ratna's Homoeo Clinic", "client": "Two branches, Anakapalle and Yelamanchili", "page": "clinic.html",
         "kind": "Website, booking, WhatsApp assistant and dashboard",
-        "line": "Patients could only book by phone. Now they book on the website or WhatsApp in seconds, and the doctor sees the day's list before the first patient walks in.",
+        "line": "Patients could only book by phone. Now they book on the website or WhatsApp, and the doctor sees the day's list before the clinic opens.",
         "poster": "media/build-story-poster.webp",
         "facts": [("17 days", "to a live WhatsApp assistant"), ("2 branches", "in one booking system"), ("6 seats", "per hour, never overbooked")],
     },
@@ -398,7 +398,7 @@ def _ask(name, turns):
 
 DASH = {
     "hotels": {
-        "heading": "Your front desk on one screen: every room, every night",
+        "heading": "The front desk on one screen",
         "title": "Hilltop Retreat · Today", "who": "Owner and front desk",
         "kpis": [("Rooms booked tonight", "14 / 18", "+3 since morning"), ("Check-ins today", "6", "2 arriving after 6 PM"),
                  ("Advance received", "Rs 38,500", "this week"), ("New reviews", "4.7 ★", "5 new this week")],
@@ -414,7 +414,7 @@ DASH = {
         ]),
     },
     "restaurants": {
-        "heading": "Your kitchen and counter, live",
+        "heading": "Kitchen and counter on one screen",
         "title": "Sri Sai Tiffins & Meals · Today", "who": "Owner and counter",
         "kpis": [("Sales today", "Rs 42,300", "+12% vs last Tuesday"), ("Orders", "318", "96 on WhatsApp"),
                  ("Busiest hour", "1-2 PM", "74 orders"), ("Avg. wait", "11 min", "down from 18")],
@@ -429,7 +429,7 @@ DASH = {
         ]),
     },
     "optical": {
-        "heading": "Every pair, from eye test to collected",
+        "heading": "Each order, from eye test to pickup",
         "title": "Clear Vision Opticals · This week", "who": "Owner and counter",
         "kpis": [("Orders ready", "12", "customers told on WhatsApp"), ("Waiting on lab", "7", "2 past due date"),
                  ("Eye tests booked", "23", "8 from reminders"), ("Balance to collect", "Rs 18,600", "on 12 orders")],
@@ -444,7 +444,7 @@ DASH = {
         ]),
     },
     "dental": {
-        "heading": "Both chairs, the whole day, at a glance",
+        "heading": "Both chairs for the whole day",
         "title": "Smile Dental Care · Today", "who": "Doctor and front desk",
         "kpis": [("Appointments", "18", "3 slots free after 5 PM"), ("Arrived", "7", "1 waiting now"),
                  ("Sittings due this week", "11", "reminders sent"), ("Recall visits", "6", "from 6-month reminders")],

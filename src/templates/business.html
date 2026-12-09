@@ -6,7 +6,7 @@
   <div class="wrap bhgrid{% if b.slug in ['restaurants','dental'] %} flip{% endif %}">
     <div class="bhcopy">
       <p class="kick"><i></i>{{ b.kick }}</p>
-      <h1 class="split">{{ b.h1 }}</h1>
+      <h1>{{ b.h1 }}</h1>
       <p class="lead" data-r>{{ b.lead }}</p>
       <div class="ctas" data-r>
         <a class="btn wa" href="{{ wa_url(b.label) }}" target="_blank" rel="noopener">{{ icon('i-wa') }}Enquire on WhatsApp</a>
@@ -25,13 +25,12 @@
   </div>
 </section>
 
-<div class="marq" aria-hidden="true"><div class="mtrack">{% for _ in range(2) %}{% for q, fix, ic in b.problems %}<span>{{ q }}</span>{% endfor %}{% endfor %}</div></div>
 
 <section class="band" id="problems">
   <div class="wrap">
     <div class="head">
-      <div><p class="kick"><i></i>Sound familiar?</p><h2 class="split">The problems we hear from {{ b.menu|lower }}</h2></div>
-      <p class="lead" data-r>Hover or tap a card to see what we build for it. If it's your problem too, one tap sends it to us on WhatsApp.</p>
+      <div><p class="kick"><i></i>Common problems</p><h2>The problems we hear from {{ b.menu|lower }}</h2></div>
+      <p class="lead" data-r>Tap a card to see what we build for it. If it is your problem too, you can send it to us on WhatsApp from the card.</p>
     </div>
     {{ problems(b) }}
   </div>
@@ -40,8 +39,8 @@
 <section class="band dark" id="connect">
   <div class="wrap">
     <div class="head">
-      <div><p class="kick"><i></i>The architecture, in plain words</p><h2 class="split">How it all connects</h2></div>
-      <p class="lead" data-r>Customers find you, get an answer straight away, and everything lands in one place that you and your team can see. Follow the light from left to right.</p>
+      <div><p class="kick"><i></i>The architecture, in plain words</p><h2>How it all connects</h2></div>
+      <p class="lead" data-r>Customers find you, get an answer, and the booking or order goes into one system that you and your staff can see. Read it from left to right.</p>
     </div>
     {{ arch(b.arch, b.slug ~ '-arch') }}
   </div>
@@ -50,8 +49,8 @@
 <section class="band" id="dashboard">
   <div class="wrap">
     <div class="head">
-      <div><p class="kick"><i></i>Your dashboard</p><h2 class="split">{{ dash.heading }}</h2></div>
-      <p class="lead" data-r>A simple screen for the {{ dash.who|lower }}: today's numbers, what needs attention and what to do next. Or just ask the assistant beside it, in plain words. Sample data shown.</p>
+      <div><p class="kick"><i></i>Your dashboard</p><h2>{{ dash.heading }}</h2></div>
+      <p class="lead" data-r>What the {{ dash.who|lower }} see each day. You can also ask the assistant beside it a question. Sample data.</p>
     </div>
     <div class="dashgrid">
       {% include "dash/" ~ b.slug ~ ".html" %}
@@ -66,7 +65,7 @@
 <section class="band tint">
   <div class="wrap">
     <div class="head">
-      <div><p class="kick"><i></i>A day at your {{ b.label.split(' / ')[0] }}</p><h2 class="split">Before and after</h2></div>
+      <div><p class="kick"><i></i>A day at your {{ b.label.split(' / ')[0] }}</p><h2>Before and after</h2></div>
       <p class="lead" data-r>Shown for {{ b.sample }}, a sample business. Your own plan comes out of the free audit.</p>
     </div>
     {{ ba(b.before, b.after) }}
@@ -76,15 +75,15 @@
 <section class="band">
   <div class="wrap">
     <div class="head">
-      <div><p class="kick"><i></i>Proof, not promises</p><h2 class="split">We already run this for real businesses</h2></div>
-      <p class="lead" data-r>The parts we bring to {{ b.menu|lower }} are already live for our clients.</p>
+      <div><p class="kick"><i></i>Already in use</p><h2>The same parts run for two clients today</h2></div>
+      <p class="lead" data-r>What we would build for {{ b.menu|lower }} uses parts that already run for these two clients.</p>
     </div>
     <div class="proofs">
-      <a class="proof tt" href="timbertrack.html" data-r data-tilt>
+      <a class="proof tt" href="timbertrack.html" data-r>
         <img src="media/tt-owner.webp" alt="TimberTrack owner home screen" loading="lazy">
-        <div><p class="tag">TimberTrack · Aditya Traders</p><h3>One place for every truck, mill and rupee owed</h3><p>Records, PDFs, party ledgers and staff logins with money hidden.</p><span class="more">See the build {{ icon('i-arrow') }}</span></div>
+        <div><p class="tag">TimberTrack · Aditya Traders</p><h3>Trucks, mills and money owed in one app</h3><p>Records, PDFs, party ledgers and staff logins with money hidden.</p><span class="more">See the build {{ icon('i-arrow') }}</span></div>
       </a>
-      <a class="proof" href="clinic.html" data-r data-tilt style="--d:.08s">
+      <a class="proof" href="clinic.html" data-r style="--d:.08s">
         <img src="media/clinic-phone.webp" alt="Clinic website on a phone" loading="lazy">
         <div><p class="tag">Sri Ratna's Homoeo Clinic</p><h3>Booking on the website and WhatsApp, a dashboard for the doctor</h3><p>Slots with limits, reminders and a waiting-room TV.</p><span class="more">See the build {{ icon('i-arrow') }}</span></div>
       </a>
@@ -94,7 +93,7 @@
 
 <section class="band tint" id="how">
   <div class="wrap">
-    <div class="head"><div><p class="kick"><i></i>How we work</p><h2 class="split">From first call to going live</h2></div><p class="lead" data-r>Plain language, a fixed quote and no surprises.</p></div>
+    <div class="head"><div><p class="kick"><i></i>How we work</p><h2>From first call to going live</h2></div><p class="lead" data-r>A fixed quote before we start, and you approve each step.</p></div>
     {{ steps() }}
   </div>
 </section>

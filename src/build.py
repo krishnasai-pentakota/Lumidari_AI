@@ -25,15 +25,15 @@ GENERAL_ARCH = [
         ("QR on banners and bills", "i-qr", "One scan to book, order, pay or leave a review."),
     ]),
     ("What answers them", [
-        ("WhatsApp assistant", "i-wa", "Answers the common questions with tap buttons, any hour, and hands the rest to you."),
-        ("Your website", "i-web", "Fast, simple and built for phones, with the same booking or order rules."),
+        ("WhatsApp assistant", "i-wa", "Answers the common questions with tap buttons and hands the rest to you."),
+        ("Your website", "i-web", "Built for phones, with the same booking or order rules as WhatsApp."),
     ]),
     ("One system behind it", [
         ("Bookings and orders", "i-cal", "One list for every booking or order, from every source."),
         ("Records and payments", "i-files", "Customers, bills, advances and balances, entered once."),
     ]),
     ("What you see", [
-        ("Owner's dashboard", "i-chart", "The whole business at a glance on your phone."),
+        ("Owner's dashboard", "i-chart", "Today's bookings, sales and money owed on your phone."),
         ("Staff screens", "i-users", "Each person sees only what they need. Money stays hidden from staff."),
         ("Reminders and reports", "i-bell", "Reminders, PDFs and daily summaries go out on their own."),
     ]),
