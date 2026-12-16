@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lumidari · Restaurant & Resort details</title>
+<meta name="theme-color" content="#0B2545">
+<meta name="robots" content="noindex">
+<style>
+:root{--blue:#1E6FD9;--navy:#0B2545;--light:#E8F3FF;--green:#25D366;--line:#d6e4f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--navy);background:#f4f8fd;line-height:1.45;font-size:16px}
+header{background:var(--navy);color:#fff;padding:18px 18px 16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}
+.brand svg{width:30px;height:30px;color:#6fb0ff}
+header p{margin:6px 0 10px;font-size:13.5px;color:#c9dcf5}
+.bar{height:6px;background:#23406b;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+.pct{font-size:12px;color:#c9dcf5;margin-top:4px}
+main{max-width:720px;margin:0 auto;padding:14px 12px 120px}
+.intro{background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:12px;font-size:14.5px;border:1px solid var(--line)}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary .c{font-size:12px;font-weight:600;color:var(--blue);background:var(--light);border-radius:20px;padding:3px 10px;white-space:nowrap}
+summary .c.done{background:#dcf8e6;color:#0f7a3c}
+details[open] summary{border-bottom:1px solid var(--line);background:var(--light)}
+.sec-note{font-size:13px;color:#4a5f78;padding:10px 16px 0}
+.q{padding:12px 16px;border-bottom:1px solid #eef3fa}
+.q:last-child{border-bottom:0}
+.q label.t{display:block;font-weight:600;font-size:15px;margin-bottom:7px}
+.q .h{display:block;font-weight:400;font-size:12.5px;color:#5a6e86;margin-top:2px}
+input[type=text],input[type=tel],input[type=email],input[type=number],input[type=time],textarea,select{width:100%;padding:11px 12px;border:1.5px solid #c5d6ec;border-radius:10px;font:inherit;font-size:15px;background:#fbfdff;color:var(--navy)}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue);background:#fff}
+textarea{min-height:76px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:8px 15px;border:1.5px solid var(--blue);border-radius:22px;color:var(--blue);font-weight:600;font-size:14.5px;cursor:pointer;user-select:none;background:#fff}
+.chips input:checked+span{background:var(--blue);color:#fff}
+.chips input:focus-visible+span{outline:3px solid #9cc8ff}
+.hide{display:none}
+.send{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center;z-index:6}
+.send button,.send a{text-decoration:none;text-align:center;border:0;border-radius:12px;font:inherit;font-weight:700;padding:13px 16px;cursor:pointer}
+.wa{background:var(--green);color:#fff;flex:1;max-width:470px;font-size:16px}
+.cp{background:var(--light);color:var(--blue);font-size:14px}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:7}
+.toast.on{opacity:1}
+footer{text-align:center;font-size:13px;color:#5a6e86;padding:8px 0 20px}
+footer a{color:var(--blue)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 48 48"><circle cx="24" cy="12" r="5.5" fill="currentColor"/><path d="M24 20C20 28 13 35 6 44M24 20C28 28 35 35 42 44" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M24 24v6M24 35v7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".7"/></svg>Lumidari</div>
+  <p>Restaurant & Resort details · Google Maps, online bookings, WhatsApp</p>
+  <div class="bar"><i id="bar"></i></div><div class="pct" id="pct">0 answered</div>
+</header>
+<main>
+  <div class="intro">Tap <b>Yes / No</b> or type short answers. Skip anything you don't know. Your answers are saved on this phone, so you can close and come back. When ready, tap <b>Send on WhatsApp</b>.</div>
+  <div id="form"></div>
+  <footer>Questions? Call or WhatsApp <a href="tel:+916305051175">+91 63050 51175</a><br>Krishna Sai Pentakota · Lumidari</footer>
+</main>
+<div class="send"><button class="cp" id="copy" type="button">Copy</button><a class="wa" id="wa" href="https://wa.me/916305051175" target="_blank" rel="noopener">Send on WhatsApp</a></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const WA="916305051175", KEY="lumidari-rr-form-v1";
+const YN=["Yes","No"], YNS=["Yes","No","Not sure"];
+// [id, label, type, options/hint, showIf:[id, value]]
+const S=[
+ {t:"1. You and the business",n:"Basic details we use everywhere.",q:[
+  ["owner","Owner name","text"],
+  ["phone","Owner mobile number","tel"],
+  ["email","Email ID (Gmail)","email","Used for Google, Meta and travel sites"],
+  ["has","What do you have?","choice",["Restaurant","Resort","Both"]],
+  ["rname","Restaurant name (exactly as on the board)","text",null,["has","Restaurant|Both"]],
+  ["sname","Resort name (exactly as on the board)","text",null,["has","Resort|Both"]],
+  ["legal","Registered business / firm name","text","If different from the board name"],
+  ["btype","Business type","choice",["Proprietor","Partnership","Pvt Ltd / LLP","Not registered yet"]],
+  ["opendate","Opening date","text","e.g. 20 Dec 2026"],
+  ["lang","Customer languages","multi",["Telugu","English","Hindi","Odia"]],
+ ]},
+ {t:"2. Google Maps",n:"Google needs the board, location and a short video to approve.",q:[
+  ["gtried","Did you already try to create a Google Maps listing?","yn"],
+  ["gmail","Which Gmail ID was used?","email",null,["gtried","Yes"]],
+  ["gstatus","What does it show now?","choice",["Processing / under review","Verify now","Suspended","Don't know"],["gtried","Yes"]],
+  ["gshot","Can you send a screenshot of that screen?","yn",null,["gtried","Yes"]],
+  ["boardR","Name board fixed at the restaurant?","yn",null,["has","Restaurant|Both"]],
+  ["boardS","Name board fixed at the resort?","yn",null,["has","Resort|Both"]],
+  ["addrR","Restaurant full address with PIN code","textarea",null,["has","Restaurant|Both"]],
+  ["addrS","Resort full address with PIN code","textarea",null,["has","Resort|Both"]],
+  ["loc","Will you send WhatsApp live location from each place?","yn"],
+  ["video","Can you take a short verification video at the site?","yn","Board, entrance, inside, billing counter or keys, in one video"],
+  ["videoday","Best day / time for the video call","text",null,["video","Yes"]],
+  ["samenum","Same phone number for restaurant and resort?","yn"],
+  ["numR","Restaurant phone number for Google","tel",null,["samenum","No"]],
+  ["numS","Resort phone number for Google","tel",null,["samenum","No"]],
+  ["catR","Restaurant type","multi",["Family restaurant","Veg","Non-veg","Biryani","Dhaba","Cafe","Bar"],["has","Restaurant|Both"]],
+  ["catS","Resort type","multi",["Resort","Cottages / homestay","Tents / camping","Eco stay"],["has","Resort|Both"]],
+  ["photos","10+ photos ready for each? (board, front, inside, food, rooms, view)","yn"],
+  ["logo","Do you have a logo?","yn"],
+ ]},
+ {t:"3. Restaurant details",n:"For Google, menu and table bookings.",show:["has","Restaurant|Both"],q:[
+  ["days","Open on all 7 days?","yn"],
+  ["closed","Which day closed?","text",null,["days","No"]],
+  ["hours","Timings","text","e.g. 11 AM – 11 PM"],
+  ["seats","How many people can sit?","number"],
+  ["service","Services","multi",["Dine-in","Takeaway","Home delivery","Parties / functions","Outdoor seating","Parking"]],
+  ["menu","Menu with prices ready?","yn"],
+  ["zomato","List on Zomato / Swiggy later?","yns"],
+  ["fssai","FSSAI licence?","choice",["Have it","Applied","No"]],
+ ]},
+ {t:"4. Resort details",n:"For Google Hotels and travel sites.",show:["has","Resort|Both"],q:[
+  ["rooms","Room types and count","textarea","e.g. 4 AC cottages, 2 family rooms, 3 tents"],
+  ["guests","Max guests per room","text"],
+  ["rates","Price per night (weekday / weekend)","textarea","Write it here or send separately"],
+  ["checkin","Check-in time","text","e.g. 12 PM"],
+  ["checkout","Check-out time","text","e.g. 11 AM"],
+  ["food","Food included?","choice",["Breakfast","All meals","No food","Extra charge"]],
+  ["amen","Facilities","multi",["Parking","Wi-Fi","Campfire","Hot water","AC","Trekking","Pool","Pets allowed","Couple friendly"]],
+  ["rules","House rules (ID proof, alcohol, pets, couples)","textarea"],
+  ["season","Busy season months","text"],
+ ]},
+ {t:"5. Online bookings",n:"How you want bookings and advance payments to work.",q:[
+  ["tbook","Take table bookings for the restaurant?","yn",null,["has","Restaurant|Both"]],
+  ["rbook","Take room bookings online?","yn",null,["has","Resort|Both"]],
+  ["bookto","Where should bookings come?","multi",["My WhatsApp","Manager's WhatsApp","Phone call","Email"]],
+  ["booknum","WhatsApp number that receives bookings","tel"],
+  ["adv","Take advance payment from guests?","yn"],
+  ["advamt","How much advance?","choice",["25%","50%","Full amount","Fixed amount"],["adv","Yes"]],
+  ["upi","UPI ID for payments","text","e.g. name@okaxis",["adv","Yes"]],
+  ["cancel","Cancellation / refund rule","textarea","e.g. Full refund if cancelled 3 days before"],
+  ["ota","List the resort on travel sites?","multi",["Airbnb","Booking.com","MakeMyTrip / Goibibo","Agoda","Not now"],["has","Resort|Both"]],
+  ["docs","Documents you have","multi",["PAN","Aadhaar","Bank account","Cancelled cheque","Property papers (own)","Rent / lease agreement","GST","Trade licence"]],
+ ]},
+ {t:"6. WhatsApp business number and auto replies",n:"The booking assistant needs its own number.",q:[
+  ["wapp","Do you use the WhatsApp Business app now?","yn"],
+  ["wanum","Number for the business WhatsApp","tel"],
+  ["newsim","Can you buy a new SIM only for the business WhatsApp?","yns","A number on normal WhatsApp must be removed from it to use the WhatsApp API"],
+  ["wawho","Who replies to customers now?","choice",["Me","Manager / staff","Nobody fixed"]],
+  ["autorep","Auto replies you want","multi",["Greeting","Closed-time reply","Menu","Room rates","Location / route","Booking form","Payment QR"]],
+  ["wadisp","Name to show on WhatsApp","text"],
+ ]},
+ {t:"7. Meta (Facebook) verification",n:"Needed for the WhatsApp booking assistant and the green tick later.",q:[
+  ["fb","Do you have a Facebook account?","yn"],
+  ["fbpage","Facebook page for the business?","yn"],
+  ["ig","Instagram page for the business?","yn"],
+  ["iglink","Facebook / Instagram links","text",null,["fbpage","Yes"]],
+  ["metabm","Already have a Meta Business account?","yns"],
+  ["gst","GST registration?","choice",["Yes","Applied","No"]],
+  ["gstno","GST number","text",null,["gst","Yes"]],
+  ["udyam","Udyam / MSME registration?","yns"],
+  ["regdoc","Other proof in business name","multi",["Trade licence","Shop & Establishment","FSSAI","Electricity bill","Bank statement","Rent agreement"]],
+  ["sameaddr","Is the address on these papers the same as the business?","yns"],
+  ["bizmail","OK to make an email with your domain (like info@yourname.in)?","yns","Meta trusts a website + email with the same name"],
+ ]},
+ {t:"8. Website and domain",n:"A simple site helps Google, Meta and guests trust you.",q:[
+  ["web","Want a website?","yns"],
+  ["dom1","Preferred website name 1","text","e.g. sitaramresort.in",["web","Yes|Not sure"]],
+  ["dom2","Preferred website name 2","text",null,["web","Yes|Not sure"]],
+  ["domown","Should the domain be in your name?","yn",null,["web","Yes|Not sure"]],
+  ["pay","Who pays Google / domain / Meta charges?","choice",["My card / UPI","Krishna pays, I repay"]],
+ ]},
+ {t:"9. Later (future plans)",n:"So we can plan ahead. Tick what you may want.",q:[
+  ["future","Interested in later","multi",["Google review QR","Menu QR","Payment QR","Brochure","Visiting cards","Instagram posts / reels","Billing / GST bills","Staff attendance & pay","Stock register","Owner dashboard","AI call answering","Android app","Festival offers on WhatsApp","Google ads"]],
+  ["staff","How many staff?","number"],
+  ["billing","How do you bill now?","choice",["Paper","Billing machine / POS","Software","Not started"]],
+  ["budget","Monthly budget for upkeep (optional)","text"],
+  ["contact","Best time to call you","text"],
+  ["notes","Anything else we should know?","textarea"],
+ ]},
+];
+
+const F=document.getElementById("form"); let st={}; try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const all=[]; S.forEach(s=>s.q.forEach(q=>all.push(q)));
+function el(h){const d=document.createElement("div");d.innerHTML=h.trim();return d.firstChild}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+S.forEach((s,si)=>{
+  const d=el(`<details ${si<2?"open":""} data-show="${s.show?s.show.join("="):""}"><summary><span>${esc(s.t)}</span><span class="c" id="c${si}"></span></summary><div class="sec-note">${esc(s.n)}</div></details>`);
+  s.q.forEach(([id,lab,type,opt,show])=>{
+    let inner="", hint=(typeof opt==="string")?opt:null;
+    if(type==="yn"||type==="yns"||type==="choice"||type==="multi"){
+      const o=type==="yn"?YN:type==="yns"?YNS:opt, it=type==="multi"?"checkbox":"radio";
+      inner=`<div class="chips">${o.map(v=>`<label><input type="${it}" name="${id}" value="${esc(v)}"><span>${esc(v)}</span></label>`).join("")}</div>`;
+      if(type==="yns"&&typeof opt==="string") hint=opt;
+    } else if(type==="textarea"){ inner=`<textarea name="${id}"></textarea>`; }
+    else { inner=`<input type="${type}" name="${id}" ${type==="number"?'inputmode="numeric"':""} placeholder="${hint&&type!=="textarea"?esc(hint):""}">`; if(type!=="textarea")hint=null; }
+    const q=el(`<div class="q" data-show="${show?show.join("="):""}"><label class="t">${esc(lab)}${hint?`<span class="h">${esc(hint)}</span>`:""}</label>${inner}</div>`);
+    d.appendChild(q);
+  });
+  F.appendChild(d);
+});
+// restore
+Object.entries(st).forEach(([k,v])=>{
+  document.querySelectorAll(`[name="${k}"]`).forEach(i=>{
+    if(i.type==="radio"||i.type==="checkbox") i.checked=[].concat(v).includes(i.value); else i.value=v;
+  });
+});
+function val(id){
+  const ins=[...document.querySelectorAll(`[name="${id}"]`)]; if(!ins.length) return "";
+  const t=ins[0].type;
+  if(t==="checkbox") return ins.filter(i=>i.checked).map(i=>i.value);
+  if(t==="radio"){const c=ins.find(i=>i.checked);return c?c.value:""}
+  return ins[0].value.trim();
+}
+function match(rule){
+  if(!rule) return true; const [id,vals]=rule.split("="), v=[].concat(val(id)), want=vals.split("|");
+  if(id==="has"&&v.includes("Both")) return true;
+  return v.some(x=>want.includes(x));
+}
+function visible(node){return !node.classList.contains("hide")&&!node.closest("details.hide")}
+function refresh(){
+  document.querySelectorAll("[data-show]").forEach(n=>n.classList.toggle("hide",!match(n.dataset.show)));
+  const save={}; let done=0,tot=0;
+  S.forEach((s,si)=>{
+    let a=0,t=0;
+    s.q.forEach(([id])=>{const n=document.querySelector(`[name="${id}"]`).closest(".q"); const v=val(id); if(v.length) save[id]=v; if(!visible(n))return; t++; if(v.length)a++;});
+    const c=document.getElementById("c"+si); c.textContent=`${a}/${t}`; c.classList.toggle("done",t>0&&a===t);
+    done+=a; tot+=t;
+  });
+  try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}
+  document.getElementById("wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(build());
+  document.getElementById("bar").style.width=(tot?done/tot*100:0)+"%";
+  document.getElementById("pct").textContent=`${done} of ${tot} answered`;
+}
+F.addEventListener("input",refresh); F.addEventListener("change",refresh);
+
+function build(){
+  let out="*Lumidari form – Restaurant & Resort*\n";
+  S.forEach(s=>{
+    const d=[...F.querySelectorAll("details")][S.indexOf(s)]; if(d.classList.contains("hide")) return;
+    let lines=[];
+    s.q.forEach(([id,lab])=>{const n=document.querySelector(`[name="${id}"]`).closest(".q"); if(!visible(n))return; const v=val(id); if(!v.length)return; lines.push(`• ${lab.replace(/\?$/,"")}: ${[].concat(v).join(", ")}`)});
+    if(lines.length) out+=`\n*${s.t}*\n`+lines.join("\n")+"\n";
+  });
+  return out.trim();
+}
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2200)}
+document.getElementById("wa").onclick=e=>{
+  if(build().split("\n").length<3){e.preventDefault();toast("Please answer a few questions first")}
+};
+document.getElementById("copy").onclick=async()=>{
+  const txt=build();
+  try{await navigator.clipboard.writeText(txt);toast("Copied. Paste it in WhatsApp to +91 63050 51175")}
+  catch(e){const a=document.createElement("textarea");a.value=txt;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();toast("Copied")}
+};
+refresh();
+</script>
+</body></html>
