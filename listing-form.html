@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Lumidari · Resort travel site listing form</title>
+<meta name="theme-color" content="#0B2545">
+<style>
+
+:root{--blue:#1E6FD9;--navy:#0B2545;--light:#E8F3FF;--green:#25D366;--line:#d6e4f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--navy);background:#f4f8fd;line-height:1.45;font-size:16px}
+header{background:var(--navy);color:#fff;padding:18px 18px 16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}
+.brand svg{width:30px;height:30px;color:#6fb0ff}
+header p{margin:6px 0 10px;font-size:13.5px;color:#c9dcf5}
+.bar{height:6px;background:#23406b;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+.pct{font-size:12px;color:#c9dcf5;margin-top:4px}
+main{max-width:720px;margin:0 auto;padding:14px 12px 120px}
+.intro{background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:12px;font-size:14.5px;border:1px solid var(--line)}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary .c{font-size:12px;font-weight:600;color:var(--blue);background:var(--light);border-radius:20px;padding:3px 10px;white-space:nowrap}
+summary .c.done{background:#dcf8e6;color:#0f7a3c}
+details[open] summary{border-bottom:1px solid var(--line);background:var(--light)}
+.sec-note{font-size:13px;color:#4a5f78;padding:10px 16px 0}
+.q{padding:12px 16px;border-bottom:1px solid #eef3fa}
+.q:last-child{border-bottom:0}
+.q label.t{display:block;font-weight:600;font-size:15px;margin-bottom:7px}
+.q .h{display:block;font-weight:400;font-size:12.5px;color:#5a6e86;margin-top:2px}
+input[type=text],input[type=tel],input[type=email],input[type=number],input[type=time],textarea,select{width:100%;padding:11px 12px;border:1.5px solid #c5d6ec;border-radius:10px;font:inherit;font-size:15px;background:#fbfdff;color:var(--navy)}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue);background:#fff}
+textarea{min-height:76px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:8px 15px;border:1.5px solid var(--blue);border-radius:22px;color:var(--blue);font-weight:600;font-size:14.5px;cursor:pointer;user-select:none;background:#fff}
+.chips input:checked+span{background:var(--blue);color:#fff}
+.chips input:focus-visible+span{outline:3px solid #9cc8ff}
+.hide{display:none}
+.send{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center;z-index:6}
+.send button,.send a{text-decoration:none;text-align:center;border:0;border-radius:12px;font:inherit;font-weight:700;padding:13px 16px;cursor:pointer}
+.wa{background:var(--green);color:#fff;flex:1;max-width:470px;font-size:16px}
+.cp{background:var(--light);color:var(--blue);font-size:14px}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:7}
+.toast.on{opacity:1}
+footer{text-align:center;font-size:13px;color:#5a6e86;padding:8px 0 20px}
+footer a{color:var(--blue)}
+
+.room{border:1.5px solid var(--line);border-radius:12px;margin:12px 16px;background:#fbfdff}
+.room h4{margin:0;padding:10px 12px;background:var(--light);border-radius:11px 11px 0 0;display:flex;justify-content:space-between;align-items:center;font-size:15.5px}
+.room h4 button{border:0;background:none;color:#b3261e;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.room .q{padding:10px 12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.add{display:block;margin:4px 16px 14px;width:calc(100% - 32px);padding:12px;border:1.5px dashed var(--blue);border-radius:12px;background:#fff;color:var(--blue);font:inherit;font-weight:700;cursor:pointer}
+.req{color:#b3261e;font-weight:700}
+.clr{background:#fff;color:#5a6e86;border:1px solid var(--line)!important;font-size:13px}
+.tip{background:#fff8e6;border:1px solid #f1dca4;border-radius:10px;padding:10px 12px;margin:10px 16px;font-size:13.5px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 48 48"><circle cx="24" cy="12" r="5.5" fill="currentColor"/><path d="M24 20C20 28 13 35 6 44M24 20C28 28 35 35 42 44" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M24 24v6M24 35v7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".7"/></svg>Lumidari</div>
+  <p>Resort listing details · Airbnb, Booking.com, MakeMyTrip, Goibibo</p>
+  <div class="bar"><i id="bar"></i></div><div class="pct" id="pct">0 answered</div>
+</header>
+<main>
+  <div class="intro">Fill this once and we use it for <b>all travel sites</b>. Fields marked <span class="req">*</span> are needed by the sites. Skip anything you don't know. Answers are saved on this phone, so you can close and come back. When ready, tap <b>Send on WhatsApp</b>.</div>
+  <div id="form"></div>
+  <footer>Questions? Call or WhatsApp <a href="tel:+916305051175">+91 63050 51175</a><br>Krishna Sai Pentakota · Lumidari</footer>
+</main>
+<div class="send"><button class="cp clr" id="clear" type="button">Clear</button><button class="cp" id="copy" type="button">Copy</button><a class="wa" id="wa" href="https://wa.me/916305051175" target="_blank" rel="noopener">Send on WhatsApp</a></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const WA="916305051175", KEY="lumidari-ota-form-v1";
+const YN=["Yes","No"];
+// [id, label, type, options/hint, required, default]
+const S=[
+ {t:"1. Owner and property",n:"Name and ID details must match the PAN card and bank account.",q:[
+  ["owner","Owner full name (as on PAN card)","text",null,1],
+  ["phone","Owner mobile number","tel",null,1,"7382336688"],
+  ["phone2","Second number for guests / reception","tel",null,0,"9440336688"],
+  ["email","Email for the travel sites","email",null,1,"millieco.resorts@gmail.com"],
+  ["pname","Property name","text",null,1,"Milli Eco Resorts"],
+  ["ptype","Property type","choice",["Resort","Cottages","Campsite / tents","Homestay"],1],
+  ["addr","Full address with PIN code","textarea",null,1,"Opposite Aroma Canopy Trails, Bhadrachalam Road, Maredumilli, Andhra Pradesh 533295"],
+  ["opened","Opening date","text",null,0,"12 Nov 2026"],
+  ["own","Is the land / building","choice",["Own","Lease / rent","Family property"],1],
+  ["leasename","Land owner's name","text","Only if leased or family property",0],
+  ["staff","Staff at the resort","number","How many people work there",0],
+  ["lang","Languages your staff speak","multi",["Telugu","English","Hindi","Odia"],0],
+ ]},
+ {t:"2. Rooms and prices",rooms:1,n:"Add each room type once. Price is per night for the whole room. Tap + to add more types."},
+ {t:"3. Food and facilities",n:"Tick everything guests can use.",q:[
+  ["amen","Facilities","multi",["Free parking","Wi-Fi","Campfire","Hot water 24 hrs","Power backup","Restaurant / kitchen on site","Room service","Garden / lawn","Trekking / nature walk","Kids play area","Indoor games","BBQ / grill","Doctor on call","Laundry","CCTV","First aid"],1],
+  ["food","Food for guests","choice",["Included in room price","Extra charge","Not available"],1],
+  ["mealbf","Breakfast price per person (Rs)","number",null,0],
+  ["meallunch","Lunch price per person (Rs)","number",null,0],
+  ["mealdin","Dinner price per person (Rs)","number",null,0],
+  ["foodtype","Food served","multi",["Veg","Non-veg","Bamboo chicken","South Indian","North Indian"],0],
+  ["campfire","Campfire charge (Rs)","text","Write Free if no charge",0],
+  ["near","Nearby places and distance","textarea","e.g. Jalatarangini waterfall 5 km, Rajahmundry airport 90 km",0],
+ ]},
+ {t:"4. Rules and policies",n:"Every travel site asks these. Simple answers are fine.",q:[
+  ["cin","Check-in time","text",null,1,"12 PM"],
+  ["cout","Check-out time","text",null,1,"10 AM"],
+  ["early","Early check-in / late check-out","choice",["Free if room is free","Extra charge","Not allowed"],0],
+  ["cancel","Cancellation rule","choice",["Free cancel up to 1 day before","Free cancel up to 3 days before","Free cancel up to 7 days before","No refund"],1],
+  ["cancelnote","Anything else about refunds","text",null,0],
+  ["minstay","Minimum nights","choice",["1","2 on weekends","2 always"],0],
+  ["couples","Unmarried couples allowed?","yn",null,1],
+  ["localid","Guests from the same city / local ID allowed?","yn",null,1],
+  ["idproof","ID proof needed at check-in","multi",["Aadhaar","Driving licence","Voter ID","Passport","Any govt ID"],1],
+  ["foreign","Foreign guests allowed?","yn",null,0],
+  ["childfree","Children free up to what age?","text","e.g. 5 years",0],
+  ["extraperson","Extra person charge per night (Rs)","number",null,0],
+  ["pets","Pets allowed?","yn",null,1],
+  ["alcohol","Alcohol allowed inside?","choice",["Yes","Only in rooms","No"],1],
+  ["smoke","Smoking allowed?","choice",["Yes","Only outside","No"],1],
+  ["parties","Parties / loud music allowed?","yn",null,0],
+  ["quiet","Quiet hours","text","e.g. 10 PM to 7 AM",0],
+  ["payat","Payment at the resort","multi",["Cash","UPI","Card"],1],
+  ["upi","UPI ID","text",null,0,"7382336688@ybl"],
+ ]},
+ {t:"5. Photos (send as WhatsApp documents)",n:"Send photos as Document, not Photo, so quality stays high. Daylight, phone held sideways. Tick what you have sent.",q:[
+  ["phgate","Entrance gate and name board","yn",null,1],
+  ["phout","Outside view of the whole resort (2 to 3)","yn",null,1],
+  ["phroom","Each room type: bed, full room, bathroom (3+ each)","yn",null,1],
+  ["phtent","Tents outside and inside","yn",null,0],
+  ["phfood","Dining area and food","yn",null,0],
+  ["phfire","Campfire / evening view","yn",null,0],
+  ["phnature","Forest, view, nearby waterfall","yn",null,0],
+  ["phlogo","Logo","yn",null,0],
+ ]},
+ {t:"6. ID and tax",n:"Needed for payouts and tax. Send the card photos separately on WhatsApp, not here.",q:[
+  ["pan","PAN number","text","Without PAN, Airbnb deducts 5% tax from every payout",1],
+  ["panphoto","PAN card photo sent?","yn",null,1],
+  ["aadhaar","Aadhaar card photo (front + back) sent?","yn",null,1],
+  ["gst","GST registration","choice",["No GST","Have GST","Applied"],1],
+  ["gstno","GST number","text",null,0],
+  ["udyam","Udyam (MSME) registration","choice",["Have it","No","Please register it for me"],0],
+  ["leasedoc","Lease / rent agreement or electricity bill photo sent?","yn","Only if asked. Helps MakeMyTrip verify the address",0],
+ ]},
+ {t:"7. Bank account for payouts",n:"Travel sites pay into this account. Or just send a cancelled cheque photo.",q:[
+  ["bholder","Account holder name","text",null,1],
+  ["bname","Bank and branch","text",null,1],
+  ["bacc","Account number","text",null,1],
+  ["bifsc","IFSC code","text",null,1],
+  ["btype","Account type","choice",["Savings","Current"],1],
+  ["cheque","Cancelled cheque photo sent instead?","yn",null,0],
+ ]},
+ {t:"8. Travel sites and bookings",n:"Which sites and who handles booking calls.",q:[
+  ["sites","List on","multi",["Airbnb","Booking.com","MakeMyTrip + Goibibo","Agoda"],1],
+  ["bookphone","Number travel sites should call for bookings","tel",null,1,"7382336688"],
+  ["bookwho","Who confirms bookings and blocks rooms?","text","Name of owner or manager",1],
+  ["paymode","Guest payment for online bookings","choice",["Guest pays online (site pays us later)","Guest pays at the resort","Both"],1],
+  ["sameprice","Same price on all sites?","yn",null,0],
+  ["offer","Opening offer for first guests?","text","e.g. 10% off for first 10 bookings",0],
+  ["notes","Anything else guests should know","textarea","e.g. no mobile signal, road condition, jeep needed",0],
+ ]},
+];
+const ROOMQ=[
+  ["name","Room type name","text"],
+  ["count","How many rooms / tents of this type","number"],
+  ["adults","Max adults","number"],
+  ["kids","Max children","number"],
+  ["bed","Bed","choice",["1 double","2 double","1 double + 1 single","Singles","Mattress / sleeping bag"]],
+  ["ac","AC","choice",["AC","Non-AC"]],
+  ["bath","Bathroom","choice",["Attached","Shared"]],
+  ["size","Room size (optional)","text"],
+  ["wd","Price weekday (Mon–Thu) Rs","number"],
+  ["we","Price weekend (Fri–Sun) Rs","number"],
+  ["peak","Festival / holiday price Rs","number"],
+  ["extra","Extra bed / mattress price Rs","number"],
+  ["inc","Included in price","multi",["Breakfast","All meals","Campfire","Nothing"]],
+  ["feat","Room has","multi",["TV","Geyser","Balcony / sit-out","Wardrobe","Kettle","Forest view","Towels & soap"]],
+];
+const ROOMREQ=["name","count","adults","wd","we","bed","ac","bath"];
+const DEFROOMS=["AC Cottage","Family Room","Deluxe Room","Tent"];
+
+const F=document.getElementById("form"); let st={}; try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+function el(h){const d=document.createElement("div");d.innerHTML=h.trim();return d.firstChild}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function field(id,type,opt,dflt){
+  if(type==="yn"||type==="choice"||type==="multi"){
+    const o=type==="yn"?YN:opt, it=type==="multi"?"checkbox":"radio";
+    return `<div class="chips">${o.map(v=>`<label><input type="${it}" name="${id}" value="${esc(v)}"><span>${esc(v)}</span></label>`).join("")}</div>`;
+  }
+  if(type==="textarea") return `<textarea name="${id}" data-d="${dflt?esc(dflt):""}"></textarea>`;
+  return `<input type="${type==="number"?"text":type}" name="${id}" ${type==="number"||type==="tel"?'inputmode="numeric"':""} data-d="${dflt?esc(dflt):""}">`;
+}
+let roomBox, roomN=0;
+S.forEach((s,si)=>{
+  const d=el(`<details ${si<2?"open":""}><summary><span>${esc(s.t)}</span><span class="c" id="c${si}"></span></summary><div class="sec-note">${esc(s.n)}</div></details>`);
+  if(s.rooms){
+    roomBox=document.createElement("div"); d.appendChild(roomBox);
+    d.appendChild(el(`<div class="tip">Example: AC Cottage, 4 rooms, 2 adults + 1 child, weekday 2500, weekend 3500.</div>`));
+    const b=el(`<button type="button" class="add">+ Add another room type</button>`); b.onclick=()=>{addRoom("");refresh()}; d.appendChild(b);
+  } else s.q.forEach(([id,lab,type,opt,req,dflt])=>{
+    const hint=(typeof opt==="string")?opt:null;
+    d.appendChild(el(`<div class="q"><label class="t">${esc(lab)}${req?' <span class="req">*</span>':""}${hint?`<span class="h">${esc(hint)}</span>`:""}</label>${field(id,type,opt,dflt)}</div>`));
+  });
+  F.appendChild(d);
+});
+function addRoom(nm){
+  const k=roomN++, r=el(`<div class="room" data-k="${k}"><h4><span>Room type</span><button type="button">Remove</button></h4></div>`);
+  ROOMQ.forEach(([id,lab,type,opt])=>r.appendChild(el(`<div class="q"><label class="t">${esc(lab)}${ROOMREQ.includes(id)?' <span class="req">*</span>':""}</label>${field(`r${k}_${id}`,type,opt,id==="name"?nm:"")}</div>`)));
+  r.querySelector("h4 button").onclick=()=>{if(confirmRemove(r)){r.remove();refresh()}};
+  roomBox.appendChild(r); return k;
+}
+function confirmRemove(r){return ![...r.querySelectorAll("input,textarea")].some(i=>(i.type==="radio"||i.type==="checkbox")?i.checked:i.value.trim()&&i.name.slice(-5)!=="_name") || window.confirm("Remove this room type?")}
+// rooms: restore or defaults
+const savedRooms=st.__rooms||DEFROOMS.map(n=>({name:n}));
+savedRooms.forEach(o=>{const k=addRoom(o.name||"");Object.entries(o).forEach(([f,v])=>setv(`r${k}_${f}`,v))});
+function setv(name,v){document.querySelectorAll(`[name="${name}"]`).forEach(i=>{if(i.type==="radio"||i.type==="checkbox")i.checked=[].concat(v).includes(i.value);else i.value=v})}
+// restore fields or defaults
+document.querySelectorAll("[data-d]").forEach(i=>{if(!/^r\d+_/.test(i.name)){if(i.dataset.d&&!(i.name in st))i.value=i.dataset.d}});
+Object.entries(st).forEach(([k,v])=>{if(k!=="__rooms")setv(k,v)});
+
+function val(name){
+  const ins=[...document.querySelectorAll(`[name="${name}"]`)]; if(!ins.length) return "";
+  const t=ins[0].type;
+  if(t==="checkbox") return ins.filter(i=>i.checked).map(i=>i.value);
+  if(t==="radio"){const c=ins.find(i=>i.checked);return c?c.value:""}
+  return ins[0].value.trim();
+}
+function rooms(){return [...roomBox.querySelectorAll(".room")].map(r=>{const k=r.dataset.k,o={};ROOMQ.forEach(([id])=>{const v=val(`r${k}_${id}`);if(v.length)o[id]=v});return o})}
+function refresh(){
+  const save={}; let done=0,tot=0;
+  S.forEach((s,si)=>{
+    let a=0,t=0;
+    if(s.rooms){ const rs=rooms(); save.__rooms=rs; roomBox.querySelectorAll(".room").forEach((r,i)=>{r.querySelector("h4 span").textContent=(rs[i].name||"Room type "+(i+1))}); rs.forEach(o=>ROOMREQ.forEach(id=>{t++;if(o[id]&&o[id].length)a++})); }
+    else s.q.forEach(([id,,, ,req])=>{const v=val(id); if(v.length) save[id]=v; if(!req)return; t++; if(v.length)a++;});
+    const c=document.getElementById("c"+si); c.textContent=`${a}/${t} needed`; c.classList.toggle("done",t>0&&a===t);
+    done+=a; tot+=t;
+  });
+  try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}
+  document.getElementById("wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(build());
+  document.getElementById("bar").style.width=(tot?done/tot*100:0)+"%";
+  document.getElementById("pct").textContent=`${done} of ${tot} needed answers filled`;
+}
+F.addEventListener("input",refresh); F.addEventListener("change",refresh);
+
+function build(){
+  let out="*Travel site listing form – "+(val("pname")||"Resort")+"*\n";
+  S.forEach(s=>{
+    let lines=[];
+    if(s.rooms){
+      rooms().forEach((o,i)=>{ if(Object.keys(o).length<2)return;
+        lines.push(`▸ *${o.name||"Room type "+(i+1)}*`);
+        ROOMQ.forEach(([id,lab])=>{if(id!=="name"&&o[id]&&o[id].length)lines.push(`   ${lab}: ${[].concat(o[id]).join(", ")}`)});
+      });
+    } else s.q.forEach(([id,lab])=>{const v=val(id); if(!v.length)return; lines.push(`• ${lab.replace(/\?$/,"")}: ${[].concat(v).join(", ")}`)});
+    if(lines.length) out+=`\n*${s.t}*\n`+lines.join("\n")+"\n";
+  });
+  return out.trim();
+}
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2400)}
+document.getElementById("wa").onclick=e=>{ if(build().split("\n").length<8){e.preventDefault();toast("Please fill a few more answers first")} };
+document.getElementById("copy").onclick=async()=>{
+  const txt=build();
+  try{await navigator.clipboard.writeText(txt);toast("Copied. Paste it in WhatsApp to +91 63050 51175")}
+  catch(e){const a=document.createElement("textarea");a.value=txt;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();toast("Copied")}
+};
+document.getElementById("clear").onclick=()=>{ if(window.confirm("Clear all answers on this phone? Do this after sending, so bank details are not left on the phone.")){localStorage.removeItem(KEY);location.reload()} };
+refresh();
+</script>
+</body></html>
